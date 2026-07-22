@@ -1,0 +1,102 @@
+.page {
+  margin: 0 auto;
+  max-width: var(--content-max-width);
+  padding: var(--space-lg);
+
+  &__identity {
+    margin-bottom: var(--space-md);
+  }
+
+  &__name {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    line-height: var(--line-height-tight);
+    margin: 0 0 var(--space-xs);
+  }
+
+  &__title {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-tight);
+    margin: 0;
+  }
+
+  &__promise {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    line-height: var(--line-height-base);
+    margin: 0 0 var(--space-lg);
+  }
+
+  &__about {
+    margin-bottom: var(--space-xl);
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__section-heading {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin: 0 0 var(--space-md);
+    text-transform: uppercase;
+  }
+
+  &__expertise {
+    margin-bottom: var(--space-xl);
+  }
+
+  &__pillars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    a {
+      color: var(--color-text);
+    }
+  }
+}
+
+.pillar {
+  &__headline {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    line-height: var(--line-height-tight);
+    margin: 0 0 var(--space-sm);
+  }
+
+  &__one-liner {
+    margin: 0 0 var(--space-sm);
+  }
+
+  &__proof {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+}
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
