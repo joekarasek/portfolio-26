@@ -22,14 +22,18 @@ const ENTER_END = 0.9;
  * Enter settles quickly; exit waits; panel scrub sits in the middle so the first
  * and last slides get scroll buffer before swaps / before the section leaves.
  */
-const FRAME_ENTER_END = 0.04;
+const FRAME_ENTER_END = 0.05;
 /** First panel holds until scrub starts (after chrome has settled). */
-const PANEL_SCRUB_START = 0.14;
+const PANEL_SCRUB_START = 0.12;
 /** Last panel holds after scrub ends (before chrome exit). */
-const PANEL_SCRUB_END = 0.86;
+const PANEL_SCRUB_END = 0.9;
 /** Exported so hash seeks stay inside the settled hold (not the exit window). */
-export const STICKY_FRAME_EXIT_START = 0.96;
+export const STICKY_FRAME_EXIT_START = 0.97;
 const FRAME_Y = 56;
+
+/** Frame chrome begins entering as the section approaches (not only once stuck). */
+const FRAME_EDGE_START = "top 82%";
+const FRAME_EDGE_END = "bottom bottom";
 
 function chromeOffset() {
   return (
@@ -231,7 +235,6 @@ export function createStickyFrameEdgeMotion({ target, trigger }: StickyFrameEdge
     return null;
   }
 
-  const offset = chromeOffset();
   const state = { progress: 0 };
 
   applyFrameEdge(target, 0);
@@ -240,10 +243,10 @@ export function createStickyFrameEdgeMotion({ target, trigger }: StickyFrameEdge
     ease: "none",
     progress: 1,
     scrollTrigger: {
-      end: "bottom bottom",
+      end: FRAME_EDGE_END,
       invalidateOnRefresh: true,
       scrub: 0.55,
-      start: `top top+=${offset}`,
+      start: FRAME_EDGE_START,
       trigger,
     },
     onUpdate: () => applyFrameEdge(target, state.progress),

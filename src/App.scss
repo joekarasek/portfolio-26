@@ -97,6 +97,10 @@
       padding-top: calc(var(--chrome-height) + var(--space-section));
     }
 
+    &--about {
+      min-height: 70svh;
+    }
+
     &--contact {
       min-height: calc(var(--view-min-height) + var(--space-2xl));
       padding-bottom: var(--space-2xl);

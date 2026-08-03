@@ -1,6 +1,6 @@
 .work {
-  // ~1 viewport per project + buffer for crossfade hold
-  height: 320vh;
+  // ~0.8 viewport per project + buffer for crossfade hold
+  height: 260vh;
   margin-inline: calc(-1 * var(--gutter));
   max-width: none;
   position: relative;
@@ -169,7 +169,7 @@
 
 @media (min-width: 640px) {
   .work {
-    height: 400vh;
+    height: 320vh;
   }
 
   .work__index {
@@ -180,7 +180,7 @@
 
 @media (min-width: 1024px) {
   .work {
-    height: 480vh;
+    height: 380vh;
   }
 
   .work__chrome {
