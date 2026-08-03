@@ -3,7 +3,7 @@ import "./SelectedWorkSection.scss";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { getReducedMotion, ScrollTrigger, subscribeReducedMotion } from "./motion/gsap";
-import { createStickyPanelScrub } from "./motion/stickyPanels";
+import { createStickyFrameEdgeMotion, createStickyPanelScrub } from "./motion/stickyPanels";
 
 type WorkProject = {
   context: string;
@@ -51,6 +51,7 @@ const PROJECTS: WorkProject[] = [
 
 export function SelectedWorkSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const chromeRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const reducedMotion = useSyncExternalStore(
@@ -63,14 +64,19 @@ export function SelectedWorkSection() {
     if (reducedMotion) return;
 
     const section = sectionRef.current;
-    if (!section) return;
+    const chrome = chromeRef.current;
+    if (!section || !chrome) return;
 
     const panels = panelRefs.current.filter((el): el is HTMLElement => el != null);
     if (panels.length !== PROJECTS.length) return;
 
-    const cleanup = createStickyPanelScrub({
+    const cleanupScrub = createStickyPanelScrub({
       onIndexChange: setActiveIndex,
       panels,
+      trigger: section,
+    });
+    const cleanupFrame = createStickyFrameEdgeMotion({
+      target: chrome,
       trigger: section,
     });
 
@@ -85,7 +91,8 @@ export function SelectedWorkSection() {
     return () => {
       cancelled = true;
       window.removeEventListener("resize", onResize);
-      cleanup?.();
+      cleanupFrame?.();
+      cleanupScrub?.();
     };
   }, [reducedMotion]);
 
@@ -100,21 +107,20 @@ export function SelectedWorkSection() {
     >
       <div className="work__sticky">
         <div className="work__frame">
-          <p aria-hidden="true" className="work__label">
-            Selected work
-          </p>
           <h2 className="visually-hidden" id="work-heading">
             Selected work
           </h2>
 
           {reducedMotion ? (
-            <ul className="work__stack">
-              {PROJECTS.map((project) => (
-                <li className="work__panel work__panel--static" key={project.id}>
-                  <ProjectCopy project={project} />
-                </li>
-              ))}
-            </ul>
+            <div ref={chromeRef} className="work__chrome">
+              <ul className="work__stack">
+                {PROJECTS.map((project) => (
+                  <li className="work__panel work__panel--static" key={project.id}>
+                    <ProjectCopy project={project} />
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : (
             <>
               <p aria-atomic="true" aria-live="polite" className="visually-hidden">
@@ -127,32 +133,35 @@ export function SelectedWorkSection() {
                   </li>
                 ))}
               </ul>
-              <div aria-hidden="true" className="work__stage">
-                {PROJECTS.map((project, index) => (
-                  <article
-                    ref={(el) => {
-                      panelRefs.current[index] = el;
-                    }}
-                    className="work__panel"
-                    key={project.id}
-                  >
-                    <ProjectCopy project={project} />
-                  </article>
-                ))}
+              <div ref={chromeRef} aria-hidden="true" className="work__chrome">
+                <p className="work__label">Selected work</p>
+                <div className="work__stage">
+                  {PROJECTS.map((project, index) => (
+                    <article
+                      ref={(el) => {
+                        panelRefs.current[index] = el;
+                      }}
+                      className="work__panel"
+                      key={project.id}
+                    >
+                      <ProjectCopy project={project} />
+                    </article>
+                  ))}
+                </div>
+                <ol className="work__index">
+                  {PROJECTS.map((project, index) => (
+                    <li
+                      className={`work__index-item${index === activeIndex ? " is-active" : ""}`}
+                      key={project.id}
+                    >
+                      <span className="work__index-num">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="work__index-title">{project.title}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <ol aria-hidden="true" className="work__index">
-                {PROJECTS.map((project, index) => (
-                  <li
-                    className={`work__index-item${index === activeIndex ? " is-active" : ""}`}
-                    key={project.id}
-                  >
-                    <span className="work__index-num">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="work__index-title">{project.title}</span>
-                  </li>
-                ))}
-              </ol>
             </>
           )}
         </div>

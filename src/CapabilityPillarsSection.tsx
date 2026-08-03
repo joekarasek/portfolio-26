@@ -3,7 +3,11 @@ import "./CapabilityPillarsSection.scss";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { getReducedMotion, ScrollTrigger, subscribeReducedMotion } from "./motion/gsap";
-import { createStickyPanelScrub } from "./motion/stickyPanels";
+import {
+  createStickyFrameEdgeMotion,
+  createStickyPanelScrub,
+  stickyPanelProgressForIndex,
+} from "./motion/stickyPanels";
 
 type CapabilityPillar = {
   headline: string;
@@ -58,6 +62,7 @@ const PILLARS: CapabilityPillar[] = [
 
 export function CapabilityPillarsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const chromeRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const reducedMotion = useSyncExternalStore(
@@ -70,14 +75,19 @@ export function CapabilityPillarsSection() {
     if (reducedMotion) return;
 
     const section = sectionRef.current;
-    if (!section) return;
+    const chrome = chromeRef.current;
+    if (!section || !chrome) return;
 
     const panels = panelRefs.current.filter((el): el is HTMLElement => el != null);
     if (panels.length !== PILLARS.length) return;
 
-    const cleanup = createStickyPanelScrub({
+    const cleanupScrub = createStickyPanelScrub({
       onIndexChange: setActiveIndex,
       panels,
+      trigger: section,
+    });
+    const cleanupFrame = createStickyFrameEdgeMotion({
+      target: chrome,
       trigger: section,
     });
 
@@ -99,7 +109,8 @@ export function CapabilityPillarsSection() {
     return () => {
       cancelled = true;
       window.removeEventListener("resize", onResize);
-      cleanup?.();
+      cleanupFrame?.();
+      cleanupScrub?.();
     };
   }, [reducedMotion]);
 
@@ -118,13 +129,19 @@ export function CapabilityPillarsSection() {
           </h2>
 
           {reducedMotion ? (
-            <ul className="pillars__stack">
-              {PILLARS.map((pillar) => (
-                <li className="pillars__panel pillars__panel--static" id={pillar.id} key={pillar.id}>
-                  <PillarCopy pillar={pillar} />
-                </li>
-              ))}
-            </ul>
+            <div ref={chromeRef} className="pillars__chrome">
+              <ul className="pillars__stack">
+                {PILLARS.map((pillar) => (
+                  <li
+                    className="pillars__panel pillars__panel--static"
+                    id={pillar.id}
+                    key={pillar.id}
+                  >
+                    <PillarCopy pillar={pillar} />
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : (
             <>
               <p aria-atomic="true" aria-live="polite" className="visually-hidden">
@@ -137,32 +154,34 @@ export function CapabilityPillarsSection() {
                   </li>
                 ))}
               </ul>
-              <ol aria-hidden="true" className="pillars__index">
-                {PILLARS.map((pillar, index) => (
-                  <li
-                    className={`pillars__index-item${index === activeIndex ? " is-active" : ""}`}
-                    key={pillar.id}
-                  >
-                    <span className="pillars__index-num">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="pillars__index-title">{pillar.name}</span>
-                  </li>
-                ))}
-              </ol>
-              <div aria-hidden="true" className="pillars__stage">
-                {PILLARS.map((pillar, index) => (
-                  <article
-                    ref={(el) => {
-                      panelRefs.current[index] = el;
-                    }}
-                    className="pillars__panel"
-                    id={pillar.id}
-                    key={pillar.id}
-                  >
-                    <PillarCopy pillar={pillar} />
-                  </article>
-                ))}
+              <div ref={chromeRef} aria-hidden="true" className="pillars__chrome">
+                <ol className="pillars__index">
+                  {PILLARS.map((pillar, index) => (
+                    <li
+                      className={`pillars__index-item${index === activeIndex ? " is-active" : ""}`}
+                      key={pillar.id}
+                    >
+                      <span className="pillars__index-num">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="pillars__index-title">{pillar.name}</span>
+                    </li>
+                  ))}
+                </ol>
+                <div className="pillars__stage">
+                  {PILLARS.map((pillar, index) => (
+                    <article
+                      ref={(el) => {
+                        panelRefs.current[index] = el;
+                      }}
+                      className="pillars__panel"
+                      id={pillar.id}
+                      key={pillar.id}
+                    >
+                      <PillarCopy pillar={pillar} />
+                    </article>
+                  ))}
+                </div>
               </div>
             </>
           )}
@@ -198,7 +217,7 @@ function scrollSectionToPanelProgress(
   const absoluteTop = section.getBoundingClientRect().top + window.scrollY;
   const startY = absoluteTop - chromePx;
   const endY = absoluteTop + section.offsetHeight - window.innerHeight;
-  const progress = index / (count - 1);
+  const progress = stickyPanelProgressForIndex(index, count);
   const targetY = startY + progress * Math.max(0, endY - startY);
 
   window.scrollTo({ behavior: "instant", top: targetY });

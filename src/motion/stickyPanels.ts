@@ -6,11 +6,29 @@ type StickyPanelsOptions = {
   trigger: HTMLElement;
 };
 
+type StickyFrameEdgeOptions = {
+  target: HTMLElement;
+  trigger: HTMLElement;
+};
+
 /** Per-transition local t: hold → exit → gap → enter → settle. Never overlap. */
 const HOLD_END = 0.38;
 const EXIT_END = 0.55;
 const GAP_END = 0.62;
 const ENTER_END = 0.9;
+
+/** Section-progress windows for sticky-frame chrome enter/exit (not panel scrub). */
+const FRAME_ENTER_END = 0.08;
+/** Exported so hash seeks stay inside the settled hold (not the exit window). */
+export const STICKY_FRAME_EXIT_START = 0.92;
+const FRAME_Y = 32;
+
+function chromeOffset() {
+  return (
+    getComputedStyle(document.documentElement).getPropertyValue("--chrome-height").trim() ||
+    "3.5rem"
+  );
+}
 
 function hidePanel(panel: HTMLElement) {
   gsap.set(panel, {
@@ -85,6 +103,47 @@ function resolveActiveIndex(scaled: number, count: number) {
   return t >= GAP_END ? i1 : i0;
 }
 
+function setFrameEdge(target: HTMLElement, opacity: number, y: number) {
+  gsap.set(target, {
+    opacity,
+    pointerEvents: opacity > 0.01 ? "auto" : "none",
+    visibility: opacity > 0.01 ? "visible" : "hidden",
+    y,
+  });
+}
+
+function applyFrameEdge(target: HTMLElement, progress: number) {
+  if (progress <= 0) {
+    setFrameEdge(target, 0, FRAME_Y);
+    return;
+  }
+
+  if (progress < FRAME_ENTER_END) {
+    const e = progress / FRAME_ENTER_END;
+    setFrameEdge(target, e, (1 - e) * FRAME_Y);
+    return;
+  }
+
+  if (progress <= STICKY_FRAME_EXIT_START) {
+    setFrameEdge(target, 1, 0);
+    return;
+  }
+
+  if (progress < 1) {
+    const e = (progress - STICKY_FRAME_EXIT_START) / (1 - STICKY_FRAME_EXIT_START);
+    setFrameEdge(target, 1 - e, -e * FRAME_Y);
+    return;
+  }
+
+  setFrameEdge(target, 0, -FRAME_Y);
+}
+
+/** Scrub progress for a panel index, clamped below the frame exit window. */
+export function stickyPanelProgressForIndex(index: number, count: number) {
+  if (count <= 1 || index <= 0) return 0;
+  return Math.min(index / (count - 1), STICKY_FRAME_EXIT_START - 0.01);
+}
+
 /**
  * Scrub panel transitions through a tall sticky range.
  * Frame stickiness is CSS (`position: sticky`) — no ScrollTrigger pin.
@@ -100,9 +159,7 @@ export function createStickyPanelScrub({
   }
 
   const count = panels.length;
-  const chromeOffset =
-    getComputedStyle(document.documentElement).getPropertyValue("--chrome-height").trim() ||
-    "3.5rem";
+  const offset = chromeOffset();
 
   panels.forEach((panel) => hidePanel(panel));
   applyPanelFrame(panels, 0);
@@ -129,7 +186,7 @@ export function createStickyPanelScrub({
       end: "bottom bottom",
       invalidateOnRefresh: true,
       scrub: 0.55,
-      start: `top top+=${chromeOffset}`,
+      start: `top top+=${offset}`,
       trigger,
     },
     onUpdate: () => sync(state.progress),
@@ -144,5 +201,51 @@ export function createStickyPanelScrub({
     tween.scrollTrigger?.kill();
     tween.kill();
     gsap.set(panels, { clearProps: "opacity,pointerEvents,visibility,y,zIndex" });
+  };
+}
+
+/**
+ * Fade/slide sticky chrome at the start and end of a tall runway.
+ * Target a non-sticky inner wrapper — transforms on the sticky node break stickiness.
+ * Mid-range stays settled so panel scrub owns the stage.
+ * Caller (or panel scrub) owns ScrollTrigger.refresh().
+ */
+export function createStickyFrameEdgeMotion({ target, trigger }: StickyFrameEdgeOptions) {
+  if (prefersReducedMotion()) {
+    return null;
+  }
+
+  const offset = chromeOffset();
+  const state = { progress: 0 };
+
+  applyFrameEdge(target, 0);
+
+  const tween = gsap.to(state, {
+    ease: "none",
+    progress: 1,
+    scrollTrigger: {
+      end: "bottom bottom",
+      invalidateOnRefresh: true,
+      scrub: 0.55,
+      start: `top top+=${offset}`,
+      trigger,
+    },
+    onUpdate: () => applyFrameEdge(target, state.progress),
+  });
+
+  const st = tween.scrollTrigger;
+  if (!st) {
+    gsap.set(target, { clearProps: "opacity,pointerEvents,visibility,y" });
+    return () => {
+      tween.kill();
+    };
+  }
+
+  applyFrameEdge(target, st.progress);
+
+  return () => {
+    tween.scrollTrigger?.kill();
+    tween.kill();
+    gsap.set(target, { clearProps: "opacity,pointerEvents,visibility,y" });
   };
 }
