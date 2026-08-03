@@ -17,11 +17,19 @@ const EXIT_END = 0.55;
 const GAP_END = 0.62;
 const ENTER_END = 0.9;
 
-/** Section-progress windows for sticky-frame chrome enter/exit (not panel scrub). */
-const FRAME_ENTER_END = 0.08;
+/**
+ * Section-progress windows for sticky chrome enter/exit + first/last panel hold.
+ * Enter settles quickly; exit waits; panel scrub sits in the middle so the first
+ * and last slides get scroll buffer before swaps / before the section leaves.
+ */
+const FRAME_ENTER_END = 0.04;
+/** First panel holds until scrub starts (after chrome has settled). */
+const PANEL_SCRUB_START = 0.14;
+/** Last panel holds after scrub ends (before chrome exit). */
+const PANEL_SCRUB_END = 0.86;
 /** Exported so hash seeks stay inside the settled hold (not the exit window). */
-export const STICKY_FRAME_EXIT_START = 0.92;
-const FRAME_Y = 32;
+export const STICKY_FRAME_EXIT_START = 0.96;
+const FRAME_Y = 56;
 
 function chromeOffset() {
   return (
@@ -138,10 +146,18 @@ function applyFrameEdge(target: HTMLElement, progress: number) {
   setFrameEdge(target, 0, -FRAME_Y);
 }
 
-/** Scrub progress for a panel index, clamped below the frame exit window. */
+/** Map section scrub progress into 0..1 panel timeline (padded at both ends). */
+function panelTimelineProgress(progress: number) {
+  if (progress <= PANEL_SCRUB_START) return 0;
+  if (progress >= PANEL_SCRUB_END) return 1;
+  return (progress - PANEL_SCRUB_START) / (PANEL_SCRUB_END - PANEL_SCRUB_START);
+}
+
+/** Scrub progress for a panel index, inside the padded panel window (not the exit). */
 export function stickyPanelProgressForIndex(index: number, count: number) {
   if (count <= 1 || index <= 0) return 0;
-  return Math.min(index / (count - 1), STICKY_FRAME_EXIT_START - 0.01);
+  const t = index / (count - 1);
+  return PANEL_SCRUB_START + t * (PANEL_SCRUB_END - PANEL_SCRUB_START);
 }
 
 /**
@@ -170,7 +186,7 @@ export function createStickyPanelScrub({
   const state = { progress: 0 };
 
   const sync = (progress: number) => {
-    const scaled = progress * (count - 1);
+    const scaled = panelTimelineProgress(progress) * (count - 1);
     applyPanelFrame(panels, scaled);
     const activeIndex = resolveActiveIndex(scaled, count);
     if (activeIndex !== lastIndex) {
