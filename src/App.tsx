@@ -2,8 +2,8 @@ import "./App.scss";
 
 import { useRef } from "react";
 
+import { CapabilityPillarsSection } from "./CapabilityPillarsSection";
 import { ChromeHeader } from "./ChromeHeader";
-import { PillarSection } from "./PillarSection";
 import { ScrollProgress } from "./ScrollProgress";
 import { SelectedWorkSection } from "./SelectedWorkSection";
 import { RevealIn } from "./motion/RevealIn";
@@ -77,43 +77,9 @@ export function App() {
           </div>
         </section>
 
+        <CapabilityPillarsSection />
+
         <SelectedWorkSection />
-
-        <PillarSection
-          align="inset-start"
-          headline="Platforms that consolidate and perform"
-          id="engineering"
-          label="01 / Engineering"
-          oneLiner="One foundation instead of ten. Faster pages. Less rework for every team downstream."
-          proof="Architecture that replaces splintered libraries with one foundation teams can trust and extend."
-        />
-
-        <PillarSection
-          align="end"
-          headline="Design systems as infrastructure"
-          id="design"
-          label="02 / Design"
-          oneLiner="Shared language for designers. Shared components for engineers. One source of truth, not a side project."
-          proof="Systems treated as shared infrastructure — from consumer surfaces to internal product suites."
-        />
-
-        <PillarSection
-          align="start"
-          headline="Adoption through enablement"
-          id="leadership"
-          label="03 / Leadership"
-          oneLiner="Champions, not mandates. Coaching that turns skeptics into contributors."
-          proof="Workshops, pair programming, and champion networks — plus roadmap ownership through leadership transitions."
-        />
-
-        <PillarSection
-          align="inset-end"
-          headline="Agent systems for design work"
-          id="ai"
-          label="04 / AI"
-          oneLiner="AI that respects your design language. Workflows that empower designers without replacing them."
-          proof="Selected for Nike's AI Tiger Team. Shaping AI-readable design protocols as the next layer beyond shared components."
-        />
 
         <section
           ref={contactRef}
