@@ -33,7 +33,7 @@ Led the consolidation of legacy design systems into Podium, a foundational platf
 
 #### AI Innovation & Technical Vision
 
-Pioneered AI-powered workflows redefining how design and engineering collaborate. Built an MCP server for AI-assisted design system access at enterprise scale. Created a Code-to-Design workflow solving variation complexity teams had accepted as unsolvable. Shaping the long-term vision for design system infrastructure — positioning shared specs and AI-readable design protocols as the next evolution beyond shared component libraries. Selected for the cross-functional AI Tiger Team.
+Pioneered AI-powered workflows redefining how design and engineering collaborate. Building multi-agent systems that organize and empower design teams at scale. Built an MCP server for AI-assisted design system access at enterprise scale. Created a Code-to-Design workflow solving variation complexity teams had accepted as unsolvable. Shaping the long-term vision for design system infrastructure — positioning shared specs and AI-readable design protocols as the next evolution beyond shared component libraries. Selected for the cross-functional AI Tiger Team.
 
 #### Cross-Organizational Enablement
 
