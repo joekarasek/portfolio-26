@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { ChromeHeader } from "./ChromeHeader";
 import { PillarSection } from "./PillarSection";
 import { ScrollProgress } from "./ScrollProgress";
+import { SelectedWorkSection } from "./SelectedWorkSection";
 import { RevealIn } from "./motion/RevealIn";
 import { RevealLines } from "./motion/RevealLines";
 
@@ -76,13 +77,15 @@ export function App() {
           </div>
         </section>
 
+        <SelectedWorkSection />
+
         <PillarSection
           align="inset-start"
           headline="Platforms that consolidate and perform"
           id="engineering"
           label="01 / Engineering"
           oneLiner="One foundation instead of ten. Faster pages. Less rework for every team downstream."
-          proof="Led consolidation of legacy design systems into Podium at Nike: 84% smaller component bundles, 15% faster page loads on Nike.com."
+          proof="Architecture that replaces splintered libraries with one foundation teams can trust and extend."
         />
 
         <PillarSection
@@ -91,7 +94,7 @@ export function App() {
           id="design"
           label="02 / Design"
           oneLiner="Shared language for designers. Shared components for engineers. One source of truth, not a side project."
-          proof="Built consumer and enterprise systems from concept to adoption: 200+ internal products at Nike, plus Science Magazine, Puppet, and Memorial Sloan Kettering in consulting."
+          proof="Systems treated as shared infrastructure — from consumer surfaces to internal product suites."
         />
 
         <PillarSection
@@ -100,7 +103,7 @@ export function App() {
           id="leadership"
           label="03 / Leadership"
           oneLiner="Champions, not mandates. Coaching that turns skeptics into contributors."
-          proof="Grew a 250+ contributor community through workshops, pair programming, and cross-org champion networks. Also owned roadmap and stakeholder leadership through team transitions."
+          proof="Workshops, pair programming, and champion networks — plus roadmap ownership through leadership transitions."
         />
 
         <PillarSection
@@ -109,12 +112,7 @@ export function App() {
           id="ai"
           label="04 / AI"
           oneLiner="AI that respects your design language. Workflows that empower designers without replacing them."
-          proof={[
-            "Multi-agent systems that organize and empower design teams.",
-            "MCP server for AI-assisted design system access.",
-            "Code-to-Design workflow for variation complexity teams had written off.",
-            "Selected for Nike's AI Tiger Team.",
-          ]}
+          proof="Selected for Nike's AI Tiger Team. Shaping AI-readable design protocols as the next layer beyond shared components."
         />
 
         <section

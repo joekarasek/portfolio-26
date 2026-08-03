@@ -1,0 +1,235 @@
+.work {
+  // ~1 viewport per project + buffer for crossfade hold
+  height: 320vh;
+  margin-inline: calc(-1 * var(--gutter));
+  max-width: none;
+  position: relative;
+
+  &__sticky {
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &__frame {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 auto;
+    max-height: calc(100svh - var(--chrome-height));
+    max-width: var(--page-canvas-width);
+    min-height: calc(100svh - var(--chrome-height));
+    overflow-y: auto;
+    padding-block: var(--space-xl);
+    padding-inline: var(--gutter);
+    pointer-events: auto;
+    position: sticky;
+    top: var(--chrome-height);
+    width: 100%;
+  }
+
+  &__label {
+    color: var(--color-text-subtle);
+    font-size: var(--font-size-section-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    margin: 0 0 var(--space-lg);
+    text-transform: uppercase;
+  }
+
+  &__stage {
+    display: grid;
+    flex: 0 1 auto;
+    max-width: var(--content-max-width);
+    width: 100%;
+  }
+
+  &__panel {
+    grid-area: 1 / 1;
+    opacity: 0;
+    pointer-events: none;
+
+    &:first-child {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    &--static {
+      grid-area: auto;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+    list-style: none;
+    margin: 0;
+    max-width: var(--content-max-width);
+    padding: 0;
+  }
+
+  &__title {
+    font-family: var(--font-family-display);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: var(--line-height-tight);
+    margin: 0 0 var(--space-sm);
+  }
+
+  &__context {
+    color: var(--color-text-subtle);
+    font-size: var(--font-size-title-role);
+    letter-spacing: 0.02em;
+    margin: 0 0 var(--space-lg);
+  }
+
+  &__outcome {
+    font-size: var(--font-size-body-lg);
+    line-height: 1.55;
+    margin: 0 0 var(--space-md);
+    max-width: var(--content-narrow);
+  }
+
+  &__proof {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-proof);
+    line-height: var(--line-height-base);
+    margin: 0;
+    max-width: var(--content-narrow);
+  }
+
+  &__index {
+    display: none;
+    gap: var(--space-sm) var(--space-lg);
+    list-style: none;
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+  }
+
+  &__index-item {
+    align-items: baseline;
+    color: var(--color-text-subtle);
+    display: flex;
+    gap: var(--space-sm);
+    transition: color 0.25s ease;
+
+    &.is-active {
+      color: var(--color-text);
+    }
+  }
+
+  &__index-num {
+    font-size: var(--font-size-section-label);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+  }
+
+  &__index-title {
+    font-size: var(--font-size-title-role);
+  }
+
+  &--reduced {
+    height: auto;
+    min-height: var(--view-min-height);
+    padding-block: var(--space-section);
+
+    .work__sticky {
+      height: auto;
+    }
+
+    .work__frame {
+      max-height: none;
+      min-height: 0;
+      overflow: visible;
+      position: relative;
+      top: auto;
+    }
+  }
+}
+
+@media (min-width: 640px) {
+  .work {
+    height: 400vh;
+  }
+
+  .work__index {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .work {
+    height: 480vh;
+  }
+
+  .work__frame {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 14rem);
+    grid-template-rows: auto 1fr;
+  }
+
+  .work__label {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .work__stage {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .work__index {
+    align-content: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work {
+    height: auto;
+    min-height: var(--view-min-height);
+    padding-block: var(--space-section);
+
+    .work__sticky {
+      height: auto;
+    }
+
+    .work__frame {
+      max-height: none;
+      min-height: 0;
+      overflow: visible;
+      position: relative;
+      top: auto;
+    }
+
+    .work__panel {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .work__stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .work__panel {
+      grid-area: auto;
+    }
+
+    .work__index {
+      display: none;
+    }
+  }
+}

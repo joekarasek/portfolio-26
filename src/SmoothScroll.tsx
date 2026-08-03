@@ -2,16 +2,7 @@ import { ReactLenis } from "lenis/react";
 import { type ReactNode, useSyncExternalStore } from "react";
 
 import { LenisScrollSync } from "./motion/LenisScrollSync";
-
-function subscribeReducedMotion(onStoreChange: () => void) {
-  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-  media.addEventListener("change", onStoreChange);
-  return () => media.removeEventListener("change", onStoreChange);
-}
-
-function getReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+import { getReducedMotion, subscribeReducedMotion } from "./motion/gsap";
 
 type SmoothScrollProps = {
   children: ReactNode;
