@@ -4,6 +4,7 @@ import { useRef } from "react";
 
 import { CapabilityPillarsSection } from "./CapabilityPillarsSection";
 import { ChromeHeader } from "./ChromeHeader";
+import { ContactSection } from "./ContactSection";
 import { ScrollProgress } from "./ScrollProgress";
 import { SelectedWorkSection } from "./SelectedWorkSection";
 import { RevealIn } from "./motion/RevealIn";
@@ -11,7 +12,6 @@ import { RevealLines } from "./motion/RevealLines";
 
 export function App() {
   const aboutRef = useRef<HTMLElement>(null);
-  const contactRef = useRef<HTMLElement>(null);
 
   return (
     <>
@@ -81,57 +81,7 @@ export function App() {
 
         <SelectedWorkSection />
 
-        <section
-          ref={contactRef}
-          aria-labelledby="contact-heading"
-          className="page__view page__view--contact"
-          id="contact"
-        >
-          <div className="page__view-inner page__view-inner--start page__contact">
-            <RevealLines
-              as="h2"
-              className="page__section-heading"
-              holdVisible
-              id="contact-heading"
-              resolveAtEnd
-              scrollTriggerRef={contactRef}
-            >
-              Let&apos;s talk
-            </RevealLines>
-            <RevealIn
-              as="p"
-              className="page__contact-intro"
-              delay={0.04}
-              resolveAtEnd
-              scrollTriggerRef={contactRef}
-            >
-              If your teams are fighting fragmentation, or trying to make AI useful for designers,
-              I&apos;d like to hear what you&apos;re building.
-            </RevealIn>
-            <ul className="page__contact-links">
-              <RevealIn as="li" delay={0.08} resolveAtEnd scrollTriggerRef={contactRef}>
-                <a href="mailto:jozin.joe@gmail.com">jozin.joe@gmail.com</a>
-              </RevealIn>
-              <RevealIn as="li" delay={0.11} resolveAtEnd scrollTriggerRef={contactRef}>
-                <a
-                  href="https://linkedin.com/in/joe-karasek"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  LinkedIn
-                </a>
-              </RevealIn>
-              <RevealIn as="li" delay={0.14} resolveAtEnd scrollTriggerRef={contactRef}>
-                <a href="tel:+17202993215">720-299-3215</a>
-              </RevealIn>
-              <RevealIn as="li" delay={0.17} resolveAtEnd scrollTriggerRef={contactRef}>
-                <a href="https://github.com/joekarasek" rel="noopener noreferrer" target="_blank">
-                  GitHub
-                </a>
-              </RevealIn>
-            </ul>
-          </div>
-        </section>
+        <ContactSection />
       </main>
     </>
   );
