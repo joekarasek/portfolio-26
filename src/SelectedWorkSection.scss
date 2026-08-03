@@ -11,15 +11,14 @@
   }
 
   &__frame {
+    align-content: center;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: center;
     margin: 0 auto;
-    max-height: calc(100svh - var(--chrome-height));
     max-width: var(--page-canvas-width);
     min-height: calc(100svh - var(--chrome-height));
-    overflow-y: auto;
     padding-block: var(--space-xl);
     padding-inline: var(--gutter);
     pointer-events: auto;
@@ -48,16 +47,19 @@
     grid-area: 1 / 1;
     opacity: 0;
     pointer-events: none;
+    visibility: hidden;
 
     &:first-child {
       opacity: 1;
       pointer-events: auto;
+      visibility: visible;
     }
 
     &--static {
       grid-area: auto;
       opacity: 1;
       pointer-events: auto;
+      visibility: visible;
     }
   }
 
@@ -168,10 +170,12 @@
   }
 
   .work__frame {
+    align-content: center;
     display: grid;
     gap: var(--space-xl);
     grid-template-columns: minmax(0, 1fr) minmax(12rem, 14rem);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto;
+    justify-content: stretch;
   }
 
   .work__label {
@@ -180,12 +184,14 @@
   }
 
   .work__stage {
+    align-self: center;
     grid-column: 1;
     grid-row: 2;
   }
 
   .work__index {
-    align-content: start;
+    align-content: center;
+    align-self: center;
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
