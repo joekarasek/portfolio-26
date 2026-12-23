@@ -16,9 +16,6 @@ export type ResumeEducation = {
   detail: string;
 };
 
-export const resumeAbout =
-  "Systems-oriented engineering leader at the intersection of design, engineering, and AI. I architect enterprise-scale platforms, pioneer AI-powered workflows, and drive cross-organizational adoption backed by measurable business impact. Known for making the complex accessible through scalable systems, hands-on enablement, and deeper collaboration across disciplines.";
-
 export const resumeExperience: ResumeRole[] = [
   {
     company: "Nike",

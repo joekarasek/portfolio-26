@@ -1,5 +1,5 @@
 import "./About.scss";
-import { resumeAbout, resumeEducation, resumeExperience } from "./content/resume";
+import { resumeEducation, resumeExperience } from "./content/resume";
 import { SiteMeta } from "./SiteMeta";
 
 const DESCRIPTION =
@@ -16,8 +16,10 @@ export function AboutPage() {
           <div className="about__bio">
             <p>
               Hi, I&apos;m a lead design engineer at Nike with more than a decade of experience in
-              design and engineering. I&apos;ve worked for clients like Pega Systems, Memorial Sloan
-              Kettering, and the City of Portland.
+              design and engineering. I work where design, engineering, and AI meet: building
+              platforms teams can adopt, helping people across the organization use them, and making
+              the complicated parts easier to share. I&apos;ve worked for clients like Pega Systems,
+              Memorial Sloan Kettering, and the City of Portland.
             </p>
             <p>
               I live in Portland, Oregon, where I love to spend time with family, cook, play
@@ -28,11 +30,6 @@ export function AboutPage() {
             </p>
           </div>
         </header>
-
-        <section aria-labelledby="resume-about-heading" className="about__section">
-          <h2 id="resume-about-heading">About</h2>
-          <p>{resumeAbout}</p>
-        </section>
 
         <section aria-labelledby="resume-experience-heading" className="about__section">
           <h2 id="resume-experience-heading">Professional Experience</h2>
