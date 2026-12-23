@@ -1,5 +1,6 @@
 import type { RouteRecord } from "vite-react-ssg";
 
+import { AboutPage } from "./AboutPage";
 import { App } from "./App";
 import { ArticlePage } from "./ArticlePage";
 import { getPublishedArticles } from "./content/articles";
@@ -16,6 +17,10 @@ export const routes: RouteRecord[] = [
       {
         element: <App />,
         index: true,
+      },
+      {
+        element: <AboutPage />,
+        path: "about",
       },
       {
         element: <WritingIndexPage />,

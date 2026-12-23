@@ -1,0 +1,131 @@
+.about {
+  font-family: var(--font-family-base);
+  margin: 0 auto;
+  max-width: var(--page-canvas-width);
+  padding: calc(var(--chrome-height) + var(--space-2xl)) var(--gutter) var(--space-2xl);
+}
+
+.about__header {
+  border-bottom: 1px solid var(--color-line);
+  max-width: 46rem;
+  padding-block: clamp(3rem, 10vw, 6rem);
+
+  h1 {
+    font-family: var(--font-family-display);
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: var(--line-height-display);
+    margin: 0 0 var(--space-xl);
+    text-transform: uppercase;
+  }
+}
+
+.about__eyebrow {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-section-label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  margin: 0 0 var(--space-lg);
+  text-transform: uppercase;
+}
+
+.about__bio {
+  display: grid;
+  gap: var(--space-lg);
+  max-width: var(--essay-measure);
+
+  p {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body-lg);
+    margin: 0;
+  }
+}
+
+.about__section {
+  max-width: var(--essay-measure);
+  padding-block: var(--space-2xl);
+
+  h2 {
+    font-family: var(--font-family-base);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-lg);
+  }
+
+  > p {
+    margin: 0;
+  }
+}
+
+.about__roles,
+.about__education {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li {
+    border-top: 1px solid var(--color-line);
+    padding-block: var(--space-xl);
+  }
+
+  > li:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+}
+
+.about__role {
+  h3 {
+    font-family: var(--font-family-base);
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-sm);
+  }
+
+  p {
+    margin: 0 0 var(--space-lg);
+  }
+
+  .about__meta {
+    margin: 0 0 var(--space-md);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  li {
+    margin-bottom: 0.65em;
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+.about__education {
+  h3 {
+    font-family: var(--font-family-base);
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-sm);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.about__meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-proof);
+  margin: 0 0 var(--space-md);
+}

@@ -107,3 +107,38 @@ export function getVisibleArticles() {
 export function getArticleBySlug(slug: string) {
   return getVisibleArticles().find((article) => article.slug === slug);
 }
+
+export const SERIES_OVERVIEWS: Record<string, string> = {
+  "The Design Service System":
+    "A five-part series on what an organization can reliably get from design. It separates design libraries from the larger design service system, maps four kinds of service, and follows that map into leadership, AI, and an environmental addendum.",
+};
+
+export type ArticleSeriesGroup = {
+  articles: Article[];
+  overview?: string;
+  series: string;
+};
+
+export function groupArticlesBySeries(articlesToGroup: Article[]): ArticleSeriesGroup[] {
+  const groups: ArticleSeriesGroup[] = [];
+
+  for (const article of articlesToGroup) {
+    const existing = groups.find((group) => group.series === article.series);
+    if (existing) {
+      existing.articles.push(article);
+      continue;
+    }
+
+    groups.push({
+      articles: [article],
+      overview: SERIES_OVERVIEWS[article.series],
+      series: article.series,
+    });
+  }
+
+  return groups;
+}
+
+export function getSeriesArticles(series: string, source = getVisibleArticles()) {
+  return source.filter((article) => article.series === series);
+}

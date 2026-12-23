@@ -32,6 +32,9 @@ export function ChromeHeader() {
           Joseph Karasek
         </Link>
         <nav aria-label="Primary" className="chrome__nav">
+          <Link className="chrome__link" to="/about/">
+            About
+          </Link>
           <Link className="chrome__link" to="/writing/">
             Writing
           </Link>

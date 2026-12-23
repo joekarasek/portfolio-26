@@ -7,3 +7,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-sticky-capability-pillars.md`
   summary: Align reduced-motion `getServerSnapshot` with client preference for sticky sections.
   evidence: Both Work and Pillars use `() => false` for SSR snapshot; Vite SPA today, but hydrate flip remains if SSR is added.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-about-page.md`
+  summary: Serve nested SSG pages when the request omits the trailing slash.
+  evidence: Preview returns homepage HTML for `/about` and `/writing`; `/about/` and `/writing/` return the correct documents. This predates the About route.

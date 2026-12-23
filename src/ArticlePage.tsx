@@ -4,7 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import "./Writing.scss";
-import { getArticleBySlug, getVisibleArticles } from "./content/articles";
+import { getArticleBySlug, getSeriesArticles } from "./content/articles";
 import { getCanonicalUrl, SiteMeta } from "./SiteMeta";
 
 export function ArticlePage() {
@@ -15,10 +15,10 @@ export function ArticlePage() {
     return <ArticleNotFound />;
   }
 
-  const articles = getVisibleArticles();
+  const articles = getSeriesArticles(article.series);
   const articleIndex = articles.findIndex((candidate) => candidate.slug === article.slug);
-  const previous = articles[articleIndex - 1];
-  const next = articles[articleIndex + 1];
+  const previous = articleIndex > 0 ? articles[articleIndex - 1] : undefined;
+  const next = articleIndex >= 0 ? articles[articleIndex + 1] : undefined;
   const path = `/writing/${article.slug}/`;
   const canonicalUrl = getCanonicalUrl(path);
   const breadcrumbData = {
@@ -61,7 +61,7 @@ export function ArticlePage() {
         <article>
           <header className="article__header">
             <Link className="article__series" to="/writing/">
-              {article.series} · Part {article.order + 1}
+              {article.series} · Part {article.order}
             </Link>
             {article.status === "draft" ? (
               <span className="article__draft">Draft preview</span>

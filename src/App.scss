@@ -310,21 +310,51 @@
 }
 
 @media (max-width: 639px) {
+  .chrome__inner {
+    gap: var(--space-sm);
+  }
+
   .chrome__name {
-    font-size: 0.875rem;
-    max-width: 8.5rem;
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    max-width: none;
+    white-space: nowrap;
   }
 
   .chrome__nav {
-    gap: 0.75rem;
+    flex-shrink: 0;
+    gap: 0.5rem;
   }
 
   .chrome__link {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
+    min-height: 1.5rem;
+    padding-block: 0.25rem;
+    white-space: nowrap;
+  }
+
+  .chrome__theme {
+    min-width: 2.5rem;
   }
 
   .page__claims {
     flex-direction: column;
     gap: 0.15em;
+  }
+}
+
+@media (max-width: 359px) {
+  .chrome__inner {
+    gap: 0.35rem;
+    padding-inline: 0.75rem;
+  }
+
+  .chrome__name,
+  .chrome__link {
+    font-size: 0.75rem;
+  }
+
+  .chrome__nav {
+    gap: 0.35rem;
   }
 }

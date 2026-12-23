@@ -81,6 +81,79 @@
   }
 }
 
+.writing-series {
+  padding-block: clamp(2rem, 6vw, 3.5rem);
+
+  &__header {
+    max-width: var(--essay-measure);
+    padding-bottom: var(--space-xl);
+  }
+
+  &__kicker {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-section-label);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    margin: 0 0 var(--space-md);
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-family: var(--font-family-essay);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 var(--space-lg);
+  }
+
+  &__overview {
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-xl);
+  }
+
+  &__parts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      border-top: 1px solid var(--color-line);
+    }
+
+    li:last-child {
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    a {
+      align-items: baseline;
+      color: var(--color-text);
+      display: flex;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding-block: var(--space-sm);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--color-accent);
+      }
+    }
+
+    span {
+      color: var(--color-text-muted);
+      flex: 0 0 auto;
+      font-size: var(--font-size-section-label);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+  }
+
+  &__entries {
+    margin-top: var(--space-lg);
+  }
+}
+
 .writing-card {
   padding-block: clamp(2rem, 6vw, 3.5rem);
 
@@ -104,7 +177,8 @@
     text-transform: uppercase;
   }
 
-  h2 {
+  h2,
+  h3 {
     font-family: var(--font-family-essay);
     font-size: var(--font-size-essay-title);
     font-weight: 400;
@@ -353,6 +427,29 @@
     margin-block: var(--space-2xl);
   }
 
+  table {
+    border-collapse: collapse;
+    display: block;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-proof);
+    margin-block: 0 1.35em;
+    max-width: 100%;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.55em 0.85em 0.55em 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: 500;
+  }
+
   .footnotes {
     border-top: 1px solid var(--color-line);
     color: var(--color-text-muted);
@@ -364,6 +461,18 @@
     h2 {
       font-size: var(--font-size-title-role);
       margin-top: 0;
+    }
+
+    .sr-only {
+      border: 0;
+      clip: rect(0 0 0 0);
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      padding: 0;
+      position: absolute;
+      white-space: nowrap;
+      width: 1px;
     }
   }
 }
