@@ -1,16 +1,14 @@
 import { useLenis } from "lenis/react";
+import { Link, useLocation } from "react-router-dom";
 
 const CHROME_OFFSET = -56;
 
-type ChromeHeaderProps = {
-  onNavigate?: (targetId: string) => void;
-};
-
-export function ChromeHeader({ onNavigate }: ChromeHeaderProps) {
+export function ChromeHeader() {
   const lenis = useLenis();
+  const location = useLocation();
+  const isHome = location.pathname === "/";
 
   const scrollTo = (targetId: string) => {
-    onNavigate?.(targetId);
     const target = document.getElementById(targetId);
     if (!target) return;
 
@@ -25,12 +23,23 @@ export function ChromeHeader({ onNavigate }: ChromeHeaderProps) {
   return (
     <header className="chrome">
       <div className="chrome__inner">
-        <button className="chrome__name" type="button" onClick={() => scrollTo("top")}>
+        <Link className="chrome__name" to="/">
           Joseph Karasek
-        </button>
-        <button className="chrome__cta" type="button" onClick={() => scrollTo("contact")}>
-          Let&apos;s talk
-        </button>
+        </Link>
+        <nav aria-label="Primary" className="chrome__nav">
+          <Link className="chrome__link" to="/writing/">
+            Writing
+          </Link>
+          {isHome ? (
+            <button className="chrome__link" type="button" onClick={() => scrollTo("contact")}>
+              Let&apos;s talk
+            </button>
+          ) : (
+            <Link className="chrome__link" to="/#contact">
+              Let&apos;s talk
+            </Link>
+          )}
+        </nav>
       </div>
     </header>
   );

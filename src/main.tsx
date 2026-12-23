@@ -1,19 +1,11 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
 import "lenis/dist/lenis.css";
+import { ViteReactSSG } from "vite-react-ssg";
 
-import { App } from "./App";
-import { SmoothScroll } from "./SmoothScroll";
+import { routes } from "./routes";
 import "./styles/main.scss";
 
-if ("scrollRestoration" in history) {
+if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
   history.scrollRestoration = "manual";
 }
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <SmoothScroll>
-      <App />
-    </SmoothScroll>
-  </StrictMode>,
-);
+export const createRoot = ViteReactSSG({ routes });

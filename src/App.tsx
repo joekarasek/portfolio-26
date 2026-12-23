@@ -1,25 +1,27 @@
 import "./App.scss";
 
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 
 import { CapabilityPillarsSection } from "./CapabilityPillarsSection";
-import { ChromeHeader } from "./ChromeHeader";
 import { ContactSection } from "./ContactSection";
-import { ScrollProgress } from "./ScrollProgress";
 import { SelectedWorkSection } from "./SelectedWorkSection";
+import { SiteMeta } from "./SiteMeta";
+import { getPublishedArticles } from "./content/articles";
 import { RevealIn } from "./motion/RevealIn";
 import { RevealLines } from "./motion/RevealLines";
 
 export function App() {
   const aboutRef = useRef<HTMLElement>(null);
+  const featuredArticle = getPublishedArticles()[0];
 
   return (
     <>
-      <a className="skip-link" href="#about">
-        Skip to content
-      </a>
-      <ScrollProgress />
-      <ChromeHeader />
+      <SiteMeta
+        description="Joseph Karasek is a lead design engineer building design platforms, contributor communities, and agent workflows."
+        path="/"
+        title="Joseph Karasek"
+      />
       <main className="page">
         <section aria-labelledby="name-heading" className="page__view page__view--hook" id="top">
           <div className="page__view-inner page__view-inner--start page__hook">
@@ -80,6 +82,24 @@ export function App() {
         <CapabilityPillarsSection />
 
         <SelectedWorkSection />
+
+        {featuredArticle ? (
+          <section aria-labelledby="writing-heading" className="page__view page__view--writing">
+            <div className="page__view-inner page__view-inner--start page__writing">
+              <p className="page__writing-label">Latest writing</p>
+              <h2 className="page__writing-heading" id="writing-heading">
+                {featuredArticle.title}
+              </h2>
+              <p className="page__writing-summary">{featuredArticle.summary}</p>
+              <Link className="page__writing-link" to={`/writing/${featuredArticle.slug}/`}>
+                Read the article <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="page__writing-all" to="/writing/">
+                All writing
+              </Link>
+            </div>
+          </section>
+        ) : null}
 
         <ContactSection />
       </main>

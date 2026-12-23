@@ -34,7 +34,7 @@
   }
 
   &__name,
-  &__cta {
+  &__link {
     background: none;
     border: 0;
     color: inherit;
@@ -47,11 +47,19 @@
     font-size: var(--font-size-title-role);
     font-weight: 500;
     letter-spacing: 0.01em;
+    text-decoration: none;
   }
 
-  &__cta {
+  &__nav {
+    align-items: center;
+    display: flex;
+    gap: var(--space-lg);
+  }
+
+  &__link {
     color: var(--color-text-subtle);
     font-size: var(--font-size-title-role);
+    text-decoration: none;
     transition: color 0.2s ease;
 
     &:hover {
@@ -99,6 +107,10 @@
 
     &--about {
       min-height: 70svh;
+    }
+
+    &--writing {
+      min-height: 72svh;
     }
 
     &--contact {
@@ -209,6 +221,50 @@
     margin: 0 0 var(--space-lg);
   }
 
+  &__writing {
+    border-block: 1px solid var(--color-outline);
+    padding-block: clamp(3rem, 8vw, 5rem);
+  }
+
+  &__writing-label {
+    color: var(--color-text-subtle);
+    font-size: var(--font-size-section-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    margin: 0 0 var(--space-lg);
+    text-transform: uppercase;
+  }
+
+  &__writing-heading {
+    font-family: var(--font-family-display);
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin: 0 0 var(--space-lg);
+    max-width: 16ch;
+  }
+
+  &__writing-summary {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body-lg);
+    margin: 0 0 var(--space-xl);
+    max-width: var(--content-narrow);
+  }
+
+  &__writing-link,
+  &__writing-all {
+    color: var(--color-accent);
+    display: inline-block;
+    margin-right: var(--space-lg);
+    min-height: 44px;
+    padding-block: var(--space-sm);
+  }
+
+  &__writing-all {
+    color: var(--color-text-muted);
+  }
+
   &__contact {
     max-width: min(40rem, 100%);
     width: auto;
@@ -257,7 +313,6 @@
     list-style: none;
     margin: 0;
     padding: 0;
-
 
     li:first-child a {
       font-size: clamp(1.0625rem, 2vw, 1.25rem);

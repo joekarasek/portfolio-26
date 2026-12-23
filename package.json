@@ -5,19 +5,25 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && NODE_OPTIONS=--experimental-require-module vite-react-ssg build",
     "preview": "vite preview",
+    "test": "vitest run",
     "lint": "oxlint src vite.config.ts",
-    "fmt": "oxfmt src vite.config.ts index.html",
-    "fmt:check": "oxfmt --check src vite.config.ts index.html"
+    "fmt": "oxfmt src content vite.config.ts index.html",
+    "fmt:check": "oxfmt --check src content vite.config.ts index.html"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
     "@fontsource/newsreader": "^5.3.0",
+    "front-matter": "^4.0.2",
     "gsap": "^3.15.0",
     "lenis": "^1.3.25",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "react-helmet-async": "^1.3.0",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^6.30.1",
+    "remark-gfm": "^4.0.1",
     "split-type": "^0.3.4"
   },
   "devDependencies": {
@@ -28,6 +34,8 @@
     "oxlint": "^1.16.0",
     "sass": "^1.89.2",
     "typescript": "~5.8.3",
-    "vite": "^7.0.4"
+    "vite": "^7.0.4",
+    "vite-react-ssg": "^0.9.3",
+    "vitest": "^5.1.2"
   }
 }
