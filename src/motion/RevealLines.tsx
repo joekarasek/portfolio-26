@@ -12,6 +12,7 @@ type RevealLinesProps = {
   /** Longer hold before fade-out when true. */
   holdVisible?: boolean;
   id?: string;
+  persist?: boolean;
   /** When true, animates on mount instead of on scroll. */
   immediate?: boolean;
   /** Pin scroll range to a parent section instead of this element. */
@@ -28,6 +29,7 @@ export function RevealLines({
   holdVisible = true,
   id,
   immediate = false,
+  persist = false,
   scrollTriggerRef,
   resolveAtEnd = false,
 }: RevealLinesProps) {
@@ -69,6 +71,7 @@ export function RevealLines({
     const timeline = createScrollRevealTimeline(lines, element, {
       delay,
       holdVisible,
+      persist,
       resolveAtEnd,
       scrollTriggerEl: scrollTriggerRef?.current,
       variant: "lines",
@@ -78,7 +81,7 @@ export function RevealLines({
       killScrollTimeline(timeline);
       split.revert();
     };
-  }, [children, delay, holdVisible, immediate, resolveAtEnd, scrollTriggerRef]);
+  }, [children, delay, holdVisible, immediate, persist, resolveAtEnd, scrollTriggerRef]);
 
   return createElement(
     Tag,

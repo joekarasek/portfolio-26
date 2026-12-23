@@ -18,7 +18,7 @@ export function WritingIndexPage() {
       <main className="writing-index">
         <header className="writing-index__header">
           <p className="writing-index__eyebrow">Writing</p>
-          <h1>Ideas for systems that hold.</h1>
+          <h1>Contents</h1>
           <p>
             Essays on the assets, relationships, and operating choices that make design work at
             organizational scale.
@@ -82,7 +82,7 @@ function ArticleCard({ article }: ArticleCardProps) {
         className="writing-card__link"
         to={`/writing/${article.slug}/`}
       >
-        Read article <span aria-hidden="true">→</span>
+        Read essay
       </Link>
     </article>
   );

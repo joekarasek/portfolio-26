@@ -169,11 +169,7 @@ export function stickyPanelProgressForIndex(index: number, count: number) {
  * Frame stickiness is CSS (`position: sticky`) — no ScrollTrigger pin.
  * Panels never overlap: exit completes before enter begins.
  */
-export function createStickyPanelScrub({
-  onIndexChange,
-  panels,
-  trigger,
-}: StickyPanelsOptions) {
+export function createStickyPanelScrub({ onIndexChange, panels, trigger }: StickyPanelsOptions) {
   if (prefersReducedMotion() || panels.length === 0) {
     return null;
   }

@@ -8,6 +8,7 @@ export const SCROLL_SETTLE_END = "bottom bottom";
 type ScrollRevealOptions = {
   delay?: number;
   holdVisible?: boolean;
+  persist?: boolean;
   resolveAtEnd?: boolean;
   scrub?: number;
   scrollTriggerEl?: Element | null;
@@ -22,6 +23,7 @@ export function createScrollRevealTimeline(
   {
     delay = 0,
     holdVisible = true,
+    persist = false,
     resolveAtEnd = false,
     scrub = 0.65,
     scrollTriggerEl,
@@ -42,7 +44,7 @@ export function createScrollRevealTimeline(
 
   const timeline = gsap.timeline({
     scrollTrigger: {
-      end: resolveAtEnd ? SCROLL_SETTLE_END : SCROLL_ENTER_END,
+      end: persist || resolveAtEnd ? SCROLL_SETTLE_END : SCROLL_ENTER_END,
       invalidateOnRefresh: true,
       scrub,
       start: SCROLL_ENTER_START,
@@ -60,13 +62,13 @@ export function createScrollRevealTimeline(
   });
 
   timeline.to(targets, {
-    duration: resolveAtEnd ? settleHoldDuration : holdDuration,
+    duration: persist || resolveAtEnd ? settleHoldDuration : holdDuration,
     opacity: 1,
     stagger: isLines ? 0 : undefined,
     [yProp]: 0,
   });
 
-  if (!resolveAtEnd) {
+  if (!persist && !resolveAtEnd) {
     timeline.to(targets, {
       duration: exitDuration,
       ease: "power1.in",

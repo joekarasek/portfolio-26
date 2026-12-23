@@ -31,7 +31,6 @@
 
   &:hover {
     color: var(--color-accent);
-    transform: translateX(4px);
 
     &::after {
       transform: scaleX(1);

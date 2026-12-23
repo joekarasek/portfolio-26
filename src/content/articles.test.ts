@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { getArticleStaticPaths } from "../routes";
-import {
-  getAllArticles,
-  getPublishedArticles,
-  getVisibleArticles,
-  parseArticle,
-} from "./articles";
+import { getAllArticles, getPublishedArticles, getVisibleArticles, parseArticle } from "./articles";
 
 describe("article content", () => {
   it("loads the five series entries in order", () => {

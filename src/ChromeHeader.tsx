@@ -1,6 +1,8 @@
 import { useLenis } from "lenis/react";
 import { Link, useLocation } from "react-router-dom";
 
+import { ThemeControl } from "./ThemeControl";
+
 const CHROME_OFFSET = -56;
 
 export function ChromeHeader() {
@@ -17,7 +19,10 @@ export function ChromeHeader() {
       return;
     }
 
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   return (
@@ -30,6 +35,7 @@ export function ChromeHeader() {
           <Link className="chrome__link" to="/writing/">
             Writing
           </Link>
+          <ThemeControl />
           {isHome ? (
             <button className="chrome__link" type="button" onClick={() => scrollTo("contact")}>
               Let&apos;s talk

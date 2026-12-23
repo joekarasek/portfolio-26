@@ -7,33 +7,33 @@
 
 .writing-index {
   &__header {
-    border-bottom: 1px solid var(--color-outline);
-    max-width: var(--content-max-width);
-    padding-block: clamp(3rem, 10vw, 7rem);
+    border-bottom: 1px solid var(--color-line);
+    max-width: 46rem;
+    padding-block: clamp(3rem, 10vw, 6rem);
 
     h1 {
       font-family: var(--font-family-display);
-      font-size: clamp(3rem, 9vw, 6rem);
+      font-size: clamp(3.5rem, 10vw, 7rem);
       font-weight: 400;
-      letter-spacing: -0.035em;
-      line-height: 0.96;
+      letter-spacing: 0.01em;
+      line-height: var(--line-height-display);
       margin: 0 0 var(--space-xl);
-      text-wrap: balance;
+      text-transform: uppercase;
     }
 
     > p:last-child {
       color: var(--color-text-muted);
       font-size: var(--font-size-body-lg);
       margin: 0;
-      max-width: 34rem;
+      max-width: var(--essay-measure);
     }
   }
 
   &__eyebrow {
-    color: var(--color-text-subtle);
+    color: var(--color-text-muted);
     font-size: var(--font-size-section-label);
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     margin: 0 0 var(--space-lg);
     text-transform: uppercase;
   }
@@ -55,13 +55,13 @@
     }
 
     h2 {
-      font-family: var(--font-family-display);
-      font-size: 1.75rem;
-      font-weight: 400;
+      font-family: var(--font-family-base);
+      font-size: 1.125rem;
+      font-weight: 500;
     }
 
     p {
-      color: var(--color-text-subtle);
+      color: var(--color-text-muted);
       font-size: var(--font-size-proof);
     }
   }
@@ -73,44 +73,45 @@
   padding: 0;
 
   > li {
-    border-top: 1px solid var(--color-outline);
+    border-top: 1px solid var(--color-line);
   }
 
   > li:last-child {
-    border-bottom: 1px solid var(--color-outline);
+    border-bottom: 1px solid var(--color-line);
   }
 }
 
 .writing-card {
-  padding-block: clamp(2rem, 6vw, 4rem);
+  padding-block: clamp(2rem, 6vw, 3.5rem);
 
   &__meta {
     align-items: center;
-    color: var(--color-text-subtle);
+    color: var(--color-text-muted);
     display: flex;
     flex-wrap: wrap;
-    font-size: var(--font-size-section-label);
+    font-size: var(--font-size-essay-meta);
     gap: var(--space-sm) var(--space-lg);
-    letter-spacing: 0.06em;
     margin-bottom: var(--space-lg);
-    text-transform: uppercase;
   }
 
   &__draft,
   .article__draft {
-    border: 1px solid var(--color-outline-strong);
-    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-section-label);
+    letter-spacing: 0.08em;
     padding: 0.15rem var(--space-sm);
+    text-transform: uppercase;
   }
 
   h2 {
-    font-family: var(--font-family-display);
-    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-family: var(--font-family-essay);
+    font-size: var(--font-size-essay-title);
     font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
     margin: 0 0 var(--space-sm);
-    max-width: 18ch;
+    max-width: 22ch;
 
     a {
       color: inherit;
@@ -124,88 +125,92 @@
 
   &__subtitle {
     color: var(--color-text-muted);
-    font-family: var(--font-family-display);
-    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-family: var(--font-family-essay);
+    font-size: 1.25rem;
     margin: 0 0 var(--space-lg);
-    max-width: 40rem;
+    max-width: var(--essay-measure);
   }
 
   &__summary {
     margin: 0 0 var(--space-lg);
-    max-width: var(--content-max-width);
+    max-width: var(--essay-measure);
   }
 
   &__link {
-    color: var(--color-accent);
+    color: var(--color-text);
     display: inline-flex;
-    gap: var(--space-sm);
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+
+    &:hover {
+      color: var(--color-accent);
+    }
   }
 }
 
 .article {
-  max-width: 68rem;
+  max-width: var(--page-canvas-width);
   padding-bottom: clamp(4rem, 10vw, 8rem);
 
   > article {
     margin-inline: auto;
-    max-width: 46rem;
+    max-width: var(--essay-measure);
   }
 
   &__header {
-    border-bottom: 1px solid var(--color-outline);
-    padding-block: clamp(3rem, 9vw, 6rem);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(2.5rem, 8vw, 5rem);
 
     h1 {
-      font-family: var(--font-family-display);
-      font-size: clamp(2.75rem, 8vw, 5rem);
+      font-family: var(--font-family-essay);
+      font-size: var(--font-size-essay-title);
       font-weight: 400;
-      letter-spacing: -0.035em;
-      line-height: 0.98;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
       margin: var(--space-lg) 0;
       text-wrap: balance;
+      animation: article-title-in 0.45s ease both;
     }
   }
 
   &__series {
-    color: var(--color-accent);
+    color: var(--color-text-muted);
+
+    &:hover {
+      color: var(--color-accent);
+    }
     font-size: var(--font-size-section-label);
     font-weight: 500;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.14em;
     text-decoration: none;
     text-transform: uppercase;
   }
 
   &__draft {
-    border: 1px solid var(--color-outline-strong);
-    border-radius: 9999px;
-    color: var(--color-text-subtle);
-    font-size: var(--font-size-section-label);
-    letter-spacing: 0.08em;
     margin-left: var(--space-md);
-    padding: 0.2rem var(--space-sm);
-    text-transform: uppercase;
   }
 
   &__subtitle {
     color: var(--color-text-muted);
-    font-family: var(--font-family-display);
-    font-size: clamp(1.35rem, 3vw, 1.75rem);
-    line-height: 1.35;
+    font-family: var(--font-family-essay);
+    font-size: 1.25rem;
+    line-height: 1.4;
     margin: 0 0 var(--space-xl);
-    max-width: 34rem;
   }
 
   &__byline {
-    color: var(--color-text-subtle);
+    color: var(--color-text-muted);
     display: flex;
     flex-wrap: wrap;
-    font-size: var(--font-size-proof);
+    font-size: var(--font-size-essay-meta);
     gap: var(--space-sm) var(--space-lg);
   }
 
   &__draft-notes {
-    background: color-mix(in srgb, var(--color-accent) 6%, var(--color-bg));
-    border-left: 3px solid var(--color-accent);
+    background: var(--color-surface);
+    border-left: 2px solid var(--color-accent);
     margin-block: var(--space-2xl);
     padding: var(--space-lg);
 
@@ -221,29 +226,34 @@
   }
 
   &__navigation {
-    border-top: 1px solid var(--color-outline);
+    border-top: 1px solid var(--color-line);
     display: grid;
     gap: var(--space-xl);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: clamp(4rem, 10vw, 8rem);
+    margin: clamp(4rem, 10vw, 8rem) auto 0;
+    max-width: var(--essay-measure);
     padding-top: var(--space-xl);
   }
 
   &__navigation-link {
     color: var(--color-text);
-    font-family: var(--font-family-display);
-    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-    line-height: 1.2;
+    font-family: var(--font-family-essay);
+    font-size: 1.25rem;
+    line-height: 1.25;
     text-decoration: none;
 
     span {
-      color: var(--color-text-subtle);
+      color: var(--color-text-muted);
       display: block;
       font-family: var(--font-family-base);
       font-size: var(--font-size-section-label);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       margin-bottom: var(--space-sm);
       text-transform: uppercase;
+    }
+
+    &:hover {
+      color: var(--color-accent);
     }
 
     &--next {
@@ -255,8 +265,8 @@
     min-height: 80svh;
 
     h1 {
-      font-family: var(--font-family-display);
-      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-family: var(--font-family-essay);
+      font-size: var(--font-size-essay-title);
       font-weight: 400;
       margin-bottom: var(--space-md);
     }
@@ -264,14 +274,14 @@
 }
 
 .prose {
-  font-family: var(--font-family-display);
-  font-size: clamp(1.18rem, 2.2vw, 1.35rem);
-  line-height: 1.68;
-  padding-top: clamp(2.5rem, 7vw, 5rem);
+  font-family: var(--font-family-essay);
+  font-size: var(--font-size-essay-body);
+  line-height: var(--line-height-essay);
+  padding-top: clamp(2.5rem, 7vw, 4rem);
 
   > :first-child {
-    font-size: clamp(1.45rem, 3vw, 1.75rem);
-    line-height: 1.5;
+    font-size: 1.25rem;
+    line-height: 1.55;
     margin-top: 0;
   }
 
@@ -286,13 +296,13 @@
   }
 
   h2 {
-    font-size: clamp(1.75rem, 4vw, 2.4rem);
-    margin: 3em 0 0.8em;
+    font-size: clamp(1.5rem, 3vw, 1.85rem);
+    margin: 2.6em 0 0.8em;
   }
 
   h3 {
-    font-size: clamp(1.25rem, 3vw, 1.55rem);
-    margin: 2.4em 0 0.6em;
+    font-size: 1.25rem;
+    margin: 2.2em 0 0.6em;
   }
 
   p,
@@ -317,15 +327,18 @@
   }
 
   a {
-    color: var(--color-accent);
+    color: var(--color-text);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.16em;
+
+    &:hover {
+      color: var(--color-accent);
+    }
   }
 
   blockquote {
     border-left: 2px solid var(--color-accent);
     color: var(--color-text-muted);
-    font-size: 1.15em;
     margin-inline: 0;
     padding: 0.2em 0 0.2em var(--space-lg);
 
@@ -336,12 +349,12 @@
 
   hr {
     border: 0;
-    border-top: 1px solid var(--color-outline);
+    border-top: 1px solid var(--color-line);
     margin-block: var(--space-2xl);
   }
 
   .footnotes {
-    border-top: 1px solid var(--color-outline);
+    border-top: 1px solid var(--color-line);
     color: var(--color-text-muted);
     font-family: var(--font-family-base);
     font-size: var(--font-size-proof);
@@ -362,5 +375,23 @@
 
   .article__navigation-link--next {
     text-align: left;
+  }
+}
+
+@keyframes article-title-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article__header h1 {
+    animation: none;
   }
 }

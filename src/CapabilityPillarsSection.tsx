@@ -1,5 +1,6 @@
 import "./CapabilityPillarsSection.scss";
 
+import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { getReducedMotion, ScrollTrigger, subscribeReducedMotion } from "./motion/gsap";
@@ -24,10 +25,9 @@ const PILLARS: CapabilityPillar[] = [
     name: "Engineering",
     label: "01 / Engineering",
     headline: "Platforms that consolidate and perform",
-    oneLiner:
-      "One foundation instead of ten. Faster pages. Less rework for every team downstream.",
+    oneLiner: "One foundation instead of ten. Faster pages. Less rework for every team downstream.",
     proof:
-      "Architecture that replaces splintered libraries with one foundation teams can trust and extend.",
+      "Led consolidation of legacy design systems into Podium at Nike: 84% smaller component bundles, 15% faster page loads on Nike.com.",
   },
   {
     id: "design",
@@ -37,7 +37,7 @@ const PILLARS: CapabilityPillar[] = [
     oneLiner:
       "Shared language for designers. Shared components for engineers. One source of truth, not a side project.",
     proof:
-      "Systems treated as shared infrastructure — from consumer surfaces to internal product suites.",
+      "Built consumer and enterprise systems from concept to adoption: 200+ internal products at Nike, plus Science Magazine, Puppet, and Memorial Sloan Kettering in consulting.",
   },
   {
     id: "leadership",
@@ -46,7 +46,7 @@ const PILLARS: CapabilityPillar[] = [
     headline: "Adoption through enablement",
     oneLiner: "Champions, not mandates. Coaching that turns skeptics into contributors.",
     proof:
-      "Workshops, pair programming, and champion networks — plus roadmap ownership through leadership transitions.",
+      "Grew a 250+ contributor community through workshops, pair programming, and cross-org champion networks. Also owned roadmap and stakeholder leadership through team transitions.",
   },
   {
     id: "ai",
@@ -56,7 +56,7 @@ const PILLARS: CapabilityPillar[] = [
     oneLiner:
       "AI that respects your design language. Workflows that empower designers without replacing them.",
     proof:
-      "Selected for Nike's AI Tiger Team. Shaping AI-readable design protocols as the next layer beyond shared components.",
+      "Selected for Nike's AI Tiger Team. Built an MCP server for design-system access and a Code-to-Design workflow for variation complexity teams had written off.",
   },
 ];
 
@@ -65,14 +65,15 @@ export function CapabilityPillarsSection() {
   const chromeRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotion,
-    () => false,
-  );
+  const lenis = useLenis();
+  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion) {
+      const hashId = window.location.hash.replace(/^#/, "");
+      if (hashId) document.getElementById(hashId)?.scrollIntoView({ block: "start" });
+      return;
+    }
 
     const section = sectionRef.current;
     const chrome = chromeRef.current;
@@ -91,28 +92,42 @@ export function CapabilityPillarsSection() {
       trigger: section,
     });
 
-    const hashId = window.location.hash.replace(/^#/, "");
-    const hashIndex = PILLARS.findIndex((pillar) => pillar.id === hashId);
-    if (hashIndex > 0) {
-      scrollSectionToPanelProgress(section, hashIndex, PILLARS.length);
-      setActiveIndex(hashIndex);
-    }
+    const seekHash = () => {
+      const hashId = window.location.hash.replace(/^#/, "");
+      const hashIndex = PILLARS.findIndex((pillar) => pillar.id === hashId);
+      if (hashIndex === 0) {
+        section.scrollIntoView({ block: "start" });
+        return;
+      }
+      if (hashIndex > 0) {
+        scrollSectionToPanelProgress(section, hashIndex, PILLARS.length, lenis);
+      }
+    };
+
+    seekHash();
+    const hashTimer = window.setTimeout(seekHash, 80);
 
     const onResize = () => ScrollTrigger.refresh();
+    const onHashChange = () => seekHash();
     window.addEventListener("resize", onResize);
+    window.addEventListener("hashchange", onHashChange);
 
     let cancelled = false;
     void document.fonts?.ready.then(() => {
-      if (!cancelled) ScrollTrigger.refresh();
+      if (cancelled) return;
+      ScrollTrigger.refresh();
+      seekHash();
     });
 
     return () => {
       cancelled = true;
+      window.clearTimeout(hashTimer);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("hashchange", onHashChange);
       cleanupFrame?.();
       cleanupScrub?.();
     };
-  }, [reducedMotion]);
+  }, [lenis, reducedMotion]);
 
   const activeName = PILLARS[activeIndex]?.name ?? "";
 
@@ -207,6 +222,7 @@ function scrollSectionToPanelProgress(
   section: HTMLElement,
   index: number,
   count: number,
+  lenis: ReturnType<typeof useLenis>,
 ) {
   if (count <= 1 || index <= 0) return;
 
@@ -220,6 +236,11 @@ function scrollSectionToPanelProgress(
   const progress = stickyPanelProgressForIndex(index, count);
   const targetY = startY + progress * Math.max(0, endY - startY);
 
-  window.scrollTo({ behavior: "instant", top: targetY });
+  if (lenis) {
+    lenis.scrollTo(targetY, { immediate: true });
+  } else {
+    window.scrollTo({ behavior: "instant", top: targetY });
+  }
   ScrollTrigger.refresh();
+  ScrollTrigger.update();
 }

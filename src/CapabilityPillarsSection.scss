@@ -1,5 +1,4 @@
 .pillars {
-  // ~0.8 viewport per pillar + buffer for crossfade hold
   height: 260vh;
   margin-inline: calc(-1 * var(--gutter));
   max-width: none;
@@ -39,7 +38,7 @@
   &__stage {
     display: grid;
     flex: 0 1 auto;
-    max-width: var(--content-max-width);
+    max-width: min(100%, 52rem);
     width: 100%;
   }
 
@@ -69,33 +68,35 @@
     gap: var(--space-2xl);
     list-style: none;
     margin: 0;
-    max-width: var(--content-max-width);
+    max-width: min(100%, 52rem);
     padding: 0;
   }
 
   &__label {
-    color: var(--color-text-subtle);
+    color: var(--color-text-muted);
     font-size: var(--font-size-section-label);
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     margin: 0 0 var(--space-md);
     text-transform: uppercase;
   }
 
   &__headline {
     font-family: var(--font-family-display);
-    font-size: var(--font-size-pillar-headline);
+    font-size: var(--font-size-chapter);
     font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: var(--line-height-tight);
-    margin: 0 0 var(--space-sm);
+    letter-spacing: 0.01em;
+    line-height: var(--line-height-display);
+    margin: 0 0 var(--space-md);
+    max-width: 18ch;
+    text-transform: uppercase;
   }
 
   &__one-liner {
     font-size: var(--font-size-body-lg);
     line-height: 1.55;
     margin: 0 0 var(--space-md);
-    max-width: var(--content-narrow);
+    max-width: 36rem;
   }
 
   &__proof {
@@ -103,7 +104,7 @@
     font-size: var(--font-size-proof);
     line-height: var(--line-height-base);
     margin: 0;
-    max-width: var(--content-narrow);
+    max-width: 36rem;
   }
 
   &__index {
@@ -116,20 +117,24 @@
 
   &__index-item {
     align-items: baseline;
-    color: var(--color-text-subtle);
+    color: var(--color-text-muted);
     display: flex;
     gap: var(--space-sm);
     transition: color 0.25s ease;
 
     &.is-active {
       color: var(--color-text);
+
+      .pillars__index-num {
+        color: var(--color-text);
+      }
     }
   }
 
   &__index-num {
     font-size: var(--font-size-section-label);
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
   }
 
   &__index-title {
@@ -161,7 +166,7 @@
     }
 
     .pillars__stack {
-      max-width: var(--content-max-width);
+      max-width: min(100%, 52rem);
       width: 100%;
     }
   }
@@ -187,7 +192,6 @@
     align-content: center;
     display: grid;
     gap: var(--space-xl);
-    // Flipped vs .work: index left, copy right
     grid-template-columns: minmax(12rem, 14rem) minmax(0, 1fr);
     grid-template-rows: auto;
     justify-content: stretch;
@@ -248,7 +252,7 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-2xl);
-      max-width: var(--content-max-width);
+      max-width: min(100%, 52rem);
     }
 
     .pillars__index {

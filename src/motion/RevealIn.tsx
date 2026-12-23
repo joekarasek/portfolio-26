@@ -10,6 +10,7 @@ type RevealInProps = {
   delay?: number;
   holdVisible?: boolean;
   id?: string;
+  persist?: boolean;
   /** When true, animates on mount instead of on scroll. */
   immediate?: boolean;
   scrollTriggerRef?: RefObject<Element | null>;
@@ -24,6 +25,7 @@ export function RevealIn({
   holdVisible = true,
   id,
   immediate = false,
+  persist = false,
   scrollTriggerRef,
   resolveAtEnd = false,
 }: RevealInProps) {
@@ -52,6 +54,7 @@ export function RevealIn({
     const timeline = createScrollRevealTimeline(element, element, {
       delay,
       holdVisible,
+      persist,
       resolveAtEnd,
       scrollTriggerEl: scrollTriggerRef?.current,
       variant: "block",
@@ -60,7 +63,7 @@ export function RevealIn({
     return () => {
       killScrollTimeline(timeline);
     };
-  }, [children, delay, holdVisible, immediate, resolveAtEnd, scrollTriggerRef]);
+  }, [children, delay, holdVisible, immediate, persist, resolveAtEnd, scrollTriggerRef]);
 
   return createElement(Tag, { className, id, ref }, children);
 }
