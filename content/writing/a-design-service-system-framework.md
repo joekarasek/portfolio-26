@@ -1,21 +1,23 @@
 ---
 title: A Design Service System Framework
 subtitle: Provisioning, regulating, supporting, and cultural services, and why they have to be managed together
-summary: A four-part framework names the services a design organization provides, including the work an inventory of libraries cannot show.
+summary: A four-part framework names the services a design service system provides, including the work an inventory of libraries cannot show.
 slug: a-design-service-system-framework
 series: The Design Service System
 order: 2
 status: published
 date: 2026-12-23
 draftNotes:
-  - Round 2. Framework article. Ecology appears after the opening map, then the category sections.
-  - Tease article 5 for further environmental reflections.
+  - Round 4. Humanizer pass on the round-3 series drafts.
+  - Framework article. Ecology origin stays in this piece; there is no later addendum.
   - Tease article 3 for the leadership and investment discussion.
   - Verify Millennium Ecosystem Assessment wording and page references before publication.
   - Cultural services are treated as both internal shared meaning and customer-facing coherence.
 ---
 
-A design service system is what an organization can reliably get from design. Those services fall into four categories.
+## The design service system framework
+
+The design service system framework groups services into four categories.
 
 **Provisioning services** are the assets teams can pick up and use, including design libraries.
 
@@ -25,25 +27,19 @@ A design service system is what an organization can reliably get from design. Th
 
 **Cultural services** create shared meaning, inside the organization and in the experience customers encounter.
 
-The categories overlap. They are a map of what the organization provides, including the work a library inventory cannot show.
+## Where this framework comes from
 
-## Where the categories come from
+The four categories in this framework come from the concept of *ecosystem services*. The UN's Millennium Ecosystem Assessment grouped ecosystem services as provisioning, such as food and timber; regulating, such as climate and water flow; cultural, such as recreation and identity; and supporting, the processes that make the other services possible, such as soil formation and nutrient cycling.[^1]
 
-These four categories come from environmental science. The Millennium Ecosystem Assessment grouped ecosystem services as provisioning, such as food and timber; regulating, such as climate and water flow; cultural, such as recreation and identity; and supporting, the processes that make the other services possible, such as soil formation and nutrient cycling.[^1]
-
-That origin matters because the management problem is familiar. People tend to manage what they can count. Timber is tangible. It can be priced, transported, and sold. A forest also influences water flow, retains soil, stores carbon, and creates recreation, identity, and a sense of place. Those benefits are easier to miss until they weaken.
+That origin matters because the management problem is familiar. People tend to manage what they can count. Timber is tangible. It can be priced, transported, and sold. But a forest also influences water flow, retains soil, stores carbon, and creates recreation, identity, and a sense of place. Those benefits are easier to miss until they weaken or disappear.
 
 Ecosystem-services language gave managers a way to name more than the most visible output. Neglected value became discussable in the same conversation as timber.
 
-The parallel with design work is a management parallel. Humans manage ecosystem services by deciding which benefits a landscape is expected to provide, who depends on those benefits, what happens when one is maximized at the expense of the others, and which feedback arrives late. Design service systems raise the same kind of questions. Design libraries are the tangible output. They are essential. They are also the part we already know how to see. The other services are easier to underfund because they do not ship as a package.
+The parallel with design work is about management. Humans manage ecosystem services by deciding which benefits a landscape is expected to provide, who depends on those benefits, what happens when one is maximized at the expense of the others, and which feedback arrives late. A *design service system framework* raises the same kind of questions. Design libraries are the tangible output. They are essential. They are also the part we already know how to see. The other services are easier to underfund because they do not ship as a tangible package.
 
-The borrowed names are an analogy. In the assessment, supporting services are ecological processes such as soil formation. In a design organization, supporting services are the human and operational work that makes the other services possible. The shared idea is dependence: some services exist so the others can keep functioning.
+The framework has limits. The categories overlap. Valuing an ecosystem only through services to people leaves other important ethical and moral considerations out. Organizations are not ecosystems, and software components are not trees. Still, used thoughtfully, the framework offers a useful question:
 
-The framework has limits. The categories overlap. Valuing an ecosystem only through services to people leaves other questions out. Organizations are not ecosystems, and software components are not trees. Used carefully, the framework still offers a useful question:
-
-> What valuable work is the system doing that our inventory does not show?
-
-A later article returns to the environmental lens. The rest of this piece uses the four categories as a map of design services.
+> What valuable services are we not considering because they are not readily measurable or tangible?
 
 ## Provisioning: what teams can pick up and use
 
@@ -73,7 +69,7 @@ Design libraries belong here. They are one provisioned service of the larger sys
 
 ## Regulating: how coherence survives change
 
-**Regulating services** keep the system from becoming a pile of individually reasonable decisions.
+**Regulating services** keep the system from becoming an incoherent pile of individually reasonable decisions.
 
 They include:
 
@@ -85,9 +81,9 @@ They include:
 - mechanisms for resolving conflicting standards;
 - rules for experimentation and graduation into infrastructure.
 
-Leaders, central teams, and product teams depend on these services to know what is standard, who can change it, and when divergence is allowed. The word _regulating_ can sound bureaucratic. In practice, regulation is how a shared system remains capable of change without becoming arbitrary.
+Leaders, central teams, and product teams depend on these services to know what is standard, who can change it, and when divergence is allowed. The word *regulating* can sound bureaucratic. In practice, regulation is how a shared system remains capable of change without becoming arbitrary.
 
-Local exceptions are the usual test. When a product team needs a pattern the shared library does not handle, the organization still has to decide whether the exception stays local, whether it exposes a general gap, who evaluates it, and how other teams learn from the result. Without that regulating service, local solutions accumulate users, and later convergence is expensive.
+Local exceptions are the usual test. When a product team needs a pattern the shared library does not handle, the organization still has to decide whether the exception stays local, whether it exposes a general gap, who evaluates it, and how other teams learn from the result. Without that regulating service, local solutions accumulate, and later convergence is expensive.
 
 Governance is the feedback and authority that makes those decisions possible while the exception is still small. When regulating services fail, the organization discovers its standards only after several of them already have dependents.
 
@@ -118,7 +114,7 @@ When supporting services fail, adoption stalls even if the library is complete. 
 
 ## Cultural: why coherence means something
 
-**Cultural services** produce shared meaning. That includes meaning inside the organization and a coherent experience for customers.
+**Cultural services** produce shared meaning. That includes both meaning inside the organization and a coherent experience for customers.
 
 They include:
 
@@ -157,15 +153,15 @@ Value is created through those interactions. No design library can do it alone.
 
 One tradition of socio-technical study has a durable finding: optimizing the technical part alone can make the whole system worse.[^4] A faster library, a new generator, or a more complete token set can improve the visible artifact while leaving ownership, learning, and trust unchanged.
 
-## From the map to the leadership conversation
+## From the framework to the leadership conversation
 
 The framework makes the design service system discussable as a set of services the business depends on. Design libraries remain part of that set. They sit beside the regulating, supporting, and cultural services that determine whether the libraries stay useful.
 
-The next article takes this map into the leadership conversation: from what design libraries the organization needs to what design services it needs.
+The next article takes this map into the leadership conversation: from which design libraries the organization needs to which design services it needs.
 
-[^1]: Millennium Ecosystem Assessment, _Ecosystems and Human Well-being: A Framework for Assessment_ (2003). Source for the provisioning, regulating, cultural, and supporting categories. [PDF](https://www.millenniumassessment.org/documents/document.300.aspx.pdf)
+[^1]: Millennium Ecosystem Assessment, *Ecosystems and Human Well-being: A Framework for Assessment* (2003). Source for the provisioning, regulating, cultural, and supporting categories. [PDF](https://www.millenniumassessment.org/documents/document.300.aspx.pdf)
 
-[^2]: Carola Seyffarth et al., “Improving Design System Adoption with Inner Source,” _CHI EA ’25_ (2025). The case study reports knowledge, evolution, flexibility, and documentation barriers and proposes shared ownership mechanisms. [ACM Digital Library](https://dl.acm.org/doi/10.1145/3706599.3706705)
+[^2]: Carola Seyffarth et al., “Improving Design System Adoption with Inner Source,” *CHI EA ’25* (2025). The case study reports knowledge, evolution, flexibility, and documentation barriers and proposes shared ownership mechanisms. [ACM Digital Library](https://dl.acm.org/doi/10.1145/3706599.3706705)
 
 [^3]: Jim Spohrer, Stephen L. Vargo, Nathan Caswell, and Paul P. Maglio, “The Service System Is the Basic Abstraction of Service Science” (2008). The paper defines service systems as configurations of people, technology, organizations, and shared information that interact to co-create value. [PDF](https://sdlogic.net/pdf/The_Service_System_Is_the_Basic_Abstraction_of_Ser.pdf)
 

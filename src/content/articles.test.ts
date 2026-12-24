@@ -10,24 +10,23 @@ import {
 } from "./articles";
 
 const SERIES_SLUGS = [
-  "design-libraries-vs-design-service-systems",
+  "what-is-a-design-service-system",
   "a-design-service-system-framework",
   "strategy-leadership-and-investment",
   "ai-and-design-service-system-resilience",
-  "environmental-lens-reflections",
 ] as const;
 
 describe("article content", () => {
-  it("loads the five series entries in order", () => {
+  it("loads the four series entries in order", () => {
     const articles = getAllArticles();
 
-    expect(articles).toHaveLength(5);
-    expect(articles.map((article) => article.order)).toEqual([1, 2, 3, 4, 5]);
+    expect(articles).toHaveLength(4);
+    expect(articles.map((article) => article.order)).toEqual([1, 2, 3, 4]);
     expect(articles.map((article) => article.slug)).toEqual([...SERIES_SLUGS]);
-    expect(new Set(articles.map((article) => article.slug)).size).toBe(5);
+    expect(new Set(articles.map((article) => article.slug)).size).toBe(4);
   });
 
-  it("publishes all five series essays", () => {
+  it("publishes all four series essays", () => {
     expect(getPublishedArticles().map((article) => article.slug)).toEqual([...SERIES_SLUGS]);
     expect(getPublishedArticles().every((article) => article.status === "published")).toBe(true);
     expect(getArticleStaticPaths()).toEqual(SERIES_SLUGS.map((slug) => `writing/${slug}/`));
@@ -38,14 +37,14 @@ describe("article content", () => {
 
     expect(groups).toHaveLength(1);
     expect(groups[0]?.series).toBe("The Design Service System");
-    expect(groups[0]?.articles).toHaveLength(5);
+    expect(groups[0]?.articles).toHaveLength(4);
     expect(groups[0]?.overview).toBe(
-      "A five-part series on what an organization can reliably get from design. It separates design libraries from the larger design service system, maps four kinds of service, and follows that map into leadership, AI, and an environmental addendum.",
+      "A four-part series on design libraries and the design service systems that produce them. It defines the terms, maps four kinds of service, and follows that map into leadership and AI.",
     );
   });
 
-  it("keeps all five posts available for local review", () => {
-    expect(getVisibleArticles()).toHaveLength(5);
+  it("keeps all four posts available for local review", () => {
+    expect(getVisibleArticles()).toHaveLength(4);
   });
 
   it("computes useful reading times", () => {

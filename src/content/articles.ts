@@ -110,7 +110,7 @@ export function getArticleBySlug(slug: string) {
 
 export const SERIES_OVERVIEWS: Record<string, string> = {
   "The Design Service System":
-    "A five-part series on what an organization can reliably get from design. It separates design libraries from the larger design service system, maps four kinds of service, and follows that map into leadership, AI, and an environmental addendum.",
+    "A four-part series on design libraries and the design service systems that produce them. It defines the terms, maps four kinds of service, and follows that map into leadership and AI.",
 };
 
 export type ArticleSeriesGroup = {
