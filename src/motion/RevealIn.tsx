@@ -1,6 +1,6 @@
 import { createElement, type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
 
-import { gsap, prefersReducedMotion } from "./gsap";
+import { gsap, prefersReducedMotion, ScrollTrigger } from "./gsap";
 import { createScrollRevealTimeline, killScrollTimeline } from "./scrollFade";
 
 type RevealInProps = {
@@ -56,9 +56,11 @@ export function RevealIn({
       holdVisible,
       persist,
       resolveAtEnd,
-      scrollTriggerEl: scrollTriggerRef?.current,
+      scrollTriggerEl: scrollTriggerRef?.current ?? element.closest("section"),
       variant: "block",
     });
+
+    ScrollTrigger.refresh();
 
     return () => {
       killScrollTimeline(timeline);

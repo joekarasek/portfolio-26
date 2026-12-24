@@ -25,7 +25,8 @@ const PILLARS: CapabilityPillar[] = [
     name: "Engineering",
     label: "01 / Engineering",
     headline: "Platforms that consolidate and perform",
-    oneLiner: "One foundation instead of ten. Faster pages. Less rework for every team downstream.",
+    oneLiner:
+      "Shared libraries are what teams can pick up and use. One foundation instead of ten local copies.",
     proof:
       "Led consolidation of legacy design systems into Podium at Nike: 84% smaller component bundles, 15% faster page loads on Nike.com.",
   },
@@ -33,9 +34,9 @@ const PILLARS: CapabilityPillar[] = [
     id: "design",
     name: "Design",
     label: "02 / Design",
-    headline: "Design systems as infrastructure",
+    headline: "More than a component library",
     oneLiner:
-      "Shared language for designers. Shared components for engineers. One source of truth, not a side project.",
+      "A design service system is what the organization can reliably get from design, not the assets it can point to.",
     proof:
       "Built consumer and enterprise systems from concept to adoption: 200+ internal products at Nike, plus Science Magazine, Puppet, and Memorial Sloan Kettering in consulting.",
   },
@@ -43,8 +44,9 @@ const PILLARS: CapabilityPillar[] = [
     id: "leadership",
     name: "Leadership",
     label: "03 / Leadership",
-    headline: "Adoption through enablement",
-    oneLiner: "Champions, not mandates. Coaching that turns skeptics into contributors.",
+    headline: "The services a library cannot hold",
+    oneLiner:
+      "Ownership, support, and shared meaning keep the work coherent after the packages ship.",
     proof:
       "Grew a 250+ contributor community through workshops, pair programming, and cross-org champion networks. Also owned roadmap and stakeholder leadership through team transitions.",
   },
@@ -52,9 +54,9 @@ const PILLARS: CapabilityPillar[] = [
     id: "ai",
     name: "AI",
     label: "04 / AI",
-    headline: "Agent systems for design work",
+    headline: "Cheaper screens, harder alignment",
     oneLiner:
-      "AI that respects your design language. Workflows that empower designers without replacing them.",
+      "AI makes libraries easier to produce. Judgment, regulation, and support become the scarce work.",
     proof:
       "Selected for Nike's AI Tiger Team. Built an MCP server for design-system access and a Code-to-Design workflow for variation complexity teams had written off.",
   },

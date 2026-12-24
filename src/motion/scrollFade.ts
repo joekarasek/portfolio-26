@@ -1,8 +1,10 @@
 import { gsap } from "./gsap";
 
 /** Element top crosses this line — higher % = earlier entry (closer to viewport bottom). */
-export const SCROLL_ENTER_START = "top 94%";
-export const SCROLL_ENTER_END = "bottom 22%";
+export const SCROLL_ENTER_START = "top 92%";
+export const SCROLL_ENTER_END = "top 58%";
+export const SCROLL_EXIT_START = "bottom 5%";
+export const SCROLL_EXIT_END = "bottom top";
 export const SCROLL_SETTLE_END = "bottom bottom";
 
 type ScrollRevealOptions = {
@@ -17,68 +19,81 @@ type ScrollRevealOptions = {
   y?: number;
 };
 
+export type ScrollRevealHandle = {
+  kill: () => void;
+  scrollTrigger?: { kill: () => void };
+};
+
 export function createScrollRevealTimeline(
   targets: gsap.TweenTarget,
   trigger: Element,
   {
     delay = 0,
-    holdVisible = true,
     persist = false,
     resolveAtEnd = false,
     scrub = 0.65,
     scrollTriggerEl,
     variant = "block",
-    y = 32,
+    y = 14,
   }: ScrollRevealOptions = {},
-) {
+): ScrollRevealHandle {
   const isLines = variant === "lines";
   const yProp = isLines ? "yPercent" : "y";
-  const hiddenY = isLines ? 110 : y;
-  const exitY = isLines ? -110 : -y;
-  const enterDuration = 0.26;
-  const holdDuration = holdVisible ? 0.38 : 0.22;
-  const exitDuration = holdVisible ? 0.28 : 0.38;
-  const settleHoldDuration = 0.76;
+  const hiddenY = isLines ? 70 : y;
+  const exitY = isLines ? -40 : -y;
+  const triggerEl = scrollTriggerEl ?? trigger;
+  const holdThroughEnd = persist || resolveAtEnd;
 
   gsap.set(targets, { opacity: 0, [yProp]: hiddenY });
 
-  const timeline = gsap.timeline({
+  const enter = gsap.timeline({
     scrollTrigger: {
-      end: persist || resolveAtEnd ? SCROLL_SETTLE_END : SCROLL_ENTER_END,
+      end: SCROLL_ENTER_END,
       invalidateOnRefresh: true,
       scrub,
       start: SCROLL_ENTER_START,
-      trigger: scrollTriggerEl ?? trigger,
+      trigger: triggerEl,
     },
   });
 
-  timeline.to(targets, {
+  enter.to(targets, {
     delay,
-    duration: enterDuration,
+    duration: 1,
     ease: "power1.out",
     opacity: 1,
-    stagger: isLines ? 0.03 : 0,
+    stagger: isLines ? 0.04 : 0,
     [yProp]: 0,
   });
 
-  timeline.to(targets, {
-    duration: persist || resolveAtEnd ? settleHoldDuration : holdDuration,
-    opacity: 1,
-    stagger: isLines ? 0 : undefined,
-    [yProp]: 0,
+  const exit = holdThroughEnd
+    ? null
+    : gsap.timeline({
+        scrollTrigger: {
+          end: SCROLL_EXIT_END,
+          invalidateOnRefresh: true,
+          scrub: 0.2,
+          start: SCROLL_EXIT_START,
+          trigger: triggerEl,
+        },
+      });
+
+  exit?.to(targets, {
+    duration: 1,
+    ease: "power1.in",
+    opacity: 0,
+    stagger: isLines ? 0.04 : 0,
+    [yProp]: exitY,
   });
 
-  if (!persist && !resolveAtEnd) {
-    timeline.to(targets, {
-      duration: exitDuration,
-      ease: "power1.in",
-      opacity: 0,
-      stagger: isLines ? 0.03 : 0,
-      [yProp]: exitY,
-    });
-  }
-
-  return timeline;
+  return {
+    kill() {
+      enter.scrollTrigger?.kill();
+      enter.kill();
+      exit?.scrollTrigger?.kill();
+      exit?.kill();
+    },
+    scrollTrigger: enter.scrollTrigger ?? undefined,
+  };
 }
 
 /** @deprecated Use createScrollRevealTimeline */
@@ -90,8 +105,10 @@ export function createScrollFadeTimeline(
   return createScrollRevealTimeline(targets, trigger, options);
 }
 
-export function killScrollTimeline(timeline: gsap.core.Timeline) {
-  timeline.scrollTrigger?.kill();
+export function killScrollTimeline(timeline: ScrollRevealHandle | gsap.core.Timeline) {
+  if ("scrollTrigger" in timeline) {
+    timeline.scrollTrigger?.kill();
+  }
   timeline.kill();
 }
 

@@ -6,45 +6,92 @@ import { Link } from "react-router-dom";
 import { CapabilityPillarsSection } from "./CapabilityPillarsSection";
 import { ContactSection } from "./ContactSection";
 import { SiteMeta } from "./SiteMeta";
-import { getPublishedArticles } from "./content/articles";
+import { getPublishedArticles, groupArticlesBySeries } from "./content/articles";
 import { gsap, prefersReducedMotion } from "./motion/gsap";
+import { RevealIn } from "./motion/RevealIn";
 import { RevealLines } from "./motion/RevealLines";
 
-const CLAIMS = ["Platforms.", "Habits.", "Judgment."] as const;
+const CLAIMS = ["Libraries.", "Services.", "Judgment."] as const;
+
+const ABOUT_FACTS = [
+  { label: "Practice", value: "Design engineering, systems, leadership" },
+  { label: "Focus", value: "Platforms teams can adopt" },
+  { label: "Based in", value: "Portland, Oregon" },
+  { label: "Background", value: "Environmental science and management" },
+] as const;
 
 export function App() {
   const aboutRef = useRef<HTMLElement>(null);
   const hookRef = useRef<HTMLDivElement>(null);
-  const featuredArticle = getPublishedArticles()[0];
+  const hookSectionRef = useRef<HTMLElement>(null);
+  const writingRef = useRef<HTMLElement>(null);
+  const publishedGroups = groupArticlesBySeries(getPublishedArticles());
 
   useLayoutEffect(() => {
     const hook = hookRef.current;
-    if (!hook || prefersReducedMotion()) return;
+    const section = hookSectionRef.current;
+    const root = document.documentElement;
+
+    if (!hook) return;
 
     const name = hook.querySelector(".page__name");
     const role = hook.querySelector(".page__title");
     const claims = hook.querySelectorAll(".page__claim");
     if (!name || !role || !claims.length) return;
 
+    const targets = [name, role, ...claims];
+
+    if (prefersReducedMotion()) {
+      root.classList.add("hook-ready");
+      gsap.set(targets, { clearProps: "opacity,visibility,transform" });
+      return;
+    }
+
+    gsap.set(targets, { autoAlpha: 0, y: 10 });
+    root.classList.add("hook-ready");
+
     const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
-    timeline.from(name, { duration: 0.55, y: 28 });
-    timeline.from(role, { duration: 0.4, y: 12 }, "-=0.22");
-    timeline.from(claims, { duration: 0.4, stagger: 0.08, y: 14 }, "-=0.16");
+    timeline.to(name, { autoAlpha: 1, duration: 0.5, y: 0 });
+    timeline.to(role, { autoAlpha: 1, duration: 0.38, y: 0 }, "-=0.26");
+    timeline.to(claims, { autoAlpha: 1, duration: 0.38, stagger: 0.07, y: 0 }, "-=0.18");
+
+    const fadeOut =
+      section &&
+      gsap.to(hook, {
+        autoAlpha: 0,
+        ease: "none",
+        scrollTrigger: {
+          end: "bottom top",
+          scrub: 0.2,
+          start: "bottom 5%",
+          trigger: section,
+        },
+        y: -10,
+      });
 
     return () => {
       timeline.kill();
+      fadeOut?.scrollTrigger?.kill();
+      fadeOut?.kill();
+      root.classList.remove("hook-ready");
+      gsap.set([hook, ...targets], { clearProps: "opacity,visibility,transform" });
     };
   }, []);
 
   return (
     <>
       <SiteMeta
-        description="Joseph Karasek practices design engineering, systems, and leadership. Platforms, habits, and judgment for organizational design work."
+        description="Joseph Karasek practices design engineering, systems, and leadership. Libraries, services, and judgment for organizational design work, with essays on design service systems."
         path="/"
         title="Joseph Karasek"
       />
       <main className="page">
-        <section aria-labelledby="name-heading" className="page__view page__view--hook" id="top">
+        <section
+          ref={hookSectionRef}
+          aria-labelledby="name-heading"
+          className="page__view page__view--hook"
+          id="top"
+        >
           <div ref={hookRef} className="page__view-inner page__hook">
             <h1 className="page__name" id="name-heading">
               Joseph Karasek
@@ -67,36 +114,109 @@ export function App() {
           id="about"
         >
           <div className="page__view-inner page__about">
-            <p className="page__kicker">About</p>
+            <RevealIn as="p" className="page__kicker" scrollTriggerRef={aboutRef}>
+              About
+            </RevealIn>
             <h2 className="visually-hidden" id="about-heading">
               About
             </h2>
-            <RevealLines as="p" className="page__about-text" persist scrollTriggerRef={aboutRef}>
-              I work on the organizational side of design engineering: systems thinking, enablement,
-              and operational excellence. Platforms, contributor habits, and AI workflows only hold
-              when teams can adopt them and keep shipping with judgment.
-            </RevealLines>
+            <div className="page__about-grid">
+              <div className="page__about-copy">
+                <RevealLines as="p" className="page__about-text" scrollTriggerRef={aboutRef}>
+                  I work on what an organization can reliably get from design. Shared libraries
+                  matter, and they are only the visible part. Platforms, contributor habits, and AI
+                  workflows hold when teams can adopt them, keep decisions coherent, and keep
+                  shipping with judgment.
+                </RevealLines>
+                <RevealIn
+                  as="p"
+                  className="page__about-bio"
+                  delay={0.05}
+                  scrollTriggerRef={aboutRef}
+                >
+                  I have more than a decade in design and engineering. I work where those practices
+                  meet AI: building platforms teams can adopt, helping people across an organization
+                  use them, and making the complicated parts easier to share. Consulting work has
+                  included Pega Systems, Memorial Sloan Kettering, and the City of Portland.
+                </RevealIn>
+                <RevealIn
+                  as="p"
+                  className="page__about-bio"
+                  delay={0.1}
+                  scrollTriggerRef={aboutRef}
+                >
+                  I live in Portland, Oregon. I have a background in environmental science and a
+                  master&apos;s from Portland State University in Environmental Science and
+                  Management, a background I carry into design systems and how digital design
+                  organizations work.
+                </RevealIn>
+              </div>
+              <RevealIn className="page__about-aside" delay={0.08} scrollTriggerRef={aboutRef}>
+                <dl className="page__about-facts">
+                  {ABOUT_FACTS.map((fact) => (
+                    <div className="page__about-fact" key={fact.label}>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link className="page__about-more" to="/about/">
+                  Full bio and resume
+                </Link>
+              </RevealIn>
+            </div>
           </div>
         </section>
 
         <CapabilityPillarsSection />
 
-        {featuredArticle ? (
-          <section aria-labelledby="writing-heading" className="page__view page__view--writing">
+        {publishedGroups.length ? (
+          <section
+            ref={writingRef}
+            aria-labelledby="writing-heading"
+            className="page__view page__view--writing"
+          >
             <div className="page__view-inner page__writing">
-              <p className="page__kicker">Writing</p>
-              <h2 className="page__writing-heading" id="writing-heading">
-                {featuredArticle.title}
-              </h2>
-              <p className="page__writing-summary">{featuredArticle.summary}</p>
-              <div className="page__writing-actions">
-                <Link className="page__writing-link" to={`/writing/${featuredArticle.slug}/`}>
-                  Read the essay
-                </Link>
+              <RevealIn as="p" className="page__kicker" scrollTriggerRef={writingRef}>
+                Writing
+              </RevealIn>
+              {publishedGroups.map((group, groupIndex) => (
+                <RevealIn
+                  className="page__writing-series"
+                  delay={0.04 * groupIndex}
+                  key={group.series}
+                  scrollTriggerRef={writingRef}
+                >
+                  <h2
+                    className="page__writing-heading"
+                    id={groupIndex === 0 ? "writing-heading" : undefined}
+                  >
+                    {group.series}
+                  </h2>
+                  {group.overview ? (
+                    <p className="page__writing-summary">{group.overview}</p>
+                  ) : null}
+                  <ol className="page__writing-parts">
+                    {group.articles.map((article) => (
+                      <li key={article.slug}>
+                        <Link to={`/writing/${article.slug}/`}>
+                          <span>{String(article.order).padStart(2, "0")}</span>
+                          {article.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </RevealIn>
+              ))}
+              <RevealIn
+                className="page__writing-actions"
+                delay={0.08}
+                scrollTriggerRef={writingRef}
+              >
                 <Link className="page__writing-all" to="/writing/">
                   All writing
                 </Link>
-              </div>
+              </RevealIn>
             </div>
           </section>
         ) : null}

@@ -21,6 +21,10 @@
               : "dark";
           document.documentElement.setAttribute("data-theme", fallback);
         }
+        document.documentElement.classList.add("has-js");
+        window.setTimeout(function () {
+          document.documentElement.classList.add("hook-ready");
+        }, 1600);
       })();
     </script>
   </head>

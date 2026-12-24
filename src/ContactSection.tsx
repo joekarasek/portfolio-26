@@ -21,14 +21,14 @@ export function ContactSection() {
       return;
     }
 
-    gsap.set([heading, copy, links], { opacity: 0, y: 24 });
+    gsap.set([heading, copy, links], { opacity: 0, y: 14 });
 
     const timeline = gsap.timeline({
       scrollTrigger: {
         end: "bottom bottom",
         invalidateOnRefresh: true,
-        scrub: 1,
-        start: "top 72%",
+        scrub: 0.7,
+        start: "top 88%",
         trigger: section,
       },
     });
@@ -55,7 +55,7 @@ export function ContactSection() {
       y: 0,
     });
 
-    timeline.to({}, { duration: 0.5 });
+    timeline.to({}, { duration: 0.55 });
 
     return () => {
       killScrollTimeline(timeline);
@@ -75,8 +75,8 @@ export function ContactSection() {
           Let&apos;s talk
         </h2>
         <p ref={copyRef} className="page__contact-copy">
-          If the practice or the essays are useful, write. I read notes about design engineering,
-          systems, and how teams actually work.
+          If the practice or the essays are useful, write. I read notes about design service
+          systems, and how teams actually keep that work coherent.
         </p>
         <ul ref={linksRef} className="page__contact-links">
           <li>

@@ -1,7 +1,7 @@
 import SplitType from "split-type";
 import { createElement, type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
 
-import { gsap, prefersReducedMotion } from "./gsap";
+import { gsap, prefersReducedMotion, ScrollTrigger } from "./gsap";
 import { createScrollRevealTimeline, killScrollTimeline } from "./scrollFade";
 
 type RevealLinesProps = {
@@ -73,9 +73,11 @@ export function RevealLines({
       holdVisible,
       persist,
       resolveAtEnd,
-      scrollTriggerEl: scrollTriggerRef?.current,
+      scrollTriggerEl: scrollTriggerRef?.current ?? element.closest("section"),
       variant: "lines",
     });
+
+    ScrollTrigger.refresh();
 
     return () => {
       killScrollTimeline(timeline);
