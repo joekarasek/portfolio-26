@@ -34,7 +34,7 @@ export function ArticlePage() {
       {
         "@type": "ListItem",
         item: getCanonicalUrl("/writing/"),
-        name: "Writing",
+        name: "Musings",
         position: 2,
       },
       {
@@ -69,7 +69,7 @@ export function ArticlePage() {
             <h1>{article.title}</h1>
             <p className="article__subtitle">{article.subtitle}</p>
             <div className="article__byline">
-              <span>Joseph Karasek</span>
+              <span>Joe Karasek</span>
               {article.date ? (
                 <time dateTime={article.date}>
                   {new Intl.DateTimeFormat("en-US", {
@@ -154,7 +154,7 @@ function ArticleNotFound() {
         <p className="kicker">404</p>
         <h1>That article is not available.</h1>
         <p>It may still be in draft or the address may have changed.</p>
-        <Link to="/writing/">Browse published writing</Link>
+        <Link to="/writing/">Browse published musings</Link>
       </main>
     </>
   );

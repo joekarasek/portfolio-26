@@ -18,14 +18,14 @@ export function getCanonicalUrl(path: string) {
 
 export function SiteMeta({ article, description, path, title }: SiteMetaProps) {
   const canonicalUrl = getCanonicalUrl(path);
-  const fullTitle = title === "Joseph Karasek" ? title : `${title} | Joseph Karasek`;
+  const fullTitle = title === "Joe Karasek" ? title : `${title} | Joe Karasek`;
   const structuredData = article
     ? {
         "@context": "https://schema.org",
         "@type": "Article",
         author: {
           "@type": "Person",
-          name: "Joseph Karasek",
+          name: "Joe Karasek",
         },
         datePublished: article.date,
         description,

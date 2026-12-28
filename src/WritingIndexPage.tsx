@@ -9,7 +9,7 @@ import {
 import { SiteMeta } from "./SiteMeta";
 
 const DESCRIPTION =
-  "Essays by Joseph Karasek on design systems, design engineering, organizational coherence, and AI.";
+  "Essays by Joe Karasek on design systems, design engineering, organizational coherence, and AI.";
 
 export function WritingIndexPage() {
   const publishedArticles = getPublishedArticles();
@@ -19,10 +19,10 @@ export function WritingIndexPage() {
 
   return (
     <>
-      <SiteMeta description={DESCRIPTION} path="/writing/" title="Writing" />
+      <SiteMeta description={DESCRIPTION} path="/writing/" title="Musings" />
       <main className="site-main writing-index">
         <header className="writing-index__header">
-          <p className="kicker">Writing</p>
+          <p className="kicker">Musings</p>
           <h1>Contents</h1>
           <p>
             Essays on the assets, relationships, and operating choices that make design work at
@@ -32,7 +32,7 @@ export function WritingIndexPage() {
 
         <section aria-labelledby="published-heading" className="writing-index__section">
           <h2 className="visually-hidden" id="published-heading">
-            Published writing
+            Published musings
           </h2>
           {publishedGroups.map((group) =>
             group.articles.length > 1 ? (

@@ -3,7 +3,7 @@ import { resumeEducation, resumeExperience } from "./content/resume";
 import { SiteMeta } from "./SiteMeta";
 
 const DESCRIPTION =
-  "Joseph Karasek is a lead design engineer in Portland, Oregon. Bio and resume covering design systems, platform work, and environmental science.";
+  "Joe Karasek is a lead design engineer in Portland, Oregon. Bio and resume covering design systems, platform work, and environmental science.";
 
 export function AboutPage() {
   return (

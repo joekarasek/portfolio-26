@@ -65,15 +65,15 @@ export function App() {
   return (
     <>
       <SiteMeta
-        description="Joseph Karasek practices design engineering, systems, and leadership. Libraries, services, and judgment for organizational design work, with essays on design service systems."
+        description="Joe Karasek practices design engineering, systems, and leadership. Libraries, services, and judgment for organizational design work, with essays on design service systems."
         path="/"
-        title="Joseph Karasek"
+        title="Joe Karasek"
       />
       <main className="page">
         <section aria-labelledby="name-heading" className="page__view page__view--hook" id="top">
           <div ref={hookRef} className="page__view-inner page__hook">
             <h1 className="page__name" id="name-heading">
-              Joseph Karasek
+              Joe Karasek
             </h1>
             <ul className="page__claims">
               {CLAIMS.map((claim) => (
@@ -162,7 +162,7 @@ export function App() {
           >
             <div className="page__view-inner page__writing">
               <RevealIn as="p" className="page__kicker" scrollTriggerRef={writingRef}>
-                Writing
+                Musings
               </RevealIn>
               {publishedGroups.map((group, groupIndex) => (
                 <RevealIn
@@ -195,7 +195,7 @@ export function App() {
                     </ol>
                     <div className="page__writing-actions">
                       <Link className="page__writing-all" to="/writing/">
-                        All writing
+                        All musings
                       </Link>
                     </div>
                   </div>
