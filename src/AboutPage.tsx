@@ -9,9 +9,9 @@ export function AboutPage() {
   return (
     <>
       <SiteMeta description={DESCRIPTION} path="/about/" title="About" />
-      <main className="about">
+      <main className="site-main about">
         <header className="about__header">
-          <p className="about__eyebrow">About</p>
+          <p className="kicker">About</p>
           <h1>About</h1>
           <div className="about__bio">
             <p>
@@ -32,7 +32,9 @@ export function AboutPage() {
         </header>
 
         <section aria-labelledby="resume-experience-heading" className="about__section">
-          <h2 id="resume-experience-heading">Professional Experience</h2>
+          <h2 className="kicker" id="resume-experience-heading">
+            Professional Experience
+          </h2>
           <ol className="about__roles" role="list">
             {resumeExperience.map((role) => (
               <li key={`${role.company}-${role.period}`}>
@@ -56,7 +58,9 @@ export function AboutPage() {
         </section>
 
         <section aria-labelledby="resume-education-heading" className="about__section">
-          <h2 id="resume-education-heading">Education</h2>
+          <h2 className="kicker" id="resume-education-heading">
+            Education
+          </h2>
           <ol className="about__education" role="list">
             {resumeEducation.map((entry) => (
               <li key={entry.credential}>

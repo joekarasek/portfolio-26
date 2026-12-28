@@ -2,22 +2,18 @@ import SplitType from "split-type";
 import { createElement, type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
 
 import { gsap, prefersReducedMotion, ScrollTrigger } from "./gsap";
-import { createScrollRevealTimeline, killScrollTimeline } from "./scrollFade";
+import { MOTION } from "./tokens";
 
 type RevealLinesProps = {
   as?: "h1" | "h2" | "h3" | "p";
   children: ReactNode;
   className?: string;
   delay?: number;
-  /** Longer hold before fade-out when true. */
   holdVisible?: boolean;
   id?: string;
   persist?: boolean;
-  /** When true, animates on mount instead of on scroll. */
   immediate?: boolean;
-  /** Pin scroll range to a parent section instead of this element. */
   scrollTriggerRef?: RefObject<Element | null>;
-  /** Last section: enter + hold to full opacity at page bottom, no fade-out. */
   resolveAtEnd?: boolean;
 };
 
@@ -26,12 +22,9 @@ export function RevealLines({
   children,
   className,
   delay = 0,
-  holdVisible = true,
   id,
   immediate = false,
-  persist = false,
   scrollTriggerRef,
-  resolveAtEnd = false,
 }: RevealLinesProps) {
   const ref = useRef<HTMLElement>(null);
 
@@ -50,40 +43,46 @@ export function RevealLines({
       return;
     }
 
-    gsap.set(lines, { opacity: 0, yPercent: 110 });
+    gsap.set(lines, { autoAlpha: 0, yPercent: 80 });
 
-    if (immediate) {
-      const tween = gsap.to(lines, {
-        delay: delay + 0.1,
-        duration: 0.65,
-        ease: "power3.out",
-        opacity: 1,
-        stagger: 0.06,
+    const play = () => {
+      gsap.to(lines, {
+        autoAlpha: 1,
+        delay,
+        duration: MOTION.revealDuration,
+        ease: MOTION.ease,
+        stagger: 0.05,
         yPercent: 0,
       });
+    };
 
+    if (immediate) {
+      play();
       return () => {
-        tween.kill();
+        gsap.killTweensOf(lines);
         split.revert();
       };
     }
 
-    const timeline = createScrollRevealTimeline(lines, element, {
-      delay,
-      holdVisible,
-      persist,
-      resolveAtEnd,
-      scrollTriggerEl: scrollTriggerRef?.current ?? element.closest("section"),
-      variant: "lines",
+    const triggerEl = scrollTriggerRef?.current ?? element.closest("section") ?? element;
+    const trigger = ScrollTrigger.create({
+      once: true,
+      onEnter: play,
+      start: MOTION.revealStart,
+      trigger: triggerEl,
     });
 
-    ScrollTrigger.refresh();
+    const rect = triggerEl.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+      play();
+    }
 
     return () => {
-      killScrollTimeline(timeline);
+      trigger.kill();
+      gsap.killTweensOf(lines);
       split.revert();
     };
-  }, [children, delay, holdVisible, immediate, persist, resolveAtEnd, scrollTriggerRef]);
+  }, [children, delay, immediate, scrollTriggerRef]);
 
   return createElement(
     Tag,

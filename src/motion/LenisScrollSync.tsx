@@ -9,25 +9,6 @@ export function LenisScrollSync() {
   useEffect(() => {
     if (!lenis) return;
 
-    const root = document.documentElement;
-
-    ScrollTrigger.scrollerProxy(root, {
-      getBoundingClientRect() {
-        return {
-          height: window.innerHeight,
-          left: 0,
-          top: 0,
-          width: window.innerWidth,
-        };
-      },
-      scrollTop(value) {
-        if (arguments.length && value !== undefined) {
-          lenis.scrollTo(value, { immediate: true });
-        }
-        return lenis.scroll;
-      },
-    });
-
     const onScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onScroll);
 
@@ -51,7 +32,6 @@ export function LenisScrollSync() {
       window.removeEventListener("resize", refresh);
       lenis.off("scroll", onScroll);
       gsap.ticker.remove(raf);
-      ScrollTrigger.scrollerProxy(root, {});
     };
   }, [lenis]);
 

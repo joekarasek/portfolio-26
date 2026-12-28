@@ -57,10 +57,10 @@ export function ArticlePage() {
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(breadcrumbData)}</script>
       </Helmet>
-      <main className="article">
+      <main className="site-main article">
         <article>
           <header className="article__header">
-            <Link className="article__series" to="/writing/">
+            <Link className="kicker article__series" to="/writing/">
               {article.series} · Part {article.order}
             </Link>
             {article.status === "draft" ? (
@@ -150,8 +150,8 @@ function ArticleNotFound() {
         path="/writing/"
         title="Article not found"
       />
-      <main className="article article--not-found">
-        <p className="article__series">404</p>
+      <main className="site-main article article--not-found">
+        <p className="kicker">404</p>
         <h1>That article is not available.</h1>
         <p>It may still be in draft or the address may have changed.</p>
         <Link to="/writing/">Browse published writing</Link>

@@ -29,7 +29,7 @@ const PANEL_SCRUB_START = 0.12;
 const PANEL_SCRUB_END = 0.9;
 /** Exported so hash seeks stay inside the settled hold (not the exit window). */
 export const STICKY_FRAME_EXIT_START = 0.97;
-const FRAME_Y = 56;
+const FRAME_Y = 24;
 
 /** Frame chrome begins entering as the section approaches (not only once stuck). */
 const FRAME_EDGE_START = "top 82%";

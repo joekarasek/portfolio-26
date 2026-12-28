@@ -125,18 +125,23 @@
     align-items: flex-start;
     display: flex;
     min-height: 0;
-    padding-block: clamp(2.75rem, 7vh, 4.5rem);
+    padding-block: clamp(4.25rem, 11vh, 7rem);
     scroll-margin-top: var(--chrome-height);
 
     &--hook {
       align-items: flex-end;
       min-height: var(--view-min-height);
-      padding-block: calc(var(--chrome-height) + var(--space-lg)) clamp(2rem, 6vh, 3.5rem);
+      padding-block: calc(var(--chrome-height) + var(--space-lg)) clamp(2.5rem, 7vh, 4rem);
+    }
+
+    &--about,
+    &--writing,
+    &--contact {
+      border-top: 1px solid var(--color-line);
     }
 
     &--contact {
-      padding-top: clamp(8.25rem, 21vh, 13.5rem);
-      padding-bottom: clamp(3.5rem, 10vh, 5.5rem);
+      padding-bottom: clamp(4.5rem, 12vh, 7rem);
     }
   }
 
@@ -152,9 +157,11 @@
 
   &__kicker {
     color: var(--color-text-muted);
+    font-family: var(--font-family-base);
     font-size: var(--font-size-section-label);
     font-weight: 500;
     letter-spacing: 0.14em;
+    line-height: var(--line-height-base);
     margin: 0 0 var(--space-md);
     text-transform: uppercase;
   }
@@ -260,6 +267,11 @@
     }
   }
 
+  &__writing-series {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
   &__writing-series + &__writing-series {
     margin-top: var(--space-2xl);
   }
@@ -277,7 +289,7 @@
   &__writing-summary {
     color: var(--color-text-muted);
     font-size: var(--font-size-body-lg);
-    margin: 0 0 var(--space-xl);
+    margin: 0;
     max-width: var(--essay-measure);
   }
 
@@ -406,7 +418,8 @@
 }
 
 @media (min-width: 840px) {
-  .page__about-grid {
+  .page__about-grid,
+  .page__writing-series {
     align-items: start;
     gap: clamp(2rem, 5vw, 4rem);
     grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 0.8fr);

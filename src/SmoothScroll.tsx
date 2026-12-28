@@ -20,7 +20,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
   }
 
   return (
-    <ReactLenis root options={{ autoRaf: false, lerp: 0.1, smoothWheel: true }}>
+    <ReactLenis root options={{ autoRaf: false, lerp: 0.12, smoothWheel: true }}>
       <LenisScrollSync />
       {children}
     </ReactLenis>

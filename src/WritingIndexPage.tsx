@@ -20,9 +20,9 @@ export function WritingIndexPage() {
   return (
     <>
       <SiteMeta description={DESCRIPTION} path="/writing/" title="Writing" />
-      <main className="writing-index">
+      <main className="site-main writing-index">
         <header className="writing-index__header">
-          <p className="writing-index__eyebrow">Writing</p>
+          <p className="kicker">Writing</p>
           <h1>Contents</h1>
           <p>
             Essays on the assets, relationships, and operating choices that make design work at
@@ -34,31 +34,27 @@ export function WritingIndexPage() {
           <h2 className="visually-hidden" id="published-heading">
             Published writing
           </h2>
-          <ol className="writing-list">
-            {publishedGroups.map((group) =>
-              group.articles.length > 1 ? (
-                <li key={group.series}>
-                  <SeriesGroup group={group} />
-                </li>
-              ) : (
-                <li key={group.articles[0].slug}>
-                  <ArticleCard article={group.articles[0]} />
-                </li>
-              ),
-            )}
-          </ol>
+          {publishedGroups.map((group) =>
+            group.articles.length > 1 ? (
+              <SeriesGroup group={group} key={group.series} />
+            ) : (
+              <ArticleEntry article={group.articles[0]} key={group.articles[0].slug} />
+            ),
+          )}
         </section>
 
         {draftArticles.length > 0 ? (
           <section aria-labelledby="draft-heading" className="writing-index__section">
             <div className="writing-index__section-heading">
-              <h2 id="draft-heading">Draft preview</h2>
+              <h2 className="kicker" id="draft-heading">
+                Draft preview
+              </h2>
               <p>Visible only in local development.</p>
             </div>
-            <ol className="writing-list">
+            <ol className="writing-entries">
               {draftArticles.map((article) => (
                 <li key={article.slug}>
-                  <ArticleCard article={article} />
+                  <ArticleEntry article={article} headingLevel="h3" />
                 </li>
               ))}
             </ol>
@@ -69,35 +65,26 @@ export function WritingIndexPage() {
   );
 }
 
-type ArticleCardProps = {
+type ArticleEntryProps = {
   article: ReturnType<typeof getVisibleArticles>[number];
   headingLevel?: "h2" | "h3";
 };
 
-function ArticleCard({ article, headingLevel = "h2" }: ArticleCardProps) {
+function ArticleEntry({ article, headingLevel = "h2" }: ArticleEntryProps) {
   const Heading = headingLevel;
 
   return (
-    <article className="writing-card">
-      <div className="writing-card__meta">
-        <span>
-          {article.series} · Part {article.order}
-        </span>
+    <article className="writing-entry">
+      <div className="writing-entry__meta">
+        <span>{String(article.order).padStart(2, "0")}</span>
         <span>{article.readingMinutes} min read</span>
-        {article.status === "draft" ? <span className="writing-card__draft">Draft</span> : null}
+        {article.status === "draft" ? <span className="writing-entry__draft">Draft</span> : null}
       </div>
       <Heading>
         <Link to={`/writing/${article.slug}/`}>{article.title}</Link>
       </Heading>
-      <p className="writing-card__subtitle">{article.subtitle}</p>
-      <p className="writing-card__summary">{article.summary}</p>
-      <Link
-        aria-label={`Read ${article.title}`}
-        className="writing-card__link"
-        to={`/writing/${article.slug}/`}
-      >
-        Read essay
-      </Link>
+      <p className="writing-entry__subtitle">{article.subtitle}</p>
+      <p className="writing-entry__summary">{article.summary}</p>
     </article>
   );
 }
@@ -111,25 +98,15 @@ function SeriesGroup({ group }: SeriesGroupProps) {
 
   return (
     <section aria-labelledby={headingId} className="writing-series">
-      <header className="writing-series__header">
-        <p className="writing-series__kicker">Series</p>
+      <header className="writing-series__intro">
+        <p className="kicker">Series</p>
         <h2 id={headingId}>{group.series}</h2>
         {group.overview ? <p className="writing-series__overview">{group.overview}</p> : null}
-        <ol className="writing-series__parts">
-          {group.articles.map((article) => (
-            <li key={article.slug}>
-              <Link to={`/writing/${article.slug}/`}>
-                <span>Part {article.order}</span>
-                {article.title}
-              </Link>
-            </li>
-          ))}
-        </ol>
       </header>
-      <ol className="writing-list writing-series__entries">
+      <ol className="writing-entries">
         {group.articles.map((article) => (
           <li key={article.slug}>
-            <ArticleCard article={article} headingLevel="h3" />
+            <ArticleEntry article={article} headingLevel="h3" />
           </li>
         ))}
       </ol>

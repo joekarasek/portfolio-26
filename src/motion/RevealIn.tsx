@@ -1,7 +1,7 @@
 import { createElement, type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
 
 import { gsap, prefersReducedMotion, ScrollTrigger } from "./gsap";
-import { createScrollRevealTimeline, killScrollTimeline } from "./scrollFade";
+import { MOTION } from "./tokens";
 
 type RevealInProps = {
   as?: "div" | "h2" | "img" | "li" | "p" | "section";
@@ -22,12 +22,9 @@ export function RevealIn({
   children,
   className,
   delay = 0,
-  holdVisible = true,
   id,
   immediate = false,
-  persist = false,
   scrollTriggerRef,
-  resolveAtEnd = false,
 }: RevealInProps) {
   const ref = useRef<HTMLElement>(null);
 
@@ -35,37 +32,46 @@ export function RevealIn({
     const element = ref.current;
     if (!element || prefersReducedMotion()) return;
 
-    if (immediate) {
-      gsap.set(element, { opacity: 0, y: 24 });
+    gsap.set(element, { autoAlpha: 0, y: MOTION.revealY });
 
-      const tween = gsap.to(element, {
+    const play = () => {
+      gsap.to(element, {
+        autoAlpha: 1,
         delay,
-        duration: 0.7,
-        ease: "power2.out",
-        opacity: 1,
+        duration: MOTION.revealDuration,
+        ease: MOTION.ease,
+        overwrite: "auto",
         y: 0,
       });
+    };
 
+    if (immediate) {
+      play();
       return () => {
-        tween.kill();
+        gsap.killTweensOf(element);
+        gsap.set(element, { clearProps: "opacity,visibility,transform" });
       };
     }
 
-    const timeline = createScrollRevealTimeline(element, element, {
-      delay,
-      holdVisible,
-      persist,
-      resolveAtEnd,
-      scrollTriggerEl: scrollTriggerRef?.current ?? element.closest("section"),
-      variant: "block",
+    const triggerEl = scrollTriggerRef?.current ?? element.closest("section") ?? element;
+    const trigger = ScrollTrigger.create({
+      once: true,
+      onEnter: play,
+      start: MOTION.revealStart,
+      trigger: triggerEl,
     });
 
-    ScrollTrigger.refresh();
+    const rect = triggerEl.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+      play();
+    }
 
     return () => {
-      killScrollTimeline(timeline);
+      trigger.kill();
+      gsap.killTweensOf(element);
+      gsap.set(element, { clearProps: "opacity,visibility,transform" });
     };
-  }, [children, delay, holdVisible, immediate, persist, resolveAtEnd, scrollTriggerRef]);
+  }, [children, delay, immediate, scrollTriggerRef]);
 
   return createElement(Tag, { className, id, ref }, children);
 }

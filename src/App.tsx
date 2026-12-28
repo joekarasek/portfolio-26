@@ -9,6 +9,7 @@ import { SiteMeta } from "./SiteMeta";
 import { getPublishedArticles, groupArticlesBySeries } from "./content/articles";
 import { gsap, prefersReducedMotion } from "./motion/gsap";
 import { RevealIn } from "./motion/RevealIn";
+import { MOTION } from "./motion/tokens";
 
 const CLAIMS = ["Technology.", "People.", "Organization."] as const;
 
@@ -22,13 +23,11 @@ const ABOUT_FACTS = [
 export function App() {
   const aboutRef = useRef<HTMLElement>(null);
   const hookRef = useRef<HTMLDivElement>(null);
-  const hookSectionRef = useRef<HTMLElement>(null);
   const writingRef = useRef<HTMLElement>(null);
   const publishedGroups = groupArticlesBySeries(getPublishedArticles());
 
   useLayoutEffect(() => {
     const hook = hookRef.current;
-    const section = hookSectionRef.current;
     const root = document.documentElement;
 
     if (!hook) return;
@@ -45,33 +44,21 @@ export function App() {
       return;
     }
 
-    gsap.set(targets, { autoAlpha: 0, y: 10 });
+    gsap.set(targets, { autoAlpha: 0, y: MOTION.revealY });
     root.classList.add("hook-ready");
 
-    const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
-    timeline.to(name, { autoAlpha: 1, duration: 0.5, y: 0 });
-    timeline.to(claims, { autoAlpha: 1, duration: 0.38, stagger: 0.07, y: 0 }, "-=0.18");
-
-    const fadeOut =
-      section &&
-      gsap.to(hook, {
-        autoAlpha: 0,
-        ease: "none",
-        scrollTrigger: {
-          end: "bottom top",
-          scrub: 0.2,
-          start: "bottom 5%",
-          trigger: section,
-        },
-        y: -10,
-      });
+    const timeline = gsap.timeline({ defaults: { ease: MOTION.ease } });
+    timeline.to(name, { autoAlpha: 1, duration: MOTION.titleDuration, y: 0 });
+    timeline.to(
+      claims,
+      { autoAlpha: 1, duration: 0.42, stagger: MOTION.titleStagger, y: 0 },
+      "-=0.22",
+    );
 
     return () => {
       timeline.kill();
-      fadeOut?.scrollTrigger?.kill();
-      fadeOut?.kill();
       root.classList.remove("hook-ready");
-      gsap.set([hook, ...targets], { clearProps: "opacity,visibility,transform" });
+      gsap.set(targets, { clearProps: "opacity,visibility,transform" });
     };
   }, []);
 
@@ -83,12 +70,7 @@ export function App() {
         title="Joseph Karasek"
       />
       <main className="page">
-        <section
-          ref={hookSectionRef}
-          aria-labelledby="name-heading"
-          className="page__view page__view--hook"
-          id="top"
-        >
+        <section aria-labelledby="name-heading" className="page__view page__view--hook" id="top">
           <div ref={hookRef} className="page__view-inner page__hook">
             <h1 className="page__name" id="name-heading">
               Joseph Karasek
@@ -130,7 +112,7 @@ export function App() {
                 <RevealIn
                   as="p"
                   className="page__about-bio"
-                  delay={0.05}
+                  delay={0.06}
                   scrollTriggerRef={aboutRef}
                 >
                   I&apos;m a software engineer and design technologist with more than a decade of
@@ -143,7 +125,7 @@ export function App() {
                 <RevealIn
                   as="p"
                   className="page__about-bio"
-                  delay={0.1}
+                  delay={0.12}
                   scrollTriggerRef={aboutRef}
                 >
                   I live in Portland, Oregon, and hold a Master&apos;s in Environmental Science and
@@ -153,7 +135,7 @@ export function App() {
                   perspective to both the technical work I do and the organizational change I lead.
                 </RevealIn>
               </div>
-              <RevealIn className="page__about-aside" delay={0.08} scrollTriggerRef={aboutRef}>
+              <RevealIn className="page__about-aside" delay={0.1} scrollTriggerRef={aboutRef}>
                 <dl className="page__about-facts">
                   {ABOUT_FACTS.map((fact) => (
                     <div className="page__about-fact" key={fact.label}>
@@ -185,40 +167,40 @@ export function App() {
               {publishedGroups.map((group, groupIndex) => (
                 <RevealIn
                   className="page__writing-series"
-                  delay={0.04 * groupIndex}
+                  delay={0.05 * groupIndex}
                   key={group.series}
                   scrollTriggerRef={writingRef}
                 >
-                  <h2
-                    className="page__writing-heading"
-                    id={groupIndex === 0 ? "writing-heading" : undefined}
-                  >
-                    {group.series}
-                  </h2>
-                  {group.overview ? (
-                    <p className="page__writing-summary">{group.overview}</p>
-                  ) : null}
-                  <ol className="page__writing-parts">
-                    {group.articles.map((article) => (
-                      <li key={article.slug}>
-                        <Link to={`/writing/${article.slug}/`}>
-                          <span>{String(article.order).padStart(2, "0")}</span>
-                          {article.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ol>
+                  <div className="page__writing-intro">
+                    <h2
+                      className="page__writing-heading"
+                      id={groupIndex === 0 ? "writing-heading" : undefined}
+                    >
+                      {group.series}
+                    </h2>
+                    {group.overview ? (
+                      <p className="page__writing-summary">{group.overview}</p>
+                    ) : null}
+                  </div>
+                  <div className="page__writing-index">
+                    <ol className="page__writing-parts">
+                      {group.articles.map((article) => (
+                        <li key={article.slug}>
+                          <Link to={`/writing/${article.slug}/`}>
+                            <span>{String(article.order).padStart(2, "0")}</span>
+                            {article.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+                    <div className="page__writing-actions">
+                      <Link className="page__writing-all" to="/writing/">
+                        All writing
+                      </Link>
+                    </div>
+                  </div>
                 </RevealIn>
               ))}
-              <RevealIn
-                className="page__writing-actions"
-                delay={0.08}
-                scrollTriggerRef={writingRef}
-              >
-                <Link className="page__writing-all" to="/writing/">
-                  All writing
-                </Link>
-              </RevealIn>
             </div>
           </section>
         ) : null}

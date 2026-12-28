@@ -1,14 +1,10 @@
 .about {
   font-family: var(--font-family-base);
-  margin: 0 auto;
-  max-width: var(--page-canvas-width);
-  padding: calc(var(--chrome-height) + var(--space-2xl)) var(--gutter) var(--space-2xl);
 }
 
 .about__header {
-  border-bottom: 1px solid var(--color-line);
   max-width: 46rem;
-  padding-block: clamp(3rem, 10vw, 6rem);
+  padding-bottom: clamp(4.25rem, 11vh, 7rem);
 
   h1 {
     font-family: var(--font-family-display);
@@ -21,37 +17,25 @@
   }
 }
 
-.about__eyebrow {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-section-label);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  margin: 0 0 var(--space-lg);
-  text-transform: uppercase;
-}
-
 .about__bio {
   display: grid;
   gap: var(--space-lg);
-  max-width: var(--essay-measure);
+  max-width: 42rem;
 
   p {
     color: var(--color-text-muted);
     font-size: var(--font-size-body-lg);
+    line-height: 1.55;
     margin: 0;
   }
 }
 
 .about__section {
-  max-width: var(--essay-measure);
-  padding-block: var(--space-2xl);
+  border-top: 1px solid var(--color-line);
+  padding-block: clamp(4.25rem, 11vh, 7rem);
 
-  h2 {
-    font-family: var(--font-family-base);
-    font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    margin: 0 0 var(--space-lg);
+  h2.kicker {
+    margin-bottom: var(--space-xl);
   }
 }
 
@@ -59,6 +43,7 @@
 .about__education {
   list-style: none;
   margin: 0;
+  max-width: 46rem;
   padding: 0;
 
   > li {
@@ -66,8 +51,13 @@
     padding-block: var(--space-xl);
   }
 
+  > li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
   > li:last-child {
-    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 0;
   }
 }
 

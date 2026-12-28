@@ -1,7 +1,6 @@
 .pillars {
-  height: 200vh;
-  margin-inline: calc(-1 * var(--gutter));
-  max-width: none;
+  border-top: 1px solid var(--color-line);
+  height: 220vh;
   position: relative;
 
   &__sticky {
@@ -11,11 +10,8 @@
 
   &__frame {
     box-sizing: border-box;
-    margin: 0 auto;
-    max-width: var(--page-canvas-width);
     min-height: calc(100svh - var(--chrome-height));
     padding-block: var(--space-lg);
-    padding-inline: var(--gutter);
     pointer-events: auto;
     position: sticky;
     top: var(--chrome-height);
@@ -23,7 +19,6 @@
   }
 
   &__chrome {
-    align-content: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -33,6 +28,16 @@
 
   &:not(.pillars--reduced) .pillars__chrome {
     opacity: 0;
+  }
+
+  &__kicker {
+    margin-bottom: var(--space-lg);
+  }
+
+  &__body {
+    display: grid;
+    flex: 0 1 auto;
+    width: 100%;
   }
 
   &__stage {
@@ -126,7 +131,7 @@
       color: var(--color-text);
 
       .pillars__index-num {
-        color: var(--color-text);
+        color: var(--color-accent);
       }
     }
   }
@@ -174,7 +179,7 @@
 
 @media (min-width: 640px) {
   .pillars {
-    height: 250vh;
+    height: 260vh;
   }
 
   .pillars__index {
@@ -188,7 +193,7 @@
     height: 300vh;
   }
 
-  .pillars__chrome {
+  .pillars__body {
     align-content: center;
     display: grid;
     gap: var(--space-xl);

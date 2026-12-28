@@ -131,12 +131,11 @@ export function CapabilityPillarsSection() {
     >
       <div className="pillars__sticky">
         <div className="pillars__frame">
-          <h2 className="visually-hidden" id="capabilities-heading">
-            Practice
-          </h2>
-
           {reducedMotion ? (
             <div ref={chromeRef} className="pillars__chrome">
+              <h2 className="page__kicker pillars__kicker" id="capabilities-heading">
+                Practice
+              </h2>
               <ul className="pillars__stack">
                 {PILLARS.map((pillar) => (
                   <li
@@ -150,7 +149,10 @@ export function CapabilityPillarsSection() {
               </ul>
             </div>
           ) : (
-            <>
+            <div ref={chromeRef} className="pillars__chrome">
+              <h2 className="page__kicker pillars__kicker" id="capabilities-heading">
+                Practice
+              </h2>
               <p aria-atomic="true" aria-live="polite" className="visually-hidden">
                 {activeName ? `Showing ${activeName}` : null}
               </p>
@@ -161,7 +163,7 @@ export function CapabilityPillarsSection() {
                   </li>
                 ))}
               </ul>
-              <div ref={chromeRef} aria-hidden="true" className="pillars__chrome">
+              <div aria-hidden="true" className="pillars__body">
                 <ol className="pillars__index">
                   {PILLARS.map((pillar, index) => (
                     <li
@@ -190,7 +192,7 @@ export function CapabilityPillarsSection() {
                   ))}
                 </div>
               </div>
-            </>
+            </div>
           )}
         </div>
       </div>

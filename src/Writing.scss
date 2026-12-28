@@ -1,15 +1,7 @@
-.writing-index,
-.article {
-  margin: 0 auto;
-  max-width: var(--page-canvas-width);
-  padding: calc(var(--chrome-height) + var(--space-2xl)) var(--gutter) var(--space-2xl);
-}
-
 .writing-index {
   &__header {
-    border-bottom: 1px solid var(--color-line);
     max-width: 46rem;
-    padding-block: clamp(3rem, 10vw, 6rem);
+    padding-bottom: clamp(4.25rem, 11vh, 7rem);
 
     h1 {
       font-family: var(--font-family-display);
@@ -24,22 +16,19 @@
     > p:last-child {
       color: var(--color-text-muted);
       font-size: var(--font-size-body-lg);
+      line-height: 1.55;
       margin: 0;
       max-width: var(--essay-measure);
     }
   }
 
-  &__eyebrow {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-section-label);
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    margin: 0 0 var(--space-lg);
-    text-transform: uppercase;
+  &__section {
+    border-top: 1px solid var(--color-line);
+    padding-top: clamp(4.25rem, 11vh, 7rem);
   }
 
-  &__section {
-    padding-block: var(--space-2xl);
+  &__section + &__section {
+    margin-top: clamp(4.25rem, 11vh, 7rem);
   }
 
   &__section-heading {
@@ -47,17 +36,11 @@
     display: flex;
     gap: var(--space-md);
     justify-content: space-between;
-    margin-bottom: var(--space-lg);
+    margin-bottom: var(--space-xl);
 
     h2,
     p {
       margin: 0;
-    }
-
-    h2 {
-      font-family: var(--font-family-base);
-      font-size: 1.125rem;
-      font-weight: 500;
     }
 
     p {
@@ -67,40 +50,17 @@
   }
 }
 
-.writing-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-
-  > li {
-    border-top: 1px solid var(--color-line);
-  }
-
-  > li:last-child {
-    border-bottom: 1px solid var(--color-line);
-  }
-}
-
 .writing-series {
-  padding-block: clamp(2rem, 6vw, 3.5rem);
+  display: grid;
+  gap: var(--space-xl);
 
-  &__header {
-    max-width: var(--essay-measure);
-    padding-bottom: var(--space-xl);
-  }
-
-  &__kicker {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-section-label);
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    margin: 0 0 var(--space-md);
-    text-transform: uppercase;
+  &__intro {
+    max-width: 36rem;
   }
 
   h2 {
     font-family: var(--font-family-essay);
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-size: var(--font-size-essay-title);
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.15;
@@ -109,53 +69,33 @@
 
   &__overview {
     color: var(--color-text-muted);
-    margin: 0 0 var(--space-xl);
-  }
-
-  &__parts {
-    list-style: none;
+    font-size: var(--font-size-body-lg);
+    line-height: 1.55;
     margin: 0;
-    padding: 0;
-
-    li {
-      border-top: 1px solid var(--color-line);
-    }
-
-    li:last-child {
-      border-bottom: 1px solid var(--color-line);
-    }
-
-    a {
-      align-items: baseline;
-      color: var(--color-text);
-      display: flex;
-      gap: var(--space-md);
-      min-height: 44px;
-      padding-block: var(--space-sm);
-      text-decoration: none;
-
-      &:hover {
-        color: var(--color-accent);
-      }
-    }
-
-    span {
-      color: var(--color-text-muted);
-      flex: 0 0 auto;
-      font-size: var(--font-size-section-label);
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-  }
-
-  &__entries {
-    margin-top: var(--space-lg);
+    max-width: var(--essay-measure);
   }
 }
 
-.writing-card {
-  padding-block: clamp(2rem, 6vw, 3.5rem);
+.writing-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li + li {
+    border-top: 1px solid var(--color-line);
+  }
+}
+
+.writing-entry {
+  padding-block: var(--space-xl);
+
+  .writing-entries > li:first-child & {
+    padding-top: 0;
+  }
+
+  .writing-entries > li:last-child & {
+    padding-bottom: 0;
+  }
 
   &__meta {
     align-items: center;
@@ -164,7 +104,13 @@
     flex-wrap: wrap;
     font-size: var(--font-size-essay-meta);
     gap: var(--space-sm) var(--space-lg);
-    margin-bottom: var(--space-lg);
+    margin-bottom: var(--space-md);
+  }
+
+  &__meta span:first-child {
+    font-size: var(--font-size-section-label);
+    font-weight: 500;
+    letter-spacing: 0.14em;
   }
 
   &__draft,
@@ -180,12 +126,11 @@
   h2,
   h3 {
     font-family: var(--font-family-essay);
-    font-size: var(--font-size-essay-title);
+    font-size: clamp(1.5rem, 3vw, 2rem);
     font-weight: 400;
     letter-spacing: -0.02em;
-    line-height: 1.15;
+    line-height: 1.2;
     margin: 0 0 var(--space-sm);
-    max-width: 22ch;
 
     a {
       color: inherit;
@@ -200,42 +145,33 @@
   &__subtitle {
     color: var(--color-text-muted);
     font-family: var(--font-family-essay);
-    font-size: 1.25rem;
-    margin: 0 0 var(--space-lg);
-    max-width: var(--essay-measure);
+    font-size: 1.125rem;
+    line-height: 1.4;
+    margin: 0 0 var(--space-md);
   }
 
   &__summary {
-    margin: 0 0 var(--space-lg);
+    margin: 0;
     max-width: var(--essay-measure);
   }
+}
 
-  &__link {
-    color: var(--color-text);
-    display: inline-flex;
-    min-height: 44px;
-    padding-block: var(--space-sm);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-
-    &:hover {
-      color: var(--color-accent);
-    }
+@media (min-width: 840px) {
+  .writing-series {
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.3fr);
   }
 }
 
 .article {
-  max-width: var(--page-canvas-width);
-  padding-bottom: clamp(4rem, 10vw, 8rem);
-
   > article {
-    margin-inline: auto;
     max-width: var(--essay-measure);
   }
 
   &__header {
     border-bottom: 1px solid var(--color-line);
-    padding-block: clamp(2.5rem, 8vw, 5rem);
+    padding-bottom: clamp(2.5rem, 7vh, 4rem);
 
     h1 {
       font-family: var(--font-family-essay);
@@ -243,7 +179,7 @@
       font-weight: 400;
       letter-spacing: -0.02em;
       line-height: 1.15;
-      margin: var(--space-lg) 0;
+      margin: 0 0 var(--space-lg);
       text-wrap: balance;
       animation: article-title-in 0.45s ease both;
     }
@@ -251,19 +187,22 @@
 
   &__series {
     color: var(--color-text-muted);
+    display: inline-block;
+    text-decoration: none;
 
     &:hover {
       color: var(--color-accent);
     }
-    font-size: var(--font-size-section-label);
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-decoration: none;
-    text-transform: uppercase;
   }
 
   &__draft {
+    border: 1px solid var(--color-line);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-section-label);
+    letter-spacing: 0.08em;
     margin-left: var(--space-md);
+    padding: 0.15rem var(--space-sm);
+    text-transform: uppercase;
   }
 
   &__subtitle {
@@ -304,7 +243,7 @@
     display: grid;
     gap: var(--space-xl);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: clamp(4rem, 10vw, 8rem) auto 0;
+    margin: clamp(4.25rem, 11vh, 7rem) 0 0;
     max-width: var(--essay-measure);
     padding-top: var(--space-xl);
   }
@@ -351,7 +290,7 @@
   font-family: var(--font-family-essay);
   font-size: var(--font-size-essay-body);
   line-height: var(--line-height-essay);
-  padding-top: clamp(2.5rem, 7vw, 4rem);
+  padding-top: clamp(2.5rem, 7vh, 4rem);
 
   > p:first-child {
     font-size: 1.25rem;

@@ -32,3 +32,21 @@ body {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+.site-main {
+  margin: 0 auto;
+  max-width: var(--page-canvas-width);
+  padding: calc(var(--chrome-height) + clamp(4.25rem, 11vh, 7rem)) var(--gutter)
+    clamp(4.5rem, 12vh, 7rem);
+}
+
+.kicker {
+  color: var(--color-text-muted);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-section-label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: var(--line-height-base);
+  margin: 0 0 var(--space-md);
+  text-transform: uppercase;
+}
