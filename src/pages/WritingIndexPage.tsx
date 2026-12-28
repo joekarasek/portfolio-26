@@ -5,8 +5,8 @@ import {
   getPublishedArticles,
   getVisibleArticles,
   groupArticlesBySeries,
-} from "./content/articles";
-import { SiteMeta } from "./SiteMeta";
+} from "../content/articles";
+import { SiteMeta } from "../layout/SiteMeta";
 
 const DESCRIPTION =
   "Essays by Joe Karasek on design systems, design engineering, organizational coherence, and AI.";

@@ -1,11 +1,11 @@
 import type { RouteRecord } from "vite-react-ssg";
 
-import { AboutPage } from "./AboutPage";
-import { App } from "./App";
-import { ArticlePage } from "./ArticlePage";
 import { getPublishedArticles } from "./content/articles";
-import { SiteLayout } from "./SiteLayout";
-import { WritingIndexPage } from "./WritingIndexPage";
+import { SiteLayout } from "./layout/SiteLayout";
+import { AboutPage } from "./pages/AboutPage";
+import { ArticlePage } from "./pages/ArticlePage";
+import { HomePage } from "./pages/HomePage";
+import { WritingIndexPage } from "./pages/WritingIndexPage";
 
 export function getArticleStaticPaths() {
   return getPublishedArticles().map((article) => `writing/${article.slug}/`);
@@ -15,7 +15,7 @@ export const routes: RouteRecord[] = [
   {
     children: [
       {
-        element: <App />,
+        element: <HomePage />,
         index: true,
       },
       {

@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-import { RevealIn } from "./motion/RevealIn";
+import { RevealIn } from "../motion/RevealIn";
 
 export function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);

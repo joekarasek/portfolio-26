@@ -4,8 +4,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import "./Writing.scss";
-import { getArticleBySlug, getSeriesArticles } from "./content/articles";
-import { getCanonicalUrl, SiteMeta } from "./SiteMeta";
+import { getArticleBySlug, getSeriesArticles } from "../content/articles";
+import { getCanonicalUrl, SiteMeta } from "../layout/SiteMeta";
 
 export function ArticlePage() {
   const { slug = "" } = useParams();

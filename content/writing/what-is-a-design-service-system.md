@@ -14,6 +14,7 @@ draftNotes:
   - Conduct a terminology search before making any originality claim.
   - Verify Spohrer citation before publication.
 ---
+
 ## A tired debate, a remaining language gap
 
 Ask any seasoned design system practitioner, and they'll agree with you on the following statement:
@@ -24,7 +25,7 @@ We say it in talks. We put it in strategy decks. We draw diagrams that surround 
 
 Patterns, components, and tokens are the easiest part of the design system's value to see. They are tangible. They can be opened, installed, counted, and demonstrated. If the library is complete, it is easy to treat the system as done.
 
-So in ordinary conversation, we keep referring to our design libraries as the design system. We do this partly because the library is visible, and partly because we do not have another common word for it. *Design system* has become an established name for component libraries. Practitioners often know the term means something larger. Stakeholders and users often do not.
+So in ordinary conversation, we keep referring to our design libraries as the design system. We do this partly because the library is visible, and partly because we do not have another common word for it. _Design system_ has become an established name for component libraries. Practitioners often know the term means something larger. Stakeholders and users often do not.
 
 But there is a problem with this ambiguity. If the people who fund the work, staff the teams, and depend on the output hear “design system” and picture a component library, every conversation about investment, ownership, and success starts from the wrong perspective.
 
@@ -42,7 +43,7 @@ Value appears when another system can actually use what is provided. That benefi
 
 A **design service system** is the socio-technical arrangement that provides design value to an organization. It is a service system: people, technology, organizations, and shared information arranged so the rest of the business can depend on design.
 
-These systems are complex. *People* includes designers, engineers, product managers, researchers, support staff, and leaders. *Technology* includes design tools, repositories, package registries, documentation sites, licensed assets, prototyping kits, and generators. *Organizations* include central design-system teams, product teams, platform groups, guilds, and temporary working groups. *Shared information* includes tokens, components, naming conventions, contribution rules, accessibility standards, versioning policy, and critique language.
+These systems are complex. _People_ includes designers, engineers, product managers, researchers, support staff, and leaders. _Technology_ includes design tools, repositories, package registries, documentation sites, licensed assets, prototyping kits, and generators. _Organizations_ include central design-system teams, product teams, platform groups, guilds, and temporary working groups. _Shared information_ includes tokens, components, naming conventions, contribution rules, accessibility standards, versioning policy, and critique language.
 
 Value appears when those resources work together. A design-system team provides assets, constraints, knowledge, and support. Product teams interpret and apply that work. Leaders supply mandate. Engineering systems turn standards into running software. Only then do customers experience the result.
 
@@ -74,7 +75,7 @@ A library is only a technical artifact. Whether anyone treats it as the standard
 
 Throughout the rest of this series, I'll use the term **design libraries** for the shared assets themselves: tokens, components, patterns, and the implementations that express them in design tools and code.
 
-Other names are available. Some teams say *design language*. Some say *design visual system*. Those terms can be useful in context. *Design libraries* is the one I prefer here because it is plain, it matches how practitioners already talk, and it keeps the assets distinct from the larger system.
+Other names are available. Some teams say _design language_. Some say _design visual system_. Those terms can be useful in context. _Design libraries_ is the one I prefer here because it is plain, it matches how practitioners already talk, and it keeps the assets distinct from the larger system.
 
 Creating design libraries is still system work. Effective design libraries require thoughtful architecture and are complex systems in themselves. A strong library can encode years of accessibility, interaction, brand, and engineering knowledge.
 

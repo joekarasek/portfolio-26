@@ -2,15 +2,14 @@ import { useLenis } from "lenis/react";
 import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-import { ScrollTrigger } from "./motion/gsap";
+import { ScrollTrigger } from "../motion/gsap";
+
+import { chromeHeightPx } from "./chromeHeight";
 
 const CHAPTER_HASHES = new Set(["technology", "people", "organization"]);
 
 function chromeOffset() {
-  const raw =
-    getComputedStyle(document.documentElement).getPropertyValue("--chrome-height").trim() ||
-    "3.5rem";
-  const px = Number.parseFloat(raw) * (raw.endsWith("rem") ? 16 : 1);
+  const px = chromeHeightPx();
   return Number.isFinite(px) ? -px : -56;
 }
 

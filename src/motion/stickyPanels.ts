@@ -27,8 +27,6 @@ const FRAME_ENTER_END = 0.05;
 const PANEL_SCRUB_START = 0.12;
 /** Last panel holds after scrub ends (before chrome exit). */
 const PANEL_SCRUB_END = 0.9;
-/** Exported so hash seeks stay inside the settled hold (not the exit window). */
-export const STICKY_FRAME_EXIT_START = 0.97;
 const FRAME_Y = 24;
 
 /** Frame chrome begins entering as the section approaches (not only once stuck). */

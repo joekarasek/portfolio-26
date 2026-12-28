@@ -3,12 +3,13 @@ import "./CapabilityPillarsSection.scss";
 import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { getReducedMotion, ScrollTrigger, subscribeReducedMotion } from "./motion/gsap";
+import { chromeHeightPx } from "../layout/chromeHeight";
+import { getReducedMotion, ScrollTrigger, subscribeReducedMotion } from "../motion/gsap";
 import {
   createStickyFrameEdgeMotion,
   createStickyPanelScrub,
   stickyPanelProgressForIndex,
-} from "./motion/stickyPanels";
+} from "../motion/stickyPanels";
 
 type CapabilityPillar = {
   headline: string;
@@ -220,10 +221,7 @@ function scrollSectionToPanelProgress(
 ) {
   if (count <= 1 || index <= 0) return;
 
-  const chromeRaw =
-    getComputedStyle(document.documentElement).getPropertyValue("--chrome-height").trim() ||
-    "3.5rem";
-  const chromePx = Number.parseFloat(chromeRaw) * (chromeRaw.endsWith("rem") ? 16 : 1);
+  const chromePx = chromeHeightPx();
   const absoluteTop = section.getBoundingClientRect().top + window.scrollY;
   const startY = absoluteTop - chromePx;
   const endY = absoluteTop + section.offsetHeight - window.innerHeight;

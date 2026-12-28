@@ -1,7 +1,3 @@
-.reveal-lines {
-  overflow: hidden;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .page__name,
   .page__claim,
@@ -9,12 +5,6 @@
     opacity: 1;
     visibility: visible;
   }
-}
-
-.reveal-lines__line {
-  display: block;
-  overflow: hidden;
-  will-change: transform;
 }
 
 .page__contact-links a {

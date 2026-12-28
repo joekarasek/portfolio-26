@@ -1,4 +1,4 @@
-import "./App.scss";
+import "./SiteLayout.scss";
 
 import { Outlet, useLocation } from "react-router-dom";
 

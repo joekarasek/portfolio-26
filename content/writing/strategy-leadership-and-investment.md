@@ -107,15 +107,15 @@ A service inventory starts from the work the organization needs design to keep d
 
 A single row is enough to show the difference from a library inventory:
 
-| Field | Example |
-|---|---|
-| Service | Contribution review for shared patterns |
-| Beneficiary | Product teams proposing changes, and every team that later depends on the result |
-| Business need | Local improvements become shared without fragmenting the experience |
-| Owner or steward | A named reviewer with time and authority to accept, reject, or escalate |
-| Feedback signal | Review latency, and whether accepted contributions are adopted |
-| Failure mode | Teams stop contributing, or ship local alternatives instead |
-| Current investment | Often unfunded, or borrowed from whoever has spare attention |
+| Field              | Example                                                                          |
+| ------------------ | -------------------------------------------------------------------------------- |
+| Service            | Contribution review for shared patterns                                          |
+| Beneficiary        | Product teams proposing changes, and every team that later depends on the result |
+| Business need      | Local improvements become shared without fragmenting the experience              |
+| Owner or steward   | A named reviewer with time and authority to accept, reject, or escalate          |
+| Feedback signal    | Review latency, and whether accepted contributions are adopted                   |
+| Failure mode       | Teams stop contributing, or ship local alternatives instead                      |
+| Current investment | Often unfunded, or borrowed from whoever has spare attention                     |
 
 Component production may be well funded while contribution review depends on a single person with no dedicated time. Documentation may be extensive with no mechanism for learning which pages fail. The strongest cultural service may be a recurring forum where designers and engineers resolve ambiguity together.
 

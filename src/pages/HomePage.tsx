@@ -1,15 +1,15 @@
-import "./App.scss";
+import "./HomePage.scss";
 
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
-import { CapabilityPillarsSection } from "./CapabilityPillarsSection";
-import { ContactSection } from "./ContactSection";
-import { SiteMeta } from "./SiteMeta";
-import { getPublishedArticles, groupArticlesBySeries } from "./content/articles";
-import { gsap, prefersReducedMotion } from "./motion/gsap";
-import { RevealIn } from "./motion/RevealIn";
-import { MOTION } from "./motion/tokens";
+import { getPublishedArticles, groupArticlesBySeries } from "../content/articles";
+import { SiteMeta } from "../layout/SiteMeta";
+import { gsap, prefersReducedMotion } from "../motion/gsap";
+import { RevealIn } from "../motion/RevealIn";
+import { MOTION } from "../motion/tokens";
+import { CapabilityPillarsSection } from "../sections/CapabilityPillarsSection";
+import { ContactSection } from "../sections/ContactSection";
 
 const CLAIMS = ["Technology.", "People.", "Organization."] as const;
 
@@ -20,7 +20,7 @@ const ABOUT_FACTS = [
   { label: "Based in", value: "Portland, Oregon" },
 ] as const;
 
-export function App() {
+export function HomePage() {
   const aboutRef = useRef<HTMLElement>(null);
   const hookRef = useRef<HTMLDivElement>(null);
   const writingRef = useRef<HTMLElement>(null);

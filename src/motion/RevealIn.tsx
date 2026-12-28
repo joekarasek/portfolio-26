@@ -8,13 +8,10 @@ type RevealInProps = {
   children?: ReactNode;
   className?: string;
   delay?: number;
-  holdVisible?: boolean;
   id?: string;
-  persist?: boolean;
   /** When true, animates on mount instead of on scroll. */
   immediate?: boolean;
   scrollTriggerRef?: RefObject<Element | null>;
-  resolveAtEnd?: boolean;
 };
 
 export function RevealIn({

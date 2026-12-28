@@ -1,6 +1,6 @@
 import "./About.scss";
-import { resumeEducation, resumeExperience } from "./content/resume";
-import { SiteMeta } from "./SiteMeta";
+import { resumeEducation, resumeExperience } from "../content/resume";
+import { SiteMeta } from "../layout/SiteMeta";
 
 const DESCRIPTION =
   "Joe Karasek is a lead design engineer in Portland, Oregon. Bio and resume covering design systems, platform work, and environmental science.";

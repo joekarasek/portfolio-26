@@ -15,3 +15,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-essay-blockquote-italic.md`
   summary: Raise light-theme `.prose strong` contrast to WCAG AA.
   evidence: Accent `#e23e12` on `#f2f0ea` is about 3.74:1 at weight 500, below 4.5:1. This predates the blockquote restyle.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-src-folder-cleanup.md`
+  summary: Format the four files that currently fail `yarn fmt:check`.
+  evidence: `index.html` and three writing markdown files were already unformatted on main before the src cleanup.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-src-folder-cleanup.md`
+  summary: Remove unused landing CSS copied forward from `App.scss`.
+  evidence: `.page__contact-kicker` is unused, and `.page__contact` max-width is declared twice in `HomePage.scss`. Both rules existed in the previous `App.scss`.
