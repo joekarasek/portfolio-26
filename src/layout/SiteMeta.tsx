@@ -5,7 +5,9 @@ type SiteMetaProps = {
     date?: string;
     series: string;
   };
+  canonical?: boolean;
   description: string;
+  noindex?: boolean;
   path: string;
   title: string;
 };
@@ -16,7 +18,14 @@ export function getCanonicalUrl(path: string) {
   return configuredSiteUrl ? `${configuredSiteUrl}${path}` : path;
 }
 
-export function SiteMeta({ article, description, path, title }: SiteMetaProps) {
+export function SiteMeta({
+  article,
+  canonical = true,
+  description,
+  noindex = false,
+  path,
+  title,
+}: SiteMetaProps) {
   const canonicalUrl = getCanonicalUrl(path);
   const fullTitle = title === "Joe Karasek" ? title : `${title} | Joe Karasek`;
   const structuredData = article
@@ -42,12 +51,13 @@ export function SiteMeta({ article, description, path, title }: SiteMetaProps) {
     <Helmet>
       <title>{fullTitle}</title>
       <meta content={description} name="description" />
+      {noindex ? <meta content="noindex" name="robots" /> : null}
       <meta content={fullTitle} property="og:title" />
       <meta content={description} property="og:description" />
       <meta content={article ? "article" : "website"} property="og:type" />
       <meta content="summary_large_image" name="twitter:card" />
-      <link href={canonicalUrl} rel="canonical" />
-      {configuredSiteUrl ? <meta content={canonicalUrl} property="og:url" /> : null}
+      {canonical ? <link href={canonicalUrl} rel="canonical" /> : null}
+      {canonical && configuredSiteUrl ? <meta content={canonicalUrl} property="og:url" /> : null}
       {structuredData ? (
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       ) : null}

@@ -1,10 +1,12 @@
 import type { RouteRecord } from "vite-react-ssg";
 
 import { getPublishedArticles } from "./content/articles";
+import { RouteError } from "./layout/RouteError";
 import { SiteLayout } from "./layout/SiteLayout";
 import { AboutPage } from "./pages/AboutPage";
 import { ArticlePage } from "./pages/ArticlePage";
 import { HomePage } from "./pages/HomePage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import { WritingIndexPage } from "./pages/WritingIndexPage";
 
 export function getArticleStaticPaths() {
@@ -31,8 +33,17 @@ export const routes: RouteRecord[] = [
         getStaticPaths: getArticleStaticPaths,
         path: "writing/:slug",
       },
+      {
+        element: <NotFoundPage />,
+        path: "404",
+      },
+      {
+        element: <NotFoundPage />,
+        path: "*",
+      },
     ],
     element: <SiteLayout />,
+    errorElement: <RouteError />,
     path: "/",
   },
 ];

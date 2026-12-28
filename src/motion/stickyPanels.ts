@@ -1,3 +1,4 @@
+import { chromeHeightPx } from "../layout/chromeHeight";
 import { gsap, prefersReducedMotion, ScrollTrigger } from "./gsap";
 
 type StickyPanelsOptions = {
@@ -37,10 +38,7 @@ const FRAME_EXIT_START = "bottom 48%";
 const FRAME_EXIT_END = "bottom 8%";
 
 function chromeOffset() {
-  return (
-    getComputedStyle(document.documentElement).getPropertyValue("--chrome-height").trim() ||
-    "3.5rem"
-  );
+  return `${chromeHeightPx()}px`;
 }
 
 function hidePanel(panel: HTMLElement) {

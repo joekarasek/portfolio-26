@@ -75,11 +75,16 @@
   --space-section: clamp(1.5rem, 4svh, 2.5rem);
   --view-min-height: 100svh;
 
-  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --gutter: max(clamp(1.25rem, 4vw, 3rem), var(--safe-area-left), var(--safe-area-right));
   --content-max-width: min(100%, 72rem);
   --content-narrow: 38rem;
   --essay-measure: 38rem;
   --layout-inset: 0rem;
   --page-canvas-width: min(100%, 72rem);
-  --chrome-height: 3.5rem;
+  --chrome-bar-height: 3.5rem;
+  --chrome-height: calc(var(--chrome-bar-height) + var(--safe-area-top));
 }

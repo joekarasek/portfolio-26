@@ -26,6 +26,7 @@ body {
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   margin: 0;
+  padding-bottom: var(--safe-area-bottom);
 }
 
 :focus-visible {
