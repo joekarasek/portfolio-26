@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16px · Favicon specimen · Joe Karasek</title>
+<style>
+  :root {
+    --night: #0B0C10;
+    --cream: #F3F1EA;
+    --sodium: #FF5A1F;
+    --ink: #0B0C10;
+    --paper: #F3F1EA;
+    --rule: #F3F1EA;
+    --mute: #8A8880;
+    --chrome-dark: #1A1C22;
+    --chrome-light: #E8E6DE;
+    --display: Impact, Haettenschweiler, "Arial Narrow", "Franklin Gothic Medium", sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: var(--night); color: var(--cream); }
+
+  body {
+    font-family: var(--sans);
+    background: var(--night);
+    color: var(--cream);
+    min-height: 100vh;
+    line-height: 1.45;
+  }
+
+  /* ——— fake OS chrome / tab strip ——— */
+  .os {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--night);
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .os-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    min-height: 36px;
+    overflow-x: auto;
+  }
+
+  .os-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    border-right: 1px solid #2A2C32;
+    white-space: nowrap;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--mute);
+    background: var(--chrome-dark);
+    min-width: 0;
+  }
+
+  .os-tab.active {
+    background: var(--night);
+    color: var(--cream);
+    border-bottom: 2px solid var(--sodium);
+  }
+
+  .os-tab .label { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+
+  .os-tools {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border-left: 1px solid var(--cream);
+  }
+
+  .os-tools button {
+    appearance: none;
+    background: var(--night);
+    color: var(--cream);
+    border: 0;
+    border-left: 1px solid #2A2C32;
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    padding: 0 14px;
+    height: 36px;
+    cursor: pointer;
+  }
+
+  .os-tools button[aria-pressed="true"] {
+    background: var(--cream);
+    color: var(--night);
+  }
+
+  .os-url {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--mute);
+    border-top: 1px solid #2A2C32;
+  }
+
+  .os-url .host { color: var(--cream); }
+
+  /* ——— marks: 16 / 32 / 64 / 96 ——— */
+  .m {
+    --s: 16px;
+    width: var(--s);
+    height: var(--s);
+    flex: 0 0 var(--s);
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    font-family: var(--display);
+    font-size: calc(var(--s) * 0.82);
+    line-height: 0.72;
+    letter-spacing: -0.02em;
+    vertical-align: middle;
+    background: var(--night);
+    color: var(--cream);
+  }
+
+  .m.s32 { --s: 32px; }
+  .m.s48 { --s: 48px; }
+  .m.s64 { --s: 64px; }
+  .m.s96 { --s: 96px; }
+  .m.s128 { --s: 128px; }
+
+  .m .ch { transform: translateY(0.06em); }
+
+  .edge { outline: 1px solid var(--cream); outline-offset: -1px; }
+  .edge-n { outline: 1px solid var(--night); outline-offset: -1px; }
+  .edge-s { outline: 1px solid var(--sodium); outline-offset: -1px; }
+
+  .night { background: var(--night); color: var(--cream); }
+  .cream { background: var(--cream); color: var(--night); }
+  .sodium { background: var(--sodium); color: var(--cream); }
+  .sodium-n { background: var(--sodium); color: var(--night); }
+  .clear { background: transparent; }
+
+  .tick::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 28%;
+    height: 28%;
+    background: var(--sodium);
+  }
+
+  .lamp::before {
+    content: "";
+    width: 28%;
+    height: 28%;
+    background: var(--sodium);
+  }
+
+  .period-mark::before {
+    content: "";
+    width: 22%;
+    height: 22%;
+    background: var(--sodium);
+  }
+
+  .underline::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 12%;
+    height: max(1px, 8%);
+    background: var(--sodium);
+  }
+
+  .baseline::before {
+    content: "";
+    width: 70%;
+    height: max(1px, 8%);
+    background: var(--cream);
+  }
+
+  .bars {
+    display: grid;
+    gap: max(1px, 8%);
+    align-content: center;
+    padding: 18%;
+  }
+  .bars i {
+    display: block;
+    height: max(1px, 8%);
+    background: var(--cream);
+  }
+  .bars i:nth-child(2) { width: 72%; }
+  .bars i:nth-child(3) { width: 48%; }
+
+  .cursor::before {
+    content: "";
+    width: 38%;
+    height: 62%;
+    background: var(--cream);
+  }
+
+  .frame {
+    background: var(--night);
+  }
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border: 1px solid var(--cream);
+  }
+  .frame::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    right: 12%;
+    width: 18%;
+    height: 18%;
+    background: var(--sodium);
+  }
+
+  .reg::before,
+  .reg::after {
+    content: "";
+    position: absolute;
+    width: 28%;
+    height: 28%;
+    border: 1px solid var(--cream);
+  }
+  .reg::before { top: 10%; left: 10%; border-right: 0; border-bottom: 0; }
+  .reg::after { bottom: 10%; right: 10%; border-left: 0; border-top: 0; }
+
+  .hook { font-size: calc(var(--s) * 1.35); overflow: hidden; }
+  .hook .ch { transform: translate(18%, -28%); }
+
+  .tofu {
+    background: var(--night);
+    color: var(--cream);
+    font-family: var(--mono);
+    font-size: calc(var(--s) * 0.55);
+  }
+  .tofu::before {
+    content: "";
+    position: absolute;
+    inset: 18%;
+    border: 1px solid var(--cream);
+  }
+
+  .globe {
+    background: #3A3D46;
+    color: #C8C6BE;
+    font-size: calc(var(--s) * 0.7);
+    font-family: var(--sans);
+  }
+
+  .cone::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: calc(var(--s) * 0.28) solid transparent;
+    border-right: calc(var(--s) * 0.28) solid transparent;
+    border-bottom: calc(var(--s) * 0.62) solid var(--sodium);
+  }
+
+  .chip {
+    background: var(--night);
+  }
+  .chip::before {
+    content: "";
+    position: absolute;
+    inset: 18%;
+    background: var(--sodium);
+  }
+  .chip .spots {
+    position: absolute;
+    inset: 0;
+  }
+  .chip .spots i {
+    position: absolute;
+    width: 12%;
+    height: 12%;
+    background: var(--cream);
+  }
+  .chip .spots i:nth-child(1) { top: 8%; left: 44%; }
+  .chip .spots i:nth-child(2) { bottom: 8%; left: 44%; }
+  .chip .spots i:nth-child(3) { left: 8%; top: 44%; }
+  .chip .spots i:nth-child(4) { right: 8%; top: 44%; }
+
+  .stamp-edge {
+    background: var(--cream);
+    color: var(--night);
+  }
+  .stamp-edge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: max(1px, 6%) dashed var(--night);
+    pointer-events: none;
+  }
+
+  .pixel-j {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    grid-template-rows: repeat(16, 1fr);
+    background: var(--night);
+    padding: 0;
+  }
+  .pixel-j b {
+    background: var(--cream);
+    display: block;
+  }
+  .pixel-j b.off { background: transparent; }
+
+  /* ——— layout ——— */
+  .sheet {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 28px 120px;
+  }
+
+  .kicker {
+    font-family: var(--display);
+    letter-spacing: 0.18em;
+    font-size: 14px;
+    color: var(--sodium);
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(64px, 14vw, 148px);
+    line-height: 0.82;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin: 12px 0 20px;
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .lede {
+    font-family: var(--serif);
+    font-size: 20px;
+    max-width: 38em;
+    color: var(--cream);
+  }
+
+  .quiet {
+    font-family: var(--serif);
+    font-size: 16px;
+    max-width: 42em;
+    color: #C9C6BC;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 36px;
+    border-top: 1px solid var(--cream);
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .meta div {
+    padding: 14px 16px 16px 0;
+    border-right: 1px solid #2A2C32;
+  }
+  .meta div:last-child { border-right: 0; }
+  .meta dt {
+    font-family: var(--display);
+    letter-spacing: 0.14em;
+    font-size: 12px;
+    color: var(--sodium);
+  }
+  .meta dd { font-size: 13px; margin-top: 4px; }
+
+  section.tech {
+    margin-top: 88px;
+    padding-top: 28px;
+    border-top: 1px solid var(--cream);
+  }
+
+  .tech-head {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 28px;
+  }
+
+  .tech-num {
+    font-family: var(--display);
+    font-size: 48px;
+    line-height: 0.8;
+    color: var(--sodium);
+  }
+
+  .tech-head p {
+    font-family: var(--serif);
+    color: #C9C6BC;
+    margin-top: 8px;
+    max-width: 46em;
+  }
+
+  /* title card */
+  .titlecard {
+    margin-top: 40px;
+    border: 1px solid var(--cream);
+    min-height: 280px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 48px 24px;
+  }
+  .titlecard .who {
+    font-family: var(--display);
+    font-size: clamp(48px, 10vw, 96px);
+    letter-spacing: 0.06em;
+    line-height: 0.85;
+  }
+  .titlecard .sub {
+    font-family: var(--serif);
+    margin-top: 16px;
+    color: #C9C6BC;
+  }
+
+  /* chrome tests */
+  .lab {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .chrome {
+    border: 1px solid var(--cream);
+    min-height: 120px;
+  }
+  .chrome header {
+    font-family: var(--display);
+    letter-spacing: 0.12em;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-bottom: 1px solid currentColor;
+  }
+  .chrome.dark { background: #12141A; color: var(--cream); }
+  .chrome.light { background: var(--cream); color: var(--night); }
+  .chrome .strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 14px 12px 16px;
+    align-items: center;
+  }
+  .chrome .tabbit {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px 4px 6px;
+    font-size: 11px;
+    border: 1px solid currentColor;
+    max-width: 160px;
+  }
+  .chrome.light .tabbit { border-color: #0B0C10; }
+  .chrome .tabbit span.t {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .crowded .tabbit { max-width: 92px; }
+
+  /* specimen grid */
+  .specimens {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 1px;
+    background: var(--cream);
+    border: 1px solid var(--cream);
+  }
+
+  .spec {
+    background: var(--night);
+    padding: 16px 14px 14px;
+    min-height: 148px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .spec .row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .spec figcaption, .spec .cap {
+    font-size: 12px;
+    color: #C9C6BC;
+    margin-top: auto;
+  }
+  .spec .cap strong {
+    display: block;
+    font-family: var(--display);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .ideas {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid #2A2C32;
+  }
+  .ideas li {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #2A2C32;
+    font-size: 14px;
+  }
+  .ideas .n {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--sodium);
+    padding-top: 3px;
+  }
+
+  /* JTBD tickets */
+  .tickets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .ticket {
+    border: 1px solid var(--cream);
+    padding: 16px;
+    min-height: 140px;
+  }
+  .ticket .who {
+    font-family: var(--display);
+    letter-spacing: 0.12em;
+    font-size: 14px;
+    color: var(--sodium);
+  }
+  .ticket p { font-family: var(--serif); margin-top: 10px; font-size: 16px; }
+
+  /* SCAMPER */
+  .scamper {
+    display: grid;
+    gap: 1px;
+    background: var(--cream);
+    border: 1px solid var(--cream);
+  }
+  .scam {
+    background: var(--night);
+    display: grid;
+    grid-template-columns: 56px 88px 1fr;
+    gap: 16px;
+    padding: 16px;
+    align-items: center;
+  }
+  .scam .letter {
+    font-family: var(--display);
+    font-size: 40px;
+    color: var(--sodium);
+    line-height: 1;
+  }
+  .scam .marks { display: flex; gap: 8px; align-items: center; }
+  .scam p { font-size: 14px; }
+
+  /* analog row */
+  .analogs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .analog {
+    border: 1px solid var(--cream);
+    padding: 16px;
+    min-height: 168px;
+  }
+  .analog .obj {
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 10px 0 8px;
+  }
+  .analog p { font-family: var(--serif); font-size: 14px; color: #C9C6BC; }
+
+  /* constraints as plaques */
+  .plaques {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .plaque {
+    border: 2px solid var(--cream);
+    padding: 14px;
+    min-height: 120px;
+  }
+  .plaque .rule {
+    font-family: var(--display);
+    letter-spacing: 0.1em;
+    font-size: 15px;
+    text-transform: uppercase;
+  }
+  .plaque p { font-size: 13px; margin-top: 8px; color: #C9C6BC; }
+  .plaque .row { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+
+  /* worst */
+  .fails {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .fail {
+    border: 1px solid #3A3C42;
+    padding: 14px;
+    position: relative;
+  }
+  .fail .x {
+    font-family: var(--display);
+    color: var(--sodium);
+    letter-spacing: 0.14em;
+    font-size: 12px;
+  }
+  .fail p { font-size: 13px; margin-top: 8px; }
+  .fail .teach {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: #C9C6BC;
+    margin-top: 8px;
+  }
+
+  .flips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .flip {
+    background: var(--cream);
+    color: var(--night);
+    padding: 18px;
+  }
+  .flip h3 { color: var(--night); }
+  .flip p { font-family: var(--serif); margin-top: 8px; }
+
+  /* metaphor */
+  .mets {
+    display: grid;
+    gap: 0;
+  }
+  .met {
+    display: grid;
+    grid-template-columns: 80px 1fr 64px;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #2A2C32;
+  }
+  .met .is {
+    font-family: var(--display);
+    color: var(--sodium);
+    letter-spacing: 0.12em;
+    font-size: 13px;
+  }
+  .met .name {
+    font-family: var(--display);
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 0.9;
+  }
+  .met p { font-family: var(--serif); font-size: 14px; color: #C9C6BC; margin-top: 4px; }
+
+  /* nature */
+  .nature {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .nat {
+    padding: 14px;
+    border-top: 3px solid var(--cream);
+  }
+  .nat.reject { border-top-color: var(--sodium); opacity: 0.85; }
+  .nat h3 { font-size: 18px; }
+  .nat p { font-size: 13px; margin-top: 6px; color: #C9C6BC; }
+
+  /* time */
+  .time {
+    display: grid;
+    gap: 0;
+    border-left: 2px solid var(--cream);
+    margin-left: 8px;
+    padding-left: 20px;
+  }
+  .era {
+    padding: 0 0 22px;
+    position: relative;
+  }
+  .era::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    background: var(--sodium);
+  }
+  .era .yr {
+    font-family: var(--display);
+    letter-spacing: 0.12em;
+    color: var(--sodium);
+    font-size: 14px;
+  }
+  .era p { font-family: var(--serif); margin-top: 4px; }
+  .era .row { display: flex; gap: 8px; margin-top: 8px; }
+
+  /* trickster */
+  .tricks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .trick {
+    background: var(--cream);
+    color: var(--night);
+    padding: 16px;
+    min-height: 150px;
+  }
+  .trick h3 { color: var(--night); font-size: 18px; }
+  .trick p { font-size: 13px; margin-top: 8px; }
+  .trick .row { display: flex; gap: 8px; margin-top: 12px; }
+
+  /* cross pollination */
+  .borrow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--cream);
+  }
+  .borrow article {
+    padding: 16px 18px;
+    border-bottom: 1px solid #2A2C32;
+    border-right: 1px solid #2A2C32;
+  }
+  .borrow article:nth-child(2n) { border-right: 0; }
+  .borrow h3 { font-size: 18px; }
+  .borrow p { font-size: 13px; color: #C9C6BC; margin-top: 6px; }
+
+  /* stupid */
+  .stupid {
+    display: grid;
+    gap: 16px;
+  }
+  .round {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .wild {
+    border: 1px dashed var(--cream);
+    padding: 16px;
+  }
+  .residue {
+    background: var(--cream);
+    color: var(--night);
+    padding: 16px;
+  }
+  .wild h3, .residue h3 { font-size: 16px; }
+  .residue h3 { color: var(--night); }
+  .wild p, .residue p { font-family: var(--serif); margin-top: 8px; font-size: 15px; }
+
+  /* evolution */
+  .spawn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .spawn .cell {
+    width: 72px;
+    text-align: center;
+  }
+  .spawn .cell span {
+    display: block;
+    font-size: 10px;
+    margin-top: 6px;
+    color: var(--mute);
+    letter-spacing: 0.04em;
+  }
+  .dead { opacity: 0.38; }
+  .select {
+    border: 1px solid var(--cream);
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .survivors3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .surv {
+    border: 1px solid var(--cream);
+    padding: 18px;
+  }
+  .surv .big { display: flex; gap: 12px; align-items: flex-end; margin: 12px 0; }
+  .surv p { font-family: var(--serif); font-size: 15px; }
+
+  /* kill crown */
+  .kills {
+    display: grid;
+    gap: 1px;
+    background: #2A2C32;
+    border: 1px solid var(--cream);
+  }
+  .kill {
+    background: var(--night);
+    display: grid;
+    grid-template-columns: 200px 80px 1fr;
+    gap: 16px;
+    padding: 16px;
+    align-items: center;
+  }
+  .kill .gone {
+    font-family: var(--display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 18px;
+  }
+  .kill .gone s { color: var(--sodium); text-decoration-thickness: 2px; }
+
+  /* sensory */
+  .senses {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .sense {
+    border-top: 4px solid var(--sodium);
+    padding-top: 12px;
+  }
+  .sense h3 { font-size: 18px; }
+  .sense p { font-family: var(--serif); margin-top: 8px; font-size: 15px; }
+
+  /* permission stamps */
+  .stamps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .stamp {
+    border: 3px solid var(--sodium);
+    padding: 16px;
+    min-height: 110px;
+  }
+  .stamp .ok {
+    font-family: var(--display);
+    letter-spacing: 0.16em;
+    font-size: 12px;
+    color: var(--sodium);
+  }
+  .stamp p { font-family: var(--serif); margin-top: 8px; font-size: 15px; }
+
+  /* roles */
+  .roles { display: grid; gap: 0; }
+  .role {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #2A2C32;
+  }
+  .role .voice {
+    font-family: var(--display);
+    letter-spacing: 0.1em;
+    font-size: 16px;
+    color: var(--sodium);
+  }
+  .role p { font-family: var(--serif); font-size: 17px; }
+
+  /* forced */
+  .forced { display: grid; gap: 10px; }
+  .eq {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr 24px 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #2A2C32;
+    font-size: 14px;
+  }
+  .eq .op {
+    font-family: var(--display);
+    color: var(--sodium);
+    text-align: center;
+    font-size: 22px;
+  }
+
+  /* one feature */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .feat {
+    border: 1px solid var(--cream);
+    padding: 14px;
+    min-height: 200px;
+  }
+  .feat h3 { font-size: 16px; margin: 10px 0; }
+  .feat p { font-size: 13px; color: #C9C6BC; }
+  .feat .win { color: var(--cream); }
+  .real {
+    margin-top: 16px;
+    background: var(--cream);
+    color: var(--night);
+    padding: 22px;
+  }
+  .real h3 { color: var(--night); font-size: 28px; }
+  .real p { font-family: var(--serif); margin-top: 8px; font-size: 18px; }
+
+  /* alien */
+  .alien {
+    border: 1px solid var(--cream);
+    padding: 24px;
+  }
+  .alien .obs {
+    font-family: var(--serif);
+    font-size: 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid #2A2C32;
+  }
+  .alien .obs em {
+    font-style: normal;
+    font-family: var(--display);
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--sodium);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* pirate */
+  .loot {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .loot article {
+    border: 1px solid var(--cream);
+    padding: 16px;
+  }
+  .loot .from {
+    font-family: var(--display);
+    letter-spacing: 0.1em;
+    font-size: 12px;
+    color: var(--sodium);
+  }
+  .loot h3 { margin: 8px 0; font-size: 20px; }
+  .loot p { font-size: 13px; color: #C9C6BC; }
+
+  /* backcast */
+  .future {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .future article {
+    border: 1px solid var(--cream);
+    padding: 16px;
+  }
+  .moves {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .move {
+    background: var(--cream);
+    color: var(--night);
+    padding: 18px;
+  }
+  .move .n {
+    font-family: var(--display);
+    font-size: 40px;
+    color: var(--sodium);
+    line-height: 1;
+  }
+  .move p { font-family: var(--serif); margin-top: 8px; }
+
+  /* climax */
+  .climax {
+    margin-top: 100px;
+    padding-top: 36px;
+    border-top: 4px solid var(--sodium);
+  }
+  .climax h2 { font-size: clamp(48px, 9vw, 96px); }
+
+  .insights {
+    display: grid;
+    gap: 0;
+    margin-top: 32px;
+  }
+  .insight {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #2A2C32;
+  }
+  .insight .n {
+    font-family: var(--display);
+    color: var(--sodium);
+    font-size: 22px;
+  }
+  .insight p { font-family: var(--serif); font-size: 18px; }
+
+  .families {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .family {
+    border: 1px solid var(--cream);
+    padding: 22px;
+  }
+  .family.hero {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .family h3 { font-size: 28px; margin-bottom: 8px; }
+  .family p { font-family: var(--serif); font-size: 16px; color: #C9C6BC; }
+  .family .posters {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    margin: 16px 0;
+  }
+
+  .sizes {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    margin-top: 28px;
+    padding: 20px 0;
+    border-top: 1px solid var(--cream);
+    border-bottom: 1px solid var(--cream);
+  }
+  .sizes .col { text-align: center; }
+  .sizes .col span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--mute);
+    margin-top: 8px;
+  }
+
+  .pixel-wrap {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 20px;
+    align-items: start;
+    margin-top: 20px;
+  }
+  .pixel-board {
+    width: 160px;
+    height: 160px;
+    border: 1px solid var(--cream);
+  }
+  .pixel-board .pixel-j { width: 100%; height: 100%; }
+
+  footer.colophon {
+    margin-top: 80px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cream);
+    font-size: 12px;
+    color: var(--mute);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .note-strip {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip-note {
+    border: 1px solid var(--cream);
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .meta, .lab, .flips, .round, .senses, .features, .loot, .future, .moves, .families, .survivors3, .borrow, .eq, .kill, .family.hero, .pixel-wrap {
+      grid-template-columns: 1fr;
+    }
+    .scam { grid-template-columns: 40px 1fr; }
+    .scam .marks { grid-column: 2; }
+    .met { grid-template-columns: 64px 1fr; }
+    .role { grid-template-columns: 1fr; }
+    .os-tools { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="os" id="os">
+  <div class="os-bar" id="tabstrip">
+    <div class="os-tab"><span class="m globe" title="default globe">◉</span><span class="label">New Tab</span></div>
+    <div class="os-tab"><span class="m night edge"><span class="ch">J</span></span><span class="label">Joe Karasek</span></div>
+    <div class="os-tab active"><span class="m sodium"><span class="ch">J</span></span><span class="label">Favicon specimen</span></div>
+    <div class="os-tab"><span class="m cream tick"><span class="ch">J</span></span><span class="label">Writing</span></div>
+    <div class="os-tab"><span class="m night edge lamp"></span><span class="label">Night Civic</span></div>
+    <div class="os-tab"><span class="m cream"><span class="ch">K</span></span><span class="label">Karasek</span></div>
+    <div class="os-tools">
+      <button type="button" data-chrome="dark" aria-pressed="true">Dark chrome</button>
+      <button type="button" data-chrome="light" aria-pressed="false">Light chrome</button>
+    </div>
+  </div>
+  <div class="os-url">
+    <span class="m sodium s16" id="urlmark"><span class="ch">J</span></span>
+    <span class="host">joe karasek · night civic · favicon session · 2026-12-28</span>
+  </div>
+</header>
+
+<main class="sheet">
+
+  <p class="kicker">Specimen sheet · 16 pixels · autonomous session</p>
+  <h1>The tab<br>is a title<br>card</h1>
+  <p class="lede">Joe Karasek has no favicon. The site is a professional home, type-led, Night Civic: dark ground, cream type, sodium as a mark. Peers first, directors second. The craft of the site is the portfolio. This sheet keeps every direction the session actually produced.</p>
+
+  <dl class="meta">
+    <div><dt>Ground</dt><dd>#0B0C10 night</dd></div>
+    <div><dt>Type</dt><dd>#F3F1EA cream · Bebas as the voice</dd></div>
+    <div><dt>Mark</dt><dd>#FF5A1F sodium, not a wash</dd></div>
+    <div><dt>Budget</dt><dd>One mass + one accent at 16px</dd></div>
+  </dl>
+
+  <div class="titlecard">
+    <div>
+      <div class="who">Joe Karasek</div>
+      <p class="sub">If the landing is a title card, the tab is a title card too. One name. One ground. No decoration.</p>
+    </div>
+  </div>
+
+  <div class="note-strip">
+    <span class="chip-note">No favicon assets yet</span>
+    <span class="chip-note">Empty-globe default looks unfinished</span>
+    <span class="chip-note">A plain sodium tile already beats a globe</span>
+    <span class="chip-note">Portland rain, bridges, roses: off the mark</span>
+  </div>
+
+  <!-- 01 First Principles -->
+  <section class="tech" id="t01">
+    <div class="tech-head">
+      <div class="tech-num">01</div>
+      <div>
+        <h2>First Principles</h2>
+        <p>A favicon is a 16px lighthouse. It has to find the tab in a pile. It does not explain the practice.</p>
+      </div>
+    </div>
+
+    <div class="lab">
+      <div class="chrome dark" data-lab>
+        <header>Dark Chrome · failure mode is dark-on-dark</header>
+        <div class="strip">
+          <div class="tabbit"><span class="m night"><span class="ch">J</span></span><span class="t">vanishes</span></div>
+          <div class="tabbit"><span class="m night edge"><span class="ch">J</span></span><span class="t">cream edge</span></div>
+          <div class="tabbit"><span class="m cream"><span class="ch">J</span></span><span class="t">cream field</span></div>
+          <div class="tabbit"><span class="m sodium"><span class="ch">J</span></span><span class="t">sodium field</span></div>
+        </div>
+      </div>
+      <div class="chrome light" data-lab>
+        <header>Light Safari · cream on cream needs a night mass</header>
+        <div class="strip">
+          <div class="tabbit"><span class="m cream"><span class="ch">J</span></span><span class="t">weak</span></div>
+          <div class="tabbit"><span class="m cream edge-n"><span class="ch">J</span></span><span class="t">night edge</span></div>
+          <div class="tabbit"><span class="m night"><span class="ch">J</span></span><span class="t">night field</span></div>
+          <div class="tabbit"><span class="m sodium"><span class="ch">J</span></span><span class="t">sodium field</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chrome dark crowded" data-lab style="margin-top:16px">
+      <header>Crowded tab strip · find the pile, do not explain the practice</header>
+      <div class="strip">
+        <div class="tabbit"><span class="m globe">◉</span><span class="t">Inbox</span></div>
+        <div class="tabbit"><span class="m" style="background:#1E1E1E;color:#fff">F</span><span class="t">Figma</span></div>
+        <div class="tabbit"><span class="m" style="background:#24292F;color:#fff">G</span><span class="t">GitHub</span></div>
+        <div class="tabbit"><span class="m sodium"><span class="ch">J</span></span><span class="t">Joe Karasek</span></div>
+        <div class="tabbit"><span class="m" style="background:#0B0C10;color:#888">·</span><span class="t">Docs</span></div>
+        <div class="tabbit"><span class="m cream tick"><span class="ch">J</span></span><span class="t">Essay</span></div>
+        <div class="tabbit"><span class="m globe">◉</span><span class="t">Calendar</span></div>
+        <div class="tabbit"><span class="m night edge lamp"></span><span class="t">Lamp</span></div>
+      </div>
+    </div>
+
+    <ul class="ideas" style="margin-top:24px">
+      <li><span class="n">01</span><span>Bedrock job: survive dark Chrome, light Safari, and a crowded tab strip.</span></li>
+      <li><span class="n">02</span><span>If craft is the portfolio, the favicon is a 16px portfolio piece.</span></li>
+      <li><span class="n">03</span><span>The mark must still feel like Joe if the tab is the only thing visible.</span></li>
+      <li><span class="n">04</span><span>At 16px, three of anything becomes texture; one mass plus one accent is the real budget.</span></li>
+      <li><span class="n">05</span><span>Dark-on-dark is the failure mode: a night-ground favicon vanishes on dark browser chrome.</span></li>
+      <li><span class="n">06</span><span>So the mark needs a light edge, a cream field, or a sodium field to stay findable.</span></li>
+      <li><span class="n">07</span><span>A personal site favicon should read as a person, not a product startup.</span></li>
+      <li><span class="n">08</span><span>Letters are common on personal sites; distinctiveness has to come from this site’s type, not from having a letter.</span></li>
+      <li><span class="n">09</span><span>The typeface can be the logo: set Bebas, do not invent a second symbol system.</span></li>
+    </ul>
+  </section>
+
+  <!-- 02 JTBD -->
+  <section class="tech" id="t02">
+    <div class="tech-head">
+      <div class="tech-num">02</div>
+      <div>
+        <h2>Job to Be Done</h2>
+        <p>The same 16 pixels are hired by different people, and by the browser itself.</p>
+      </div>
+    </div>
+    <div class="tickets">
+      <article class="ticket"><div class="who">Peer</div><p>Recognize a tab they already trust.</p></article>
+      <article class="ticket"><div class="who">Director</div><p>Feel the site is serious before the page paints.</p></article>
+      <article class="ticket"><div class="who">Joe</div><p>Stop the empty-globe default from looking unfinished.</p></article>
+      <article class="ticket"><div class="who">Browser</div><p>A mask, a pin, a home-screen tile, and a 16px speck.</p></article>
+      <article class="ticket"><div class="who">Safari pin</div><p>A one-color silhouette. Design that silhouette first.</p></article>
+      <article class="ticket"><div class="who">Apple touch</div><p>A calmer, larger poster of the same idea.</p></article>
+      <article class="ticket"><div class="who">Theme-color</div><p>Continue Night Civic into the OS chrome.</p></article>
+      <article class="ticket"><div class="who">Writing visitor</div><p>A quieter mark. Landing visitor hires title-card energy.</p></article>
+      <article class="ticket"><div class="who">Forwarded link</div><p>Recognizability in iMessage and Slack unfurls too.</p></article>
+      <article class="ticket"><div class="who">Case-study era</div><p>A mark that can grow into a wordless logo without a rebrand.</p></article>
+    </div>
+    <div class="sizes">
+      <div class="col"><span class="m cream s32"><span class="ch">J</span></span><span>mask-icon</span></div>
+      <div class="col"><span class="m night edge s32"><span class="ch">J</span></span><span>16 / 32 tab</span></div>
+      <div class="col"><span class="m sodium s64"><span class="ch">J</span></span><span>apple-touch poster</span></div>
+      <div class="col"><span class="m night s96 edge" style="width:96px;height:48px;flex-basis:96px;font-size:11px;letter-spacing:.12em">NIGHT</span><span>theme-color chrome</span></div>
+    </div>
+  </section>
+
+  <!-- 03 SCAMPER -->
+  <section class="tech" id="t03">
+    <div class="tech-head">
+      <div class="tech-num">03</div>
+      <div>
+        <h2>SCAMPER</h2>
+        <p>Mutate the missing logo. Each letter is an operation on the same 16px tile.</p>
+      </div>
+    </div>
+    <div class="scamper">
+      <div class="scam">
+        <div class="letter">S</div>
+        <div class="marks"><span class="m night s32"><span class="ch">J</span></span><span class="m cream s32">☺</span></div>
+        <p>Substitute the missing logo with a cropped title card: cream name-mass on night. Substitute a portrait crop; faces die at 16px, so this only works as apple-touch.</p>
+      </div>
+      <div class="scam">
+        <div class="letter">C</div>
+        <div class="marks"><span class="m night s32 underline"><span class="ch">J</span></span><span class="m night s32 bars"><i></i><i></i><i></i></span></div>
+        <p>Combine J with the sodium scroll-progress bar as a single underline. Combine the three landing claims into three stacked hairlines.</p>
+      </div>
+      <div class="scam">
+        <div class="letter">A</div>
+        <div class="marks"><span class="m night s32 edge"><span class="ch">J</span></span><span class="m cream s32 edge-n"><span class="ch">J</span></span></div>
+        <p>Adapt a Criterion / A24 single-letter poster mark to Bebas J. Adapt a municipal wayfinding square: hard corners, civic, not a startup squircle.</p>
+      </div>
+      <div class="scam">
+        <div class="letter">M</div>
+        <div class="marks"><span class="m night s32 hook"><span class="ch">J</span></span><span class="m night s32"><span class="ch" style="color:var(--cream)">K</span></span></div>
+        <p>Modify J by exaggerating the hook overshoot so the curve still reads at 16px. Modify K so the vertex is the only sodium, a join rather than a fill.</p>
+      </div>
+      <div class="scam">
+        <div class="letter">P</div>
+        <div class="marks"><span class="m sodium s32"><span class="ch">J</span></span></div>
+        <p>Put the favicon to other use as the chrome home mark if the header ever needs a compact state.</p>
+      </div>
+      <div class="scam">
+        <div class="letter">E</div>
+        <div class="marks"><span class="m sodium s32"></span><span class="m night s32 edge"><span class="ch">J</span></span></div>
+        <p>Eliminate letters entirely: sodium square as the whole identity. Eliminate sodium from the favicon so the page keeps sodium special.</p>
+      </div>
+      <div class="scam">
+        <div class="letter">R</div>
+        <div class="marks"><span class="m sodium s32"><span class="ch">J</span></span><span class="m cream s32"><span class="ch">J</span></span></div>
+        <p>Reverse the Night Civic rule: let the favicon be the one place sodium may fill a field. Reverse figure-ground: cream square, night letter, instead of night square, cream letter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Analogical -->
+  <section class="tech" id="t04">
+    <div class="tech-head">
+      <div class="tech-num">04</div>
+      <div>
+        <h2>Analogical Thinking</h2>
+        <p>Small civic objects that already know how to be scanned in a row.</p>
+      </div>
+    </div>
+    <div class="analogs">
+      <article class="analog"><span class="m night s32 edge"><span class="ch">J</span></span><div class="obj">Film title card</div><p>One name, one ground, no decoration.</p></article>
+      <article class="analog"><span class="m cream s32" style="writing-mode:vertical-rl;font-size:11px;letter-spacing:.1em">JOE</span><div class="obj">Library spine</div><p>Thin, vertical, meant to be scanned in a row.</p></article>
+      <article class="analog"><span class="m night s32 edge" style="border-radius:0"><span class="ch">J</span></span><div class="obj">Transit token</div><p>Small, civic, punched for recognition by touch.</p></article>
+      <article class="analog"><span class="m cream s32"><span class="ch">JK</span></span><div class="obj">Maker’s hallmark</div><p>Tiny, authored, proves the object is not generic.</p></article>
+      <article class="analog"><span class="m night s32" style="color:var(--sodium);font-size:14px">01</span><div class="obj">Chapter index</div><p>01 in sodium. The site as a sequence.</p></article>
+      <article class="analog"><span class="m night s32 edge lamp"></span><div class="obj">Streetlamp</div><p>One sodium lamp in a dark field. Night Civic in one glyph.</p></article>
+      <article class="analog"><span class="m night s32 reg"></span><div class="obj">Registration mark</div><p>Crop corners. Craft without illustration.</p></article>
+      <article class="analog"><span class="m cream s32 edge-n"><span class="ch">J</span></span><div class="obj">Hanko / name seal</div><p>Square, personal, stamped not illustrated.</p></article>
+      <article class="analog"><span class="m night s32" style="font-family:var(--serif);font-size:22px">J</span><div class="obj">Book drop-cap</div><p>Literata J for the writing instrument.</p></article>
+      <article class="analog"><span class="m night s32 cursor"></span><div class="obj">Terminal cursor</div><p>Authorship as a blinking rectangle, frozen still.</p></article>
+      <article class="analog"><span class="m cream s32 edge-n" style="font-size:12px">JK</span><div class="obj">Highway shield</div><p>Two letters in a civic badge.</p></article>
+      <article class="analog"><span class="m night s32 frame"></span><div class="obj">Wax seal reduced</div><p>Until only the stamp geometry remains.</p></article>
+    </div>
+  </section>
+
+  <!-- 05 Constraint Roulette -->
+  <section class="tech" id="t05">
+    <div class="tech-head">
+      <div class="tech-num">05</div>
+      <div>
+        <h2>Constraint Roulette</h2>
+        <p>Municipal plaques. Each constraint is a hard square with a rule stamped on it.</p>
+      </div>
+    </div>
+    <div class="plaques">
+      <article class="plaque"><div class="rule">No letters</div><p>Night square, cream hairline frame, sodium corner tick.</p><div class="row"><span class="m night s32 frame"></span></div></article>
+      <article class="plaque"><div class="rule">No circles</div><p>Everything municipal and square.</p><div class="row"><span class="m cream s32"><span class="ch">J</span></span></div></article>
+      <article class="plaque"><div class="rule">One color</div><p>Cream J that still works as a Safari mask-icon.</p><div class="row"><span class="m clear s32" style="color:var(--cream)"><span class="ch">J</span></span></div></article>
+      <article class="plaque"><div class="rule">16×16 grid</div><p>Redrawable with no reliance on anti-aliasing.</p><div class="row"><span class="m night s32 pixel-j" style="display:grid"><b class="off"></b></span></div></article>
+      <article class="plaque"><div class="rule">Child redraw</div><p>A child must be able to redraw it from memory.</p><div class="row"><span class="m sodium s32"><span class="ch">J</span></span></div></article>
+      <article class="plaque"><div class="rule">Not those marks</div><p>Must not resemble Nike, GitHub, Linear, or a generic design-system hexagon.</p></article>
+      <article class="plaque"><div class="rule">Not Portland</div><p>Must not use rain, bridges, or roses. Place clichés would pigeonhole the practice.</p></article>
+      <article class="plaque"><div class="rule">60 minutes</div><p>Set Bebas J in cream on sodium, export SVG, done.</p><div class="row"><span class="m sodium s32"><span class="ch">J</span></span></div></article>
+      <article class="plaque"><div class="rule">$0 mandate</div><p>Unicode block or letter, no custom drawing.</p><div class="row"><span class="m night s32" style="font-family:var(--mono)">J</span></div></article>
+      <article class="plaque"><div class="rule">One feature</div><p>The letter J, drawn as well as the title card.</p><div class="row"><span class="m night s32 edge"><span class="ch">J</span></span></div></article>
+      <article class="plaque"><div class="rule">Civic to 11</div><p>A tiny municipal plaque with JK and a hairline border.</p><div class="row"><span class="m cream s32 edge-n" style="font-size:12px">JK</span></div></article>
+      <article class="plaque"><div class="rule">Night to 11</div><p>Almost-black tile, one sodium pixel-lamp, cream 1px edge.</p><div class="row"><span class="m night s32 edge lamp"></span></div></article>
+      <article class="plaque"><div class="rule">Kill Bebas</div><p>Identity without Bebas, only tokens and geometry.</p><div class="row"><span class="m night s32 frame"></span><span class="m sodium s32"></span></div></article>
+    </div>
+
+    <div class="pixel-wrap">
+      <div class="pixel-board" aria-hidden="true">
+        <div class="pixel-j" id="gridj"></div>
+      </div>
+      <div>
+        <h3>Authored pixels</h3>
+        <p class="quiet">Must be redrawable on a 16×16 pixel grid with no reliance on anti-aliasing. The 2004 favicon era asked for honest pixels. Larger sizes only add air.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Worst Possible -->
+  <section class="tech" id="t06">
+    <div class="tech-head">
+      <div class="tech-num">06</div>
+      <div>
+        <h2>Worst Possible Idea</h2>
+        <p>Failed tiles. Each one teaches the job by failing it.</p>
+      </div>
+    </div>
+    <div class="fails">
+      <article class="fail"><div class="x">Worst</div><span class="m globe s32">◉</span><p>Default browser globe.</p><p class="teach">Any authored mark already wins.</p></article>
+      <article class="fail"><div class="x">Worst</div><span class="m night s32" style="font-size:6px;line-height:1.1;padding:2px">JOE KARASEK NIGHT CIVIC</span><p>Tiny screenshot of the homepage.</p><p class="teach">Reduction is the job.</p></article>
+      <article class="fail"><div class="x">Worst</div><span class="m night s32 edge"><span class="ch">J</span></span><p>Animated title-sequence favicon.</p><p class="teach">Stillness. Motion belongs on the page.</p></article>
+      <article class="fail"><div class="x">Worst</div><span class="m night s32" style="font-size:18px">~</span><p>Nike-adjacent swoosh energy.</p><p class="teach">The mark cannot borrow an employer.</p></article>
+      <article class="fail"><div class="x">Worst</div><span class="m cream s32" style="font-size:14px">✎</span><p>Wrench plus pencil hybrid.</p><p class="teach">Clichés cancel each other into noise.</p></article>
+      <article class="fail"><div class="x">Worst</div><span class="m cream s32">☺</span><p>Photoreal portrait.</p><p class="teach">Faces are apple-touch at best, never 16px.</p></article>
+      <article class="fail"><div class="x">Worst</div><span class="m night s32" style="color:var(--sodium)">?</span><p>Question mark because Joe does not know yet.</p><p class="teach">Uncertainty is not a brand.</p></article>
+      <article class="fail"><div class="x">Worst</div><span class="m s32" style="background:#FF5A1F;color:#fff;border-radius:50%">●</span><p>Gradient glow orb.</p><p class="teach">Banned Night Civic effects fail even smaller.</p></article>
+      <article class="fail"><div class="x">Worst</div><span class="m night s32" style="display:grid;grid-template-columns:1fr 1fr;font-size:8px;gap:1px;padding:3px"><i>01</i><i>02</i><i>03</i><i>04</i></span><p>Four chapter icons in a grid.</p><p class="teach">16px cannot hold a taxonomy.</p></article>
+      <article class="fail"><div class="x">Worst</div><span class="m clear s32" style="color:#8A8880"><span class="ch">J</span></span><p>Light-gray mark on transparent.</p><p class="teach">Contrast is the whole design.</p></article>
+    </div>
+    <div class="flips">
+      <article class="flip"><h3>Flip</h3><p>Unfinished is worse than plain. A plain sodium tile beats a default globe.</p></article>
+      <article class="flip"><h3>Flip</h3><p>If animation is banned, the favicon is the still that remains after motion.</p></article>
+    </div>
+  </section>
+
+  <!-- 07 Metaphor -->
+  <section class="tech" id="t07">
+    <div class="tech-head">
+      <div class="tech-num">07</div>
+      <div>
+        <h2>Metaphor Mapping</h2>
+        <p>The favicon is not like these things. In this pass, it is them.</p>
+      </div>
+    </div>
+    <div class="mets">
+      <div class="met"><div class="is">Is</div><div><div class="name">Title sequence</div><p>First frame only, name implied, ground established.</p></div><span class="m night s32 edge"><span class="ch">J</span></span></div>
+      <div class="met"><div class="is">Is</div><div><div class="name">Streetlamp</div><p>Sodium source, cream spill, night field, nothing else.</p></div><span class="m night s32 edge lamp"></span></div>
+      <div class="met"><div class="is">Is</div><div><div class="name">Contents page</div><p>One index number, the rest of the site implied.</p></div><span class="m night s32" style="color:var(--sodium)">01</span></div>
+      <div class="met"><div class="is">Is</div><div><div class="name">Design token</div><p>Named, small, reusable, the atom of the visual system.</p></div><span class="m sodium s32"></span></div>
+      <div class="met"><div class="is">Is</div><div><div class="name">Threshold</div><p>Square doorway, enter the practice.</p></div><span class="m night s32 frame"></span></div>
+      <div class="met"><div class="is">Is</div><div><div class="name">Gutter</div><p>The gap between design and engineering, two columns, one space.</p></div><span class="m night s32" style="display:flex;gap:4px;align-items:stretch;padding:4px 6px"><i style="flex:1;background:var(--cream)"></i><i style="flex:1;background:var(--cream)"></i></span></div>
+      <div class="met"><div class="is">Is</div><div><div class="name">Baseline</div><p>A single cream rule, type craft without a letter.</p></div><span class="m night s32 baseline"></span></div>
+      <div class="met"><div class="is">Is</div><div><div class="name">Citation</div><p>A footnote mark for a writing-first professional home.</p></div><span class="m night s32" style="font-family:var(--serif)">¹</span></div>
+      <div class="met"><div class="is">Is</div><div><div class="name">Lighthouse</div><p>The tab has to shine into OS chrome.</p></div><span class="m night s32 edge lamp"></span></div>
+      <div class="met"><div class="is">Is</div><div><div class="name">Seal of authorship</div><p>This page was made on purpose.</p></div><span class="m cream s32"><span class="ch">J</span></span></div>
+    </div>
+  </section>
+
+  <!-- 08 Nature -->
+  <section class="tech" id="t08">
+    <div class="tech-head">
+      <div class="tech-num">08</div>
+      <div>
+        <h2>Nature’s Solutions</h2>
+        <p>Field notes. Some specimens stay. Place-branding and blobs get rejected in the same tray.</p>
+      </div>
+    </div>
+    <div class="nature">
+      <article class="nat"><span class="m night s32 period-mark"></span><h3>Firefly</h3><p>One sodium pulse of light. Freeze the pulse as a still disk or square.</p></article>
+      <article class="nat"><span class="m cream s32" style="border-radius:0"><span style="display:block;width:40%;height:40%;background:var(--night)"></span></span><h3>Owl eye</h3><p>High-contrast disk that finds you in the dark tab bar.</p></article>
+      <article class="nat"><span class="m night s32"><span class="ch">J</span></span><h3>Lichen on rock</h3><p>Cream mark that only appears because the ground is dark.</p></article>
+      <article class="nat"><span class="m night s32" style="font-size:10px">∴</span><h3>Mycelium node</h3><p>Three connections, practice as a network, risky at 16px.</p></article>
+      <article class="nat"><span class="m sodium s32"></span><h3>Seed</h3><p>Compact, complete, grows into a larger apple-touch poster.</p></article>
+      <article class="nat"><span class="m night s32" style="display:flex;gap:3px"><i style="width:8px;height:8px;background:var(--sodium);display:block"></i><i style="width:8px;height:8px;background:var(--sodium);display:block"></i></span><h3>Moth eyespot</h3><p>A false face made of geometry, not a portrait.</p></article>
+      <article class="nat"><span class="m night s32" style="align-items:end"><i style="display:block;width:100%;height:40%;background:var(--sodium)"></i></span><h3>Tide line</h3><p>One horizon where night meets sodium. Landscape maybe too scenic.</p></article>
+      <article class="nat reject"><h3>Beaver chew</h3><p>Portland mascot. Reject as place-branding.</p></article>
+      <article class="nat reject"><h3>Crow</h3><p>Black bird, smart, reads as a blob at 16px unless extremely simplified.</p></article>
+      <article class="nat"><span class="m cream s32"><span class="ch">J</span></span><h3>Metamorphosis</h3><p>Egg is a color chip, larva is a letter, adult is a seal. Ship the adult.</p></article>
+    </div>
+  </section>
+
+  <!-- 09 Time -->
+  <section class="tech" id="t09">
+    <div class="tech-head">
+      <div class="tech-num">09</div>
+      <div>
+        <h2>Time Shifting</h2>
+        <p>The mark walks through eras. Steal the discipline of each. Refuse the costume.</p>
+      </div>
+    </div>
+    <div class="time">
+      <article class="era"><div class="yr">1900 · Artisan</div><p>Letterpress J, ink squash, physical stamp.</p><div class="row"><span class="m cream s32"><span class="ch">J</span></span></div></article>
+      <article class="era"><div class="yr">1920s · Poster</div><p>Bebas-like condensed gothic, already the site’s display voice.</p><div class="row"><span class="m night s32"><span class="ch">J</span></span></div></article>
+      <article class="era"><div class="yr">1960 · Civic modern</div><p>Municipal plaque, Helvetica-era, numbered districts.</p><div class="row"><span class="m cream s32 edge-n" style="font-size:11px">JK</span></div></article>
+      <article class="era"><div class="yr">1999 · Homepage</div><p>Tiled background energy, then refuse it.</p></article>
+      <article class="era"><div class="yr">2004 · Favicon era</div><p>16×16 pixel J, authored pixels, honest to the medium.</p><div class="row"><span class="m night s32"><span class="ch">J</span></span></div></article>
+      <article class="era"><div class="yr">2012 · App icon</div><p>Glossy squircle. Refuse the gloss, keep the tile lesson.</p></article>
+      <article class="era"><div class="yr">Now</div><p>SVG, prefers-color-scheme, mask-icon, theme-color as one system.</p></article>
+      <article class="era"><div class="yr">2150</div><p>Favicon is a spatial glyph. Steal only the need for a silhouette that works without color.</p><div class="row"><span class="m clear s32" style="color:var(--cream)"><span class="ch">J</span></span></div></article>
+      <article class="era"><div class="yr">Saul Bass</div><p>Reduce the film to one cut-paper shape.</p><div class="row"><span class="m night s32 hook"><span class="ch">J</span></span></div></article>
+      <article class="era"><div class="yr">Newspaper folio</div><p>A tiny page number. The site as an issue.</p><div class="row"><span class="m cream s32" style="font-size:12px">01</span></div></article>
+    </div>
+  </section>
+
+  <!-- 10 Trickster -->
+  <section class="tech" id="t10">
+    <div class="tech-head">
+      <div class="tech-num">10</div>
+      <div>
+        <h2>Trickster’s Gambit</h2>
+        <p>Paper slips. Unstable, cute, or oddly precise. Buried on purpose.</p>
+      </div>
+    </div>
+    <div class="tricks">
+      <article class="trick"><span class="m cream s32"></span><h3>Cream blank</h3><p>No favicon on purpose, then a cream blank so the tab looks like a paper slip.</p></article>
+      <article class="trick"><span class="m tofu s32"></span><h3>Tofu box</h3><p>Missing-glyph identity still forming. Honest but too cute.</p></article>
+      <article class="trick"><h3>Living letter</h3><p>Favicon changes with the latest essay’s first letter. Living, unstable, maybe wrong.</p></article>
+      <article class="trick"><div class="row"><span class="m night s32"><span class="ch">J</span></span><span class="m night s32" style="font-family:var(--serif)">J</span></div><h3>Two favicons</h3><p>Bebas J on landing routes, Literata J on writing routes.</p></article>
+      <article class="trick"><span class="m night s32 underline"></span><h3>Underline only</h3><p>The favicon is only a sodium underline. The letter lives in the page title.</p></article>
+      <article class="trick"><span class="m night s32 hook"><span class="ch">J</span></span><h3>Comma of identity</h3><p>The 16px crop of the letter J’s hook alone.</p></article>
+      <article class="trick"><span class="m cream s32"><span class="ch">K</span></span><h3>Use K</h3><p>Karasek is the rarer, more ownable letter.</p></article>
+      <article class="trick"><span class="m night s32 frame"></span><h3>Not in any alphabet</h3><p>Use neither initial: a custom glyph.</p></article>
+      <article class="trick"><span class="m night s32 period-mark"></span><h3>The period</h3><p>Technology. People. Organization. The period as the whole mark.</p></article>
+      <article class="trick"><h3>Pure atmosphere</h3><p>Let the page title do the naming and make the favicon atmosphere.</p></article>
+      <article class="trick"><span class="m night s32" style="outline:3px solid var(--cream);outline-offset:-3px"><span class="ch">J</span></span><h3>Postage border</h3><p>Cheat the dark-tab problem by drawing a cream postage-stamp border around night.</p></article>
+      <article class="trick"><span class="m sodium s32"><span class="ch">J</span></span><h3>Hard square</h3><p>Cheat uniqueness: be the only tab whose favicon is a hard civic square, not a circle.</p></article>
+    </div>
+  </section>
+
+  <!-- 11 Cross-Pollination -->
+  <section class="tech" id="t11">
+    <div class="tech-head">
+      <div class="tech-num">11</div>
+      <div>
+        <h2>Cross-Pollination</h2>
+        <p>Borrowed recognition systems. Keep the lesson. Drop the domain when it does not belong.</p>
+      </div>
+    </div>
+    <div class="borrow">
+      <article><span class="m chip s32"><span class="spots"><i></i><i></i><i></i><i></i></span></span><h3>Casino chip</h3><p>Edge spots for recognition in a stack of tabs.</p></article>
+      <article><span class="m sodium s32"></span><h3>ER triage tag</h3><p>One high-alert sodium mark, findable under stress.</p></article>
+      <article><span class="m night s32 period-mark"></span><h3>Beekeeping</h3><p>One marked queen in a hive of identical tabs.</p></article>
+      <article><span class="m night s32"><span class="ch">J</span></span><h3>Airport wayfinding</h3><p>Black field, one pictogram, no sentence.</p></article>
+      <article><h3>Vinyl record label</h3><p>Circle, type, center hole. Circle may be too music.</p></article>
+      <article><span class="m cream s32" style="width:10px;flex-basis:10px"></span><h3>Watch crown</h3><p>Tiny, precise, the control you find without looking.</p></article>
+      <article><h3>Chess king</h3><p>One piece that stands for the whole practice. Too game-like.</p></article>
+      <article><h3>Pharmacy mortar</h3><p>Craft mark, wrong domain.</p></article>
+      <article><span class="m cream s32" style="font-size:14px">8</span><h3>Film countdown leader</h3><p>Circle and sweep, motion implied, still frame only.</p></article>
+      <article><span class="m cream s32 edge-n" style="font-size:9px;letter-spacing:.04em">ENTER</span><h3>Passport stamp</h3><p>Entered a practice, dated, civic.</p></article>
+    </div>
+  </section>
+
+  <!-- 12 Three Rounds of Stupid -->
+  <section class="tech" id="t12">
+    <div class="tech-head">
+      <div class="tech-num">12</div>
+      <div>
+        <h2>Three Rounds of Stupid</h2>
+        <p>The wild idea on the left. The serious residue it left behind on the right.</p>
+      </div>
+    </div>
+    <div class="stupid">
+      <div class="round">
+        <article class="wild"><span class="m night s32 cone"></span><h3>Sodium traffic cone</h3><p>Then Joe’s initials made of traffic cones.</p></article>
+        <article class="residue"><h3>Residue</h3><p>High-visibility civic orange is already the accent. Use it as a safety mark.</p></article>
+      </div>
+      <div class="round">
+        <article class="wild"><span class="m night s32" style="font-size:5px;letter-spacing:-.08em">JOEKARASEK</span><h3>Scream the name</h3><p>Bebas at 16px, illegible on purpose. Then the whole name as a cream smear.</p></article>
+        <article class="residue"><h3>Residue</h3><p>Illegible type is a failed title card. The favicon must be a different crop, not a shrink.</p></article>
+      </div>
+      <div class="round">
+        <article class="wild"><h3>Rain cloud, name tag</h3><p>Then the rain cloud files taxes.</p></article>
+        <article class="residue"><h3>Residue</h3><p>Weather is atmosphere, not identity. Keep weather off the mark.</p></article>
+      </div>
+      <div class="round">
+        <article class="wild"><h3>Four tiny directors</h3><p>A committee arguing inside 16 pixels.</p></article>
+        <article class="residue"><h3>Residue</h3><p>Leadership is not a pictogram. Do not illustrate the job.</p></article>
+      </div>
+      <div class="round">
+        <article class="wild"><h3>A sock</h3><p>If a sock is more memorable than a tasteful J…</p></article>
+        <article class="residue"><h3>Residue</h3><p>Memorability still matters.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 Evolutionary Pressure -->
+  <section class="tech" id="t13">
+    <div class="tech-head">
+      <div class="tech-num">13</div>
+      <div>
+        <h2>Evolutionary Pressure</h2>
+        <p>Spawn a tray. Selection rule: still recognizable at 16px in a screenshot of a real tab bar.</p>
+      </div>
+    </div>
+    <div class="spawn">
+      <div class="cell"><span class="m night s32 edge"><span class="ch">J</span></span><span>J</span></div>
+      <div class="cell"><span class="m night s32 edge"><span class="ch">K</span></span><span>K</span></div>
+      <div class="cell dead"><span class="m cream s32" style="font-size:11px">JK</span><span>JK dies</span></div>
+      <div class="cell"><span class="m sodium s32"></span><span>square</span></div>
+      <div class="cell dead"><span class="m night s32 lamp"></span><span>lamp dies</span></div>
+      <div class="cell dead"><span class="m night s32" style="font-size:10px">∴</span><span>token</span></div>
+      <div class="cell dead"><span class="m night s32 bars"><i></i><i></i><i></i></span><span>3 bars</span></div>
+      <div class="cell"><span class="m night s32 period-mark"></span><span>period</span></div>
+      <div class="cell"><span class="m cream s32"><span class="ch">J</span></span><span>seal</span></div>
+      <div class="cell"><span class="m night s32 cursor"></span><span>cursor</span></div>
+    </div>
+    <div class="select">
+      <h3>What the tab bar killed</h3>
+      <p class="quiet" style="margin-top:8px">JK monogram dies unless stacked and simplified; side-by-side JK becomes a blur. Three bars survive as texture but lose meaning. Token node survives as geometry but could belong to any systems person. Streetlamp circle dies into a generic status dot. Sodium square survives findability and dies on uniqueness. Bebas J survives uniqueness if the cut is this site’s Bebas, not a generic J. K survives rarity; J survives the spoken name Joe.</p>
+    </div>
+    <div class="survivors3">
+      <article class="surv">
+        <h3>Breed 01</h3>
+        <div class="big"><span class="m night s64 edge"><span class="ch">J</span></span><span class="m night s32 edge"><span class="ch">J</span></span></div>
+        <p>Bebas J, civic square, sodium or cream field, 1px edge for dark chrome.</p>
+      </article>
+      <article class="surv">
+        <h3>Breed 02</h3>
+        <div class="big"><span class="m cream s64 tick"><span class="ch">J</span></span><span class="m cream s32 tick"><span class="ch">J</span></span></div>
+        <p>Cream postage stamp, night J, sodium corner as the one mark.</p>
+      </article>
+      <article class="surv">
+        <h3>Breed 03</h3>
+        <div class="big"><span class="m sodium s64"><span class="ch">J</span></span><span class="m sodium s32"><span class="ch">J</span></span></div>
+        <p>No letter field of its own: sodium tile, cream J knocked out, loud and findable.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 14 Kill the Crown Jewel -->
+  <section class="tech" id="t14">
+    <div class="tech-head">
+      <div class="tech-num">14</div>
+      <div>
+        <h2>Kill the Crown Jewel</h2>
+        <p>Remove one pillar. See what identity is left standing.</p>
+      </div>
+    </div>
+    <div class="kills">
+      <div class="kill"><div class="gone"><s>Type</s></div><span class="m night s32 frame"></span><p>Without type: the identity has to live in night, cream, sodium, and a square.</p></div>
+      <div class="kill"><div class="gone"><s>Sodium</s></div><span class="m night s32 edge"><span class="ch">J</span></span><p>Without sodium: cream-on-night letter, quieter, more essay, less title sequence.</p></div>
+      <div class="kill"><div class="gone"><s>Dark mode</s></div><span class="m cream s32"><span class="ch">J</span></span><p>Without dark mode: ink J on paper, sodium still the only accent.</p></div>
+      <div class="kill"><div class="gone"><s>The name</s></div><span class="m night s32 edge lamp"></span><p>Without the name: atmosphere-only mark, beautiful and anonymous.</p></div>
+      <div class="kill"><div class="gone"><s>Square tile</s></div><span class="m clear s32" style="color:var(--cream)"><span class="ch">J</span></span><p>Without a square tile: freeform J with transparent ground, fragile on mixed chrome.</p></div>
+      <div class="kill"><div class="gone"><s>Uniqueness</s></div><span class="m night s32"><span class="ch">J</span></span><p>Without uniqueness pressure: a well-set J is allowed to be a classic personal-site move.</p></div>
+    </div>
+  </section>
+
+  <!-- 15 Sensory -->
+  <section class="tech" id="t15">
+    <div class="tech-head">
+      <div class="tech-num">15</div>
+      <div>
+        <h2>Sensory Exploration</h2>
+        <p>The mark has a temperature, a weight, a sound. Hairlines that vanish at 16px feel expensive and fail.</p>
+      </div>
+    </div>
+    <div class="senses">
+      <article class="sense"><h3>Sound</h3><p>A hard cut, not a whoosh. The mark should feel like a film cut.</p></article>
+      <article class="sense"><h3>Texture</h3><p>Letterpress bite, slight ink squash, not glassy smoothness.</p></article>
+      <article class="sense"><h3>Temperature</h3><p>Sodium is warm in a cold night palette. The favicon can be the warm pixel.</p></article>
+      <article class="sense"><h3>Weight</h3><p>Civic marks feel heavy. Hairlines that vanish at 16px feel expensive and fail.</p></article>
+      <article class="sense"><h3>Taste</h3><p>Dry, not sweet. No cute mascot, no wink.</p></article>
+      <article class="sense"><h3>Touch</h3><p>Apple-touch icon should feel like a stamped tile, not a photo.</p></article>
+    </div>
+  </section>
+
+  <!-- 16 Permission -->
+  <section class="tech" id="t16">
+    <div class="tech-head">
+      <div class="tech-num">16</div>
+      <div>
+        <h2>Permission Giving</h2>
+        <p>Stamped permissions. The session allowed these moves out loud.</p>
+      </div>
+    </div>
+    <div class="stamps">
+      <article class="stamp"><div class="ok">Permitted</div><p>Ship a letter. Personal sites are allowed to be personal.</p></article>
+      <article class="stamp"><div class="ok">Permitted</div><p>Let the favicon be louder than the page. The tab is a different room.</p></article>
+      <article class="stamp"><div class="ok">Permitted</div><p>Have no symbol. Type is already the identity system.</p></article>
+      <article class="stamp"><div class="ok">Permitted</div><p>Invent a symbol if the letter feels like every other designer.</p></article>
+      <article class="stamp"><div class="ok">Permitted</div><p>Use K, even though the site says Joe.</p></article>
+      <article class="stamp"><div class="ok">Permitted</div><p>Make light and dark favicons as two drawings, not one invert.</p></article>
+      <article class="stamp"><div class="ok">Permitted</div><p>Ignore Portland. The practice is not a tourism board.</p></article>
+      <article class="stamp"><div class="ok">Permitted</div><p>Let apple-touch be a tiny poster with more air than the 16px mark.</p></article>
+    </div>
+  </section>
+
+  <!-- 17 Role Playing -->
+  <section class="tech" id="t17">
+    <div class="tech-head">
+      <div class="tech-num">17</div>
+      <div>
+        <h2>Role Playing</h2>
+        <p>Eight voices. Each one hires a different 16 pixels.</p>
+      </div>
+    </div>
+    <div class="roles">
+      <div class="role"><div class="voice">Peer</div><p>I should recognize this tab next to Figma and GitHub without reading the title.</p></div>
+      <div class="role"><div class="voice">Director</div><p>It should look authored and calm, not like a consumer app.</p></div>
+      <div class="role"><div class="voice">Wife-test</div><p>If it feels like style that does not earn its place, cut it.</p></div>
+      <div class="role"><div class="voice">Safari</div><p>Give me a mask that still reads as one shape.</p></div>
+      <div class="role"><div class="voice">Night Civic</div><p>Sodium marks, it does not flood, except maybe this tiny tile.</p></div>
+      <div class="role"><div class="voice">The essays</div><p>Do not make the writing pages wear a carnival badge.</p></div>
+      <div class="role"><div class="voice">Future Joe</div><p>With case studies: do not paint us into a mascot.</p></div>
+      <div class="role"><div class="voice">16px grid</div><p>Give me thick strokes and open counters.</p></div>
+    </div>
+  </section>
+
+  <!-- 18 Forced Relationships -->
+  <section class="tech" id="t18">
+    <div class="tech-head">
+      <div class="tech-num">18</div>
+      <div>
+        <h2>Forced Relationships</h2>
+        <p>Two things that did not ask to meet. The product is a candidate mark.</p>
+      </div>
+    </div>
+    <div class="forced">
+      <div class="eq"><span>Bebas J</span><span class="op">+</span><span>Municipal plaque</span><span class="op">=</span><span>Civic name-seal</span></div>
+      <div class="eq"><span>Sodium</span><span class="op">+</span><span>Postage stamp</span><span class="op">=</span><span>Warm tile, perforated cream edge, maybe too cute</span></div>
+      <div class="eq"><span>Chapter 01</span><span class="op">+</span><span>Favicon</span><span class="op">=</span><span>The tab as the first frame of the sequence</span></div>
+      <div class="eq"><span>Literata</span><span class="op">+</span><span>Night</span><span class="op">=</span><span>Writing mark for essay routes only</span></div>
+      <div class="eq"><span>Focus outline</span><span class="op">+</span><span>Favicon</span><span class="op">=</span><span>2px cream or sodium ring, accessibility as ornament</span></div>
+      <div class="eq"><span>Scroll progress</span><span class="op">+</span><span>Favicon</span><span class="op">=</span><span>A sodium fill that would have to be static, so take only the color</span></div>
+      <div class="eq"><span>Design token</span><span class="op">+</span><span>Streetlamp</span><span class="op">=</span><span>A named warm atom in a dark system</span></div>
+      <div class="eq"><span>Gutter</span><span class="op">+</span><span>J</span><span class="op">=</span><span>Letter sitting in a measured margin, type-system flex</span></div>
+    </div>
+  </section>
+
+  <!-- 19 One Feature Only -->
+  <section class="tech" id="t19">
+    <div class="tech-head">
+      <div class="tech-num">19</div>
+      <div>
+        <h2>One Feature Only</h2>
+        <p>Starve the mark down to a single job. Watch what it wins, and what it loses.</p>
+      </div>
+    </div>
+    <div class="features">
+      <article class="feat"><span class="m sodium s48"></span><h3>Findability</h3><p class="win">Wins the tab bar.</p><p>No letter. Loses the person.</p></article>
+      <article class="feat"><span class="m clear s48" style="color:var(--cream)"><span class="ch">J</span></span><h3>Personhood</h3><p class="win">Wins the name.</p><p>Transparent ground. Loses dark chrome.</p></article>
+      <article class="feat"><span class="m night s48 edge lamp"></span><h3>Night Civic</h3><p class="win">Wins atmosphere.</p><p>Night tile, cream edge, sodium lamp. Loses Joe.</p></article>
+      <article class="feat"><span class="m night s48"><span class="ch">J</span></span><h3>Craft</h3><p class="win">Wins the medium.</p><p>Pixel-perfect 16 grid J. Needs a field behind it.</p></article>
+      <article class="feat"><span class="m night s48" style="font-family:var(--serif);font-size:32px">J</span><h3>Writing</h3><p class="win">Wins essays.</p><p>Literata J. Undersells the landing.</p></article>
+    </div>
+    <div class="real">
+      <h3>Recognition of Joe</h3>
+      <p>The real one-feature candidate. Everything else is in service.</p>
+    </div>
+  </section>
+
+  <!-- 20 Alien -->
+  <section class="tech" id="t20">
+    <div class="tech-head">
+      <div class="tech-num">20</div>
+      <div>
+        <h2>Alien Anthropologist</h2>
+        <p>A visitor who has never seen a tab bar writes the obvious down.</p>
+      </div>
+    </div>
+    <div class="alien">
+      <p class="obs"><em>Strange</em>Humans hide their names in 16 pixels and hope.</p>
+      <p class="obs"><em>Strange</em>The site spends huge type on the name, then the tab uses a globe.</p>
+      <p class="obs"><em>Strange</em>Dark identity that disappears into dark furniture.</p>
+      <p class="obs"><em>Strange</em>A practice about systems with no smallest component in the system.</p>
+      <p class="obs"><em>Obvious</em>The smallest component should be made of the same tokens as the largest.</p>
+      <p class="obs" style="border:0"><em>Obvious</em>If the landing is a title card, the tab is a title card too.</p>
+    </div>
+  </section>
+
+  <!-- 21 Pirate -->
+  <section class="tech" id="t21">
+    <div class="tech-head">
+      <div class="tech-num">21</div>
+      <div>
+        <h2>Pirate Code</h2>
+        <p>Steal a discipline. Remix it into Night Civic. Leave the costume behind.</p>
+      </div>
+    </div>
+    <div class="loot">
+      <article><div class="from">Steal · Criterion</div><h3>Single letter</h3><p>Remix into Bebas J.</p><span class="m night s32 edge"><span class="ch">J</span></span></article>
+      <article><div class="from">Steal · Municipal plaque</div><h3>Hard geometry</h3><p>Remix with Night Civic tokens.</p><span class="m cream s32 edge-n" style="font-size:12px">JK</span></article>
+      <article><div class="from">Steal · Postage stamp</div><h3>Finder-border</h3><p>Remix as a cream edge for dark chrome.</p><span class="m night s32" style="outline:3px solid var(--cream);outline-offset:-3px"><span class="ch">J</span></span></article>
+      <article><div class="from">Steal · Safari mask</div><h3>One shape</h3><p>No interior detail that dies.</p><span class="m clear s32" style="color:var(--cream)"><span class="ch">J</span></span></article>
+      <article><div class="from">Steal · Film leader</div><h3>One still frame</h3><p>No countdown animation.</p><span class="m cream s32">8</span></article>
+      <article><div class="from">Steal · Hallmark</div><h3>Almost nothing</h3><p>The mark is allowed to be almost nothing.</p><span class="m night s32 period-mark"></span></article>
+    </div>
+  </section>
+
+  <!-- 22 Backcasting -->
+  <section class="tech" id="t22">
+    <div class="tech-head">
+      <div class="tech-num">22</div>
+      <div>
+        <h2>Backcasting</h2>
+        <p>Start from the finished tab. Walk backward to the first drawing.</p>
+      </div>
+    </div>
+    <div class="future">
+      <article><h3>Finished future</h3><p class="quiet">Peers recognize the tab. Directors call it serious. Wife-test finds it earned.</p></article>
+      <article><h3>The set</h3><p class="quiet">SVG, ICO, apple-touch, mask-icon, and light/dark variants.</p></article>
+      <article><h3>Chrome continues</h3><p class="quiet">theme-color matches night or paper so chrome continues the page.</p></article>
+      <article><h3>16px first</h3><p class="quiet">The 16px drawing was made first. Larger sizes only add air, not new ideas.</p></article>
+    </div>
+    <div class="moves">
+      <article class="move"><div class="n">01</div><p>Choose the family: letter, seal, lamp, or chip.</p></article>
+      <article class="move"><div class="n">02</div><p>Choose the field that keeps it visible on dark tabs.</p></article>
+      <article class="move"><div class="n">03</div><p>Draw it on a 16 grid before any SVG polish.</p></article>
+    </div>
+  </section>
+
+  <!-- CLIMAX -->
+  <section class="climax" id="synthesis">
+    <p class="kicker">Synthesis · surviving families</p>
+    <h2>What<br>still reads<br>at 16px</h2>
+    <p class="lede" style="margin-top:16px">Idea count pushed past 100. The session mined identity, constraints, production, metaphor, and failure. Two jobs fight: personhood and findability. Night Civic’s dark ground makes findability the hidden constraint.</p>
+
+    <div class="insights">
+      <div class="insight"><div class="n">01</div><p>Two jobs fight: personhood (this is Joe) and findability (do not vanish on dark browser chrome). Night Civic’s dark ground makes findability the hidden constraint.</p></div>
+      <div class="insight"><div class="n">02</div><p>Type is already the identity system. A mascot or second symbol would start a brand the site does not have. Strongest family is a title-card crop, not a shrink of the full name.</p></div>
+      <div class="insight"><div class="n">03</div><p>16px budget is one mass plus one accent. JK side-by-side, four chapters, three claims, and token graphs all collapse into texture.</p></div>
+      <div class="insight"><div class="n">04</div><p>Sodium-as-fill is banned on the page, but the tab is a different room. A sodium tile may be the one justified exception because the favicon’s job is to be found.</p></div>
+      <div class="insight"><div class="n">05</div><p>Atmosphere-only marks (lamp, chip, square) are beautiful and anonymous. A letter is common on personal sites, and becomes ownable only if it is this site’s Bebas, not a generic J.</p></div>
+      <div class="insight"><div class="n">06</div><p>K is rarer and more ownable; J matches the spoken name Joe. That is a real fork, not a detail.</p></div>
+      <div class="insight"><div class="n">07</div><p>Production is part of the idea: draw 16px first, make light and dark as two drawings not an invert, ship mask-icon and apple-touch as quieter or larger posters of the same mark.</p></div>
+      <div class="insight"><div class="n">08</div><p>Do not illustrate the job, Portland, Nike, or motion. Leadership is not a pictogram. Weather is atmosphere. The favicon is the still that remains after the title sequence.</p></div>
+    </div>
+
+    <div class="families">
+      <article class="family hero">
+        <div class="posters">
+          <span class="m night s128 edge"><span class="ch">J</span></span>
+        </div>
+        <div>
+          <p class="kicker">Family 01 · letter</p>
+          <h3>Bebas J on a civic square</h3>
+          <p>Title-card crop. Hard corners. Cream letter, night or sodium or cream field, 1px edge so dark chrome cannot swallow it. Ownable only if the cut is this site’s Bebas.</p>
+          <div class="posters">
+            <span class="m night s16 edge"><span class="ch">J</span></span>
+            <span class="m night s32 edge"><span class="ch">J</span></span>
+            <span class="m sodium s32"><span class="ch">J</span></span>
+            <span class="m cream s32"><span class="ch">J</span></span>
+            <span class="m night s64 edge"><span class="ch">J</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="family">
+        <p class="kicker">Family 02 · seal</p>
+        <h3>Cream postage stamp</h3>
+        <p>Night letter, sodium corner as the one mark. The cream field is the finder-border for dark tabs.</p>
+        <div class="posters">
+          <span class="m cream s16 tick"><span class="ch">J</span></span>
+          <span class="m cream s32 tick"><span class="ch">J</span></span>
+          <span class="m cream s64 tick"><span class="ch">J</span></span>
+        </div>
+      </article>
+
+      <article class="family">
+        <p class="kicker">Family 03 · loud tile</p>
+        <h3>Sodium tile, cream letter</h3>
+        <p>Knocked out. Loud and findable. The one room where sodium may fill a field.</p>
+        <div class="posters">
+          <span class="m sodium s16"><span class="ch">J</span></span>
+          <span class="m sodium s32"><span class="ch">J</span></span>
+          <span class="m sodium s64"><span class="ch">J</span></span>
+        </div>
+      </article>
+
+      <article class="family">
+        <p class="kicker">Family 04 · atmosphere</p>
+        <h3>Lamp or chip</h3>
+        <p>If anonymity is acceptable. Beautiful. Does not say Joe. Streetlamp circle risks becoming a status dot; a square chip keeps the civic cut.</p>
+        <div class="posters">
+          <span class="m night s32 edge lamp"></span>
+          <span class="m sodium s32"></span>
+          <span class="m chip s32"><span class="spots"><i></i><i></i><i></i><i></i></span></span>
+          <span class="m night s32 frame"></span>
+        </div>
+      </article>
+
+      <article class="family">
+        <p class="kicker">Later craft · optional</p>
+        <h3>Route-aware J</h3>
+        <p>Bebas on landing routes, Literata on writing routes. Two drawings. A later move, after the 16px mark exists.</p>
+        <div class="posters">
+          <span class="m night s32 edge"><span class="ch">J</span></span>
+          <span class="m night s32" style="font-family:var(--serif);font-size:22px">J</span>
+          <span class="m cream s32"><span class="ch">K</span></span>
+        </div>
+      </article>
+    </div>
+
+    <div class="lab" style="margin-top:28px">
+      <div class="chrome dark" data-lab>
+        <header>Survivors · dark chrome</header>
+        <div class="strip">
+          <div class="tabbit"><span class="m night edge"><span class="ch">J</span></span><span class="t">civic J</span></div>
+          <div class="tabbit"><span class="m cream tick"><span class="ch">J</span></span><span class="t">stamp</span></div>
+          <div class="tabbit"><span class="m sodium"><span class="ch">J</span></span><span class="t">sodium</span></div>
+          <div class="tabbit"><span class="m night edge lamp"></span><span class="t">lamp</span></div>
+          <div class="tabbit"><span class="m cream"><span class="ch">K</span></span><span class="t">K fork</span></div>
+        </div>
+      </div>
+      <div class="chrome light" data-lab>
+        <header>Survivors · light chrome</header>
+        <div class="strip">
+          <div class="tabbit"><span class="m night edge"><span class="ch">J</span></span><span class="t">civic J</span></div>
+          <div class="tabbit"><span class="m cream tick edge-n"><span class="ch">J</span></span><span class="t">stamp</span></div>
+          <div class="tabbit"><span class="m sodium"><span class="ch">J</span></span><span class="t">sodium</span></div>
+          <div class="tabbit"><span class="m night"><span class="ch">J</span></span><span class="t">night tile</span></div>
+          <div class="tabbit"><span class="m cream edge-n"><span class="ch">K</span></span><span class="t">K fork</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sizes">
+      <div class="col"><span class="m sodium s16"><span class="ch">J</span></span><span>16 tab</span></div>
+      <div class="col"><span class="m sodium s32"><span class="ch">J</span></span><span>32 tab</span></div>
+      <div class="col"><span class="m cream s32"><span class="ch">J</span></span><span>mask</span></div>
+      <div class="col"><span class="m sodium s96"><span class="ch">J</span></span><span>apple-touch poster</span></div>
+    </div>
+
+    <p class="quiet" style="margin-top:28px">Buried and still alive: the J-hook comma, the period from the three claims, K instead of J, cream blank as paper slip, sodium underline with the name in the title, watch-crown precision, casino-chip edge spots, firefly frozen as a still square, Saul Bass cut-paper hook, newspaper folio 01, the sock’s lesson that memorability still matters.</p>
+  </section>
+
+  <footer class="colophon">
+    <span>Joe Karasek · Night Civic · favicon brainstorm · 2026-12-28</span>
+    <span>Sole source: session memlog · autonomous · complete</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll(".os-tools button");
+  var os = document.getElementById("os");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var mode = btn.getAttribute("data-chrome");
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      var dark = mode === "dark";
+      os.style.background = dark ? "#0B0C10" : "#F3F1EA";
+      os.style.borderBottomColor = dark ? "#F3F1EA" : "#0B0C10";
+      os.style.color = dark ? "#F3F1EA" : "#0B0C10";
+      document.querySelectorAll(".os-tab").forEach(function (tab) {
+        tab.style.background = dark ? (tab.classList.contains("active") ? "#0B0C10" : "#1A1C22") : (tab.classList.contains("active") ? "#F3F1EA" : "#E8E6DE");
+        tab.style.color = dark ? (tab.classList.contains("active") ? "#F3F1EA" : "#8A8880") : "#0B0C10";
+        tab.style.borderRightColor = dark ? "#2A2C32" : "#C9C6BC";
+      });
+      document.querySelector(".os-url").style.color = dark ? "#8A8880" : "#5A5850";
+      document.querySelector(".os-url .host").style.color = dark ? "#F3F1EA" : "#0B0C10";
+      document.querySelector(".os-url").style.borderTopColor = dark ? "#2A2C32" : "#C9C6BC";
+      buttons.forEach(function (b) {
+        var on = b.getAttribute("aria-pressed") === "true";
+        b.style.background = on ? (dark ? "#F3F1EA" : "#0B0C10") : (dark ? "#0B0C10" : "#F3F1EA");
+        b.style.color = on ? (dark ? "#0B0C10" : "#F3F1EA") : (dark ? "#F3F1EA" : "#0B0C10");
+      });
+    });
+  });
+
+  /* 16x16 authored J — honest pixels, no anti-alias reliance */
+  var on = {
+    "2,3":1,"2,4":1,"2,5":1,"2,6":1,"2,7":1,"2,8":1,"2,9":1,"2,10":1,"2,11":1,"2,12":1,
+    "3,11":1,"3,12":1,
+    "4,11":1,"4,12":1,
+    "5,11":1,"5,12":1,
+    "6,11":1,"6,12":1,
+    "7,11":1,"7,12":1,
+    "8,11":1,"8,12":1,
+    "9,3":1,"9,4":1,"9,11":1,"9,12":1,
+    "10,3":1,"10,4":1,"10,11":1,"10,12":1,
+    "11,4":1,"11,5":1,"11,6":1,"11,7":1,"11,8":1,"11,9":1,"11,10":1,"11,11":1
+  };
+  var board = document.getElementById("gridj");
+  if (board) {
+    for (var y = 0; y < 16; y++) {
+      for (var x = 0; x < 16; x++) {
+        var cell = document.createElement("b");
+        if (!on[y + "," + x]) cell.className = "off";
+        board.appendChild(cell);
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>

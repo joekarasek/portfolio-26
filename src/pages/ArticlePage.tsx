@@ -20,30 +20,23 @@ export function ArticlePage() {
   const previous = articleIndex > 0 ? articles[articleIndex - 1] : undefined;
   const next = articleIndex >= 0 ? articles[articleIndex + 1] : undefined;
   const path = `/writing/${article.slug}/`;
-  const canonicalUrl = getCanonicalUrl(path);
+  const isSeries = articles.length > 1;
+  const seriesPath = isSeries ? `/writing/#series-${articles[0].slug}` : "/writing/";
+  const breadcrumbItems = [
+    { name: "Home", path: "/" },
+    { name: "Musings", path: "/writing/" },
+    ...(isSeries ? [{ name: article.series, path: seriesPath }] : []),
+    { name: article.title, path },
+  ];
   const breadcrumbData = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        item: getCanonicalUrl("/"),
-        name: "Home",
-        position: 1,
-      },
-      {
-        "@type": "ListItem",
-        item: getCanonicalUrl("/writing/"),
-        name: "Musings",
-        position: 2,
-      },
-      {
-        "@type": "ListItem",
-        item: canonicalUrl,
-        name: article.title,
-        position: 3,
-      },
-    ],
+    itemListElement: breadcrumbItems.map((item, index) => ({
+      "@type": "ListItem",
+      item: getCanonicalUrl(item.path),
+      name: item.name,
+      position: index + 1,
+    })),
   };
 
   return (
@@ -60,12 +53,34 @@ export function ArticlePage() {
       <main className="site-main article">
         <article>
           <header className="article__header">
-            <Link className="kicker article__series" to="/writing/">
-              {article.series} · Part {article.order}
-            </Link>
-            {article.status === "draft" ? (
-              <span className="article__draft">Draft preview</span>
-            ) : null}
+            <div className="article__breadcrumb-row">
+              <nav aria-label="Breadcrumb" className="article__breadcrumb">
+                <ol>
+                  <li>
+                    <Link to="/writing/">Musings</Link>
+                  </li>
+                  <li>
+                    <span aria-hidden="true" className="article__breadcrumb-separator">
+                      /
+                    </span>
+                    {isSeries ? (
+                      <Link to={seriesPath}>{article.series}</Link>
+                    ) : (
+                      <span>{article.series}</span>
+                    )}
+                  </li>
+                  <li>
+                    <span aria-hidden="true" className="article__breadcrumb-separator">
+                      /
+                    </span>
+                    <span aria-current="page">Part {article.order}</span>
+                  </li>
+                </ol>
+              </nav>
+              {article.status === "draft" ? (
+                <span className="article__draft">Draft preview</span>
+              ) : null}
+            </div>
             <h1>{article.title}</h1>
             <p className="article__subtitle">{article.subtitle}</p>
             <div className="article__byline">
