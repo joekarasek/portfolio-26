@@ -23,3 +23,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-src-folder-cleanup.md`
   summary: Remove unused landing CSS copied forward from `App.scss`.
   evidence: `.page__contact-kicker` is unused, and `.page__contact` max-width is declared twice in `HomePage.scss`. Both rules existed in the previous `App.scss`.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-article-floating-toc.md`
+  summary: Make `chromeHeightPx()` honor the actual root font size instead of assuming 16px.
+  evidence: The helper multiplies rem chrome height by 16, while sticky ToC CSS uses real rem. Jump and reading-line math drift if the root font size is not 16px. This helper predates the article ToC.

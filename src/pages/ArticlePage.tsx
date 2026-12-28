@@ -4,8 +4,10 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import "./Writing.scss";
+import { getArticleHeadings } from "../content/articleHeadings";
 import { getArticleBySlug, getSeriesArticles } from "../content/articles";
 import { getCanonicalUrl, SiteMeta } from "../layout/SiteMeta";
+import { ArticleToc } from "./ArticleToc";
 
 export function ArticlePage() {
   const { slug = "" } = useParams();
@@ -20,6 +22,8 @@ export function ArticlePage() {
   const previous = articleIndex > 0 ? articles[articleIndex - 1] : undefined;
   const next = articleIndex >= 0 ? articles[articleIndex + 1] : undefined;
   const path = `/writing/${article.slug}/`;
+  const headings = getArticleHeadings(article.body);
+  let headingIndex = 0;
   const isSeries = articles.length > 1;
   const seriesPath = isSeries ? `/writing/#series-${articles[0].slug}` : "/writing/";
   const breadcrumbItems = [
@@ -99,37 +103,55 @@ export function ArticlePage() {
             </div>
           </header>
 
-          {article.status === "draft" && article.draftNotes.length > 0 ? (
-            <aside className="article__draft-notes">
-              <h2>Before publication</h2>
-              <ul>
-                {article.draftNotes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-            </aside>
-          ) : null}
+          <div className="article__body">
+            <div className="article__body-main">
+              {article.status === "draft" && article.draftNotes.length > 0 ? (
+                <aside className="article__draft-notes">
+                  <h2>Before publication</h2>
+                  <ul>
+                    {article.draftNotes.map((note) => (
+                      <li key={note}>{note}</li>
+                    ))}
+                  </ul>
+                </aside>
+              ) : null}
 
-          <div className="prose">
-            <ReactMarkdown
-              components={{
-                a: ({ children, href }) => {
-                  const external = href?.startsWith("http");
-                  return (
-                    <a
-                      href={href}
-                      rel={external ? "noopener noreferrer" : undefined}
-                      target={external ? "_blank" : undefined}
-                    >
-                      {children}
-                    </a>
-                  );
-                },
-              }}
-              remarkPlugins={[remarkGfm]}
-            >
-              {article.body}
-            </ReactMarkdown>
+              <div className="prose">
+                <ReactMarkdown
+                  components={{
+                    a: ({ children, href }) => {
+                      const external = href?.startsWith("http");
+                      return (
+                        <a
+                          href={href}
+                          rel={external ? "noopener noreferrer" : undefined}
+                          target={external ? "_blank" : undefined}
+                        >
+                          {children}
+                        </a>
+                      );
+                    },
+                    h2: ({ children, className, id }) => {
+                      if (id === "footnote-label") {
+                        return (
+                          <h2 className={className} id={id}>
+                            {children}
+                          </h2>
+                        );
+                      }
+
+                      const heading = headings[headingIndex];
+                      headingIndex += 1;
+                      return <h2 id={heading?.id}>{children}</h2>;
+                    },
+                  }}
+                  remarkPlugins={[remarkGfm]}
+                >
+                  {article.body}
+                </ReactMarkdown>
+              </div>
+            </div>
+            {headings.length > 0 ? <ArticleToc headings={headings} /> : null}
           </div>
         </article>
 
