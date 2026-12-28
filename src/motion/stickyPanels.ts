@@ -33,7 +33,10 @@ const FRAME_Y = 56;
 
 /** Frame chrome begins entering as the section approaches (not only once stuck). */
 const FRAME_EDGE_START = "top 82%";
-const FRAME_EDGE_END = "bottom bottom";
+const FRAME_HOLD_END = "bottom bottom";
+/** Fade only after the sticky frame has started leaving the viewport. */
+const FRAME_EXIT_START = "bottom 48%";
+const FRAME_EXIT_END = "bottom 8%";
 
 function chromeOffset() {
   return (
@@ -124,7 +127,7 @@ function setFrameEdge(target: HTMLElement, opacity: number, y: number) {
   });
 }
 
-function applyFrameEdge(target: HTMLElement, progress: number) {
+function applyFrameEnter(target: HTMLElement, progress: number) {
   if (progress <= 0) {
     setFrameEdge(target, 0, FRAME_Y);
     return;
@@ -136,14 +139,17 @@ function applyFrameEdge(target: HTMLElement, progress: number) {
     return;
   }
 
-  if (progress <= STICKY_FRAME_EXIT_START) {
+  setFrameEdge(target, 1, 0);
+}
+
+function applyFrameExit(target: HTMLElement, progress: number) {
+  if (progress <= 0) {
     setFrameEdge(target, 1, 0);
     return;
   }
 
   if (progress < 1) {
-    const e = (progress - STICKY_FRAME_EXIT_START) / (1 - STICKY_FRAME_EXIT_START);
-    setFrameEdge(target, 1 - e, -e * FRAME_Y);
+    setFrameEdge(target, 1 - progress, -progress * FRAME_Y);
     return;
   }
 
@@ -231,36 +237,65 @@ export function createStickyFrameEdgeMotion({ target, trigger }: StickyFrameEdge
     return null;
   }
 
-  const state = { progress: 0 };
+  const enterState = { progress: 0 };
+  const exitState = { progress: 0 };
 
-  applyFrameEdge(target, 0);
+  const sync = () => {
+    if (exitState.progress > 0) {
+      applyFrameExit(target, exitState.progress);
+      return;
+    }
+    applyFrameEnter(target, enterState.progress);
+  };
 
-  const tween = gsap.to(state, {
+  applyFrameEnter(target, 0);
+
+  const enterTween = gsap.to(enterState, {
     ease: "none",
     progress: 1,
     scrollTrigger: {
-      end: FRAME_EDGE_END,
+      end: FRAME_HOLD_END,
       invalidateOnRefresh: true,
       scrub: 0.55,
       start: FRAME_EDGE_START,
       trigger,
     },
-    onUpdate: () => applyFrameEdge(target, state.progress),
+    onUpdate: sync,
   });
 
-  const st = tween.scrollTrigger;
-  if (!st) {
+  const exitTween = gsap.to(exitState, {
+    ease: "none",
+    progress: 1,
+    scrollTrigger: {
+      end: FRAME_EXIT_END,
+      invalidateOnRefresh: true,
+      scrub: 0.55,
+      start: FRAME_EXIT_START,
+      trigger,
+    },
+    onUpdate: sync,
+  });
+
+  const enterTrigger = enterTween.scrollTrigger;
+  const exitTrigger = exitTween.scrollTrigger;
+  if (!enterTrigger || !exitTrigger) {
+    enterTween.scrollTrigger?.kill();
+    exitTween.scrollTrigger?.kill();
+    enterTween.kill();
+    exitTween.kill();
     gsap.set(target, { clearProps: "opacity,pointerEvents,visibility,y" });
-    return () => {
-      tween.kill();
-    };
+    return () => {};
   }
 
-  applyFrameEdge(target, st.progress);
+  enterState.progress = enterTrigger.progress;
+  exitState.progress = exitTrigger.progress;
+  sync();
 
   return () => {
-    tween.scrollTrigger?.kill();
-    tween.kill();
+    enterTween.scrollTrigger?.kill();
+    exitTween.scrollTrigger?.kill();
+    enterTween.kill();
+    exitTween.kill();
     gsap.set(target, { clearProps: "opacity,pointerEvents,visibility,y" });
   };
 }

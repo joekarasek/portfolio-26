@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 
 import { ScrollTrigger } from "./motion/gsap";
 
-const CHAPTER_HASHES = new Set(["engineering", "design", "leadership", "ai"]);
+const CHAPTER_HASHES = new Set(["technology", "people", "organization"]);
 
 function chromeOffset() {
   const raw =

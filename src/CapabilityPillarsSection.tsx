@@ -21,44 +21,34 @@ type CapabilityPillar = {
 
 const PILLARS: CapabilityPillar[] = [
   {
-    id: "engineering",
-    name: "Engineering",
-    label: "01 / Engineering",
-    headline: "Platforms that consolidate and perform",
+    id: "technology",
+    name: "Technology",
+    label: "01 / Technology",
+    headline: "Technology Built to Empower",
     oneLiner:
-      "Shared libraries are what teams can pick up and use. One foundation instead of ten local copies.",
+      "I design and build the technical foundations teams share: design systems, design tooling, and AI workflows. The work has to scale across many products and teams, and stay flexible enough for people to solve the problems in front of them.",
     proof:
-      "Led consolidation of legacy design systems into Podium at Nike: 84% smaller component bundles, 15% faster page loads on Nike.com.",
+      "That includes consumer and enterprise design systems, shared platforms, and AI workflows for design and engineering, from technical leadership at Nike to design system work with organizations such as the City of Portland, Memorial Sloan Kettering, and Science Magazine.",
   },
   {
-    id: "design",
-    name: "Design",
-    label: "02 / Design",
-    headline: "More than a component library",
+    id: "people",
+    name: "People",
+    label: "02 / People",
+    headline: "Empowering People to Excel",
     oneLiner:
-      "A design service system is what the organization can reliably get from design, not the assets it can point to.",
+      "I help designers and engineers learn shared systems, practice the work, and contribute what they know. Enablement, education, and mentoring are how people get to do their best work with each other.",
     proof:
-      "Built consumer and enterprise systems from concept to adoption: 200+ internal products at Nike, plus Science Magazine, Puppet, and Memorial Sloan Kettering in consulting.",
+      "That includes workshops, pair programming, coaching, and champion networks, as well as exploring cutting edge technologies to help people adapt in this changing landscape.",
   },
   {
-    id: "leadership",
-    name: "Leadership",
-    label: "03 / Leadership",
-    headline: "The services a library cannot hold",
+    id: "organization",
+    name: "Organization",
+    label: "03 / Organization",
+    headline: "Excelling Organizations",
     oneLiner:
-      "Ownership, support, and shared meaning keep the work coherent after the packages ship.",
+      "I help organizations create the conditions for this work to last: leadership, structure, and governance. Shared technology and skilled people hold when priorities, ownership, and decisions stay clear.",
     proof:
-      "Grew a 250+ contributor community through workshops, pair programming, and cross-org champion networks. Also owned roadmap and stakeholder leadership through team transitions.",
-  },
-  {
-    id: "ai",
-    name: "AI",
-    label: "04 / AI",
-    headline: "Cheaper screens, harder alignment",
-    oneLiner:
-      "AI makes libraries easier to produce. Judgment, regulation, and support become the scarce work.",
-    proof:
-      "Selected for Nike's AI Tiger Team. Built an MCP server for design-system access and a Code-to-Design workflow for variation complexity teams had written off.",
+      "That includes roadmap, stakeholder leadership, and the operating habits that keep design engineering coherent as teams and priorities change.",
   },
 ];
 
@@ -142,7 +132,7 @@ export function CapabilityPillarsSection() {
       <div className="pillars__sticky">
         <div className="pillars__frame">
           <h2 className="visually-hidden" id="capabilities-heading">
-            Capabilities
+            Practice
           </h2>
 
           {reducedMotion ? (

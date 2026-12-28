@@ -1,5 +1,5 @@
 .pillars {
-  height: 260vh;
+  height: 200vh;
   margin-inline: calc(-1 * var(--gutter));
   max-width: none;
   position: relative;
@@ -174,7 +174,7 @@
 
 @media (min-width: 640px) {
   .pillars {
-    height: 320vh;
+    height: 250vh;
   }
 
   .pillars__index {
@@ -185,7 +185,7 @@
 
 @media (min-width: 1024px) {
   .pillars {
-    height: 380vh;
+    height: 300vh;
   }
 
   .pillars__chrome {
