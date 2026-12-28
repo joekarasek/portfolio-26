@@ -33,10 +33,11 @@ export function HomePage() {
     if (!hook) return;
 
     const name = hook.querySelector(".page__name");
+    const role = hook.querySelector(".page__title");
     const claims = hook.querySelectorAll(".page__claim");
-    if (!name || !claims.length) return;
+    if (!name || !role || !claims.length) return;
 
-    const targets = [name, ...claims];
+    const targets = [name, role, ...claims];
 
     if (prefersReducedMotion()) {
       root.classList.add("hook-ready");
@@ -49,6 +50,7 @@ export function HomePage() {
 
     const timeline = gsap.timeline({ defaults: { ease: MOTION.ease } });
     timeline.to(name, { autoAlpha: 1, duration: MOTION.titleDuration, y: 0 });
+    timeline.to(role, { autoAlpha: 1, duration: 0.42, y: 0 }, "-=0.26");
     timeline.to(
       claims,
       { autoAlpha: 1, duration: 0.42, stagger: MOTION.titleStagger, y: 0 },
@@ -75,6 +77,7 @@ export function HomePage() {
             <h1 className="page__name" id="name-heading">
               Joe Karasek
             </h1>
+            <p className="page__title">Design Engineering and Design Systems.</p>
             <ul className="page__claims">
               {CLAIMS.map((claim) => (
                 <li className="page__claim" key={claim}>

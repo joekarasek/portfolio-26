@@ -15,7 +15,7 @@ draftNotes:
   - Verify Spohrer citation before publication.
 ---
 
-## A tired debate, a remaining language gap
+## A remaining language gap
 
 Ask any seasoned design system practitioner, and they'll agree with you on the following statement:
 

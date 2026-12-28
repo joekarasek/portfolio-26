@@ -5,7 +5,7 @@ import { getAllArticles } from "./articles";
 
 const LIVE_ESSAY_HEADINGS = {
   "what-is-a-design-service-system": [
-    "A tired debate, a remaining language gap",
+    "A remaining language gap",
     "What is a service system?",
     "What is a design service system?",
     "A services framework",
