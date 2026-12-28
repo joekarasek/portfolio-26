@@ -372,9 +372,18 @@
 
   blockquote {
     border-left: 2px solid var(--color-accent);
-    color: var(--color-text-muted);
+    color: var(--color-text);
+    font-size: var(--font-size-essay-quote);
+    font-style: italic;
+    font-weight: 400;
+    line-height: var(--line-height-essay-quote);
     margin-inline: 0;
     padding: 0.2em 0 0.2em var(--space-lg);
+
+    em,
+    i {
+      font-style: normal;
+    }
 
     p:last-child {
       margin-bottom: 0;
