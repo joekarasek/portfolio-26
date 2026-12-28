@@ -36,8 +36,8 @@ body {
 .site-main {
   margin: 0 auto;
   max-width: var(--page-canvas-width);
-  padding: calc(var(--chrome-height) + clamp(4.25rem, 11vh, 7rem)) var(--gutter)
-    clamp(4.5rem, 12vh, 7rem);
+  padding: calc(var(--chrome-height) + clamp(4.25rem, 11svh, 7rem)) var(--gutter)
+    clamp(4.5rem, 12svh, 7rem);
 }
 
 .kicker {

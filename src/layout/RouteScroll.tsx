@@ -1,35 +1,17 @@
-import { useLenis } from "lenis/react";
 import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 import { ScrollTrigger } from "../motion/gsap";
 
-import { chromeHeightPx } from "./chromeHeight";
-
 const CHAPTER_HASHES = new Set(["technology", "people", "organization"]);
 
-function chromeOffset() {
-  const px = chromeHeightPx();
-  return Number.isFinite(px) ? -px : -56;
-}
-
-function scrollToTop(lenis: ReturnType<typeof useLenis>) {
-  if (lenis) {
-    lenis.scrollTo(0, { immediate: true });
-    return;
-  }
-
+function scrollToTop() {
   window.scrollTo({ behavior: "instant", top: 0 });
 }
 
-function scrollToHash(id: string, lenis: ReturnType<typeof useLenis>) {
+function scrollToHash(id: string) {
   const target = document.getElementById(id);
   if (!target) return false;
-
-  if (lenis) {
-    lenis.scrollTo(target, { immediate: true, offset: chromeOffset() });
-    return true;
-  }
 
   target.scrollIntoView({ block: "start" });
   return true;
@@ -37,7 +19,6 @@ function scrollToHash(id: string, lenis: ReturnType<typeof useLenis>) {
 
 export function RouteScroll() {
   const location = useLocation();
-  const lenis = useLenis();
 
   useLayoutEffect(() => {
     const hash = location.hash.replace(/^#/, "");
@@ -49,12 +30,11 @@ export function RouteScroll() {
       }
 
       if (hash) {
-        scrollToHash(hash, lenis);
+        scrollToHash(hash);
       } else {
-        scrollToTop(lenis);
+        scrollToTop();
       }
 
-      lenis?.resize();
       ScrollTrigger.refresh();
     };
 
@@ -62,7 +42,7 @@ export function RouteScroll() {
     const frame = window.requestAnimationFrame(apply);
 
     return () => window.cancelAnimationFrame(frame);
-  }, [lenis, location.hash, location.pathname]);
+  }, [location.hash, location.pathname]);
 
   return null;
 }

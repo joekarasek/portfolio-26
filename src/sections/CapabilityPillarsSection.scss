@@ -1,6 +1,6 @@
 .pillars {
   border-top: 1px solid var(--color-line);
-  height: 220vh;
+  height: 220svh;
   position: relative;
 
   &__sticky {
@@ -179,7 +179,7 @@
 
 @media (min-width: 640px) {
   .pillars {
-    height: 260vh;
+    height: 260svh;
   }
 
   .pillars__index {
@@ -190,7 +190,7 @@
 
 @media (min-width: 1024px) {
   .pillars {
-    height: 300vh;
+    height: 300svh;
   }
 
   .pillars__body {

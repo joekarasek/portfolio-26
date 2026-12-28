@@ -4,7 +4,7 @@
 
 .about__header {
   max-width: 46rem;
-  padding-bottom: clamp(4.25rem, 11vh, 7rem);
+  padding-bottom: clamp(4.25rem, 11svh, 7rem);
 
   h1 {
     font-family: var(--font-family-display);
@@ -32,7 +32,7 @@
 
 .about__section {
   border-top: 1px solid var(--color-line);
-  padding-block: clamp(4.25rem, 11vh, 7rem);
+  padding-block: clamp(4.25rem, 11svh, 7rem);
 
   h2.kicker {
     margin-bottom: var(--space-xl);

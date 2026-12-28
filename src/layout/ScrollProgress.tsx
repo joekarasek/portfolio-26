@@ -1,5 +1,4 @@
-import { useLenis } from "lenis/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 function getNativeScrollProgress() {
   const scrollTop = window.scrollY;
@@ -7,33 +6,28 @@ function getNativeScrollProgress() {
   return docHeight > 0 ? scrollTop / docHeight : 0;
 }
 
-type LenisScrollEvent = {
-  progress: number;
-};
-
 export function ScrollProgress() {
-  const lenis = useLenis();
-  const [progress, setProgress] = useState(0);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (lenis) {
-      const onScroll = (event: LenisScrollEvent) => {
-        setProgress(event.progress);
-      };
+    const update = () => {
+      const fill = fillRef.current;
+      if (!fill) return;
+      fill.style.transform = `scaleX(${getNativeScrollProgress()})`;
+    };
 
-      lenis.on("scroll", onScroll);
-      return () => lenis.off("scroll", onScroll);
-    }
-
-    const onScroll = () => setProgress(getNativeScrollProgress());
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [lenis]);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
   return (
     <div aria-hidden="true" className="scroll-progress">
-      <div className="scroll-progress__fill" style={{ transform: `scaleX(${progress})` }} />
+      <div className="scroll-progress__fill" ref={fillRef} />
     </div>
   );
 }

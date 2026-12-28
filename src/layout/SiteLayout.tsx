@@ -5,13 +5,14 @@ import { Outlet, useLocation } from "react-router-dom";
 import { ChromeHeader } from "./ChromeHeader";
 import { RouteScroll } from "./RouteScroll";
 import { ScrollProgress } from "./ScrollProgress";
-import { SmoothScroll } from "./SmoothScroll";
+import { ScrollTriggerSync } from "./ScrollTriggerSync";
 
 export function SiteLayout() {
   const location = useLocation();
 
   return (
-    <SmoothScroll>
+    <>
+      <ScrollTriggerSync />
       <RouteScroll />
       <a className="skip-link" href="#main-content">
         Skip to content
@@ -21,6 +22,6 @@ export function SiteLayout() {
       <div id="main-content" key={location.pathname} tabIndex={-1}>
         <Outlet />
       </div>
-    </SmoothScroll>
+    </>
   );
 }

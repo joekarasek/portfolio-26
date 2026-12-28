@@ -1,4 +1,3 @@
-import "lenis/dist/lenis.css";
 import { ViteReactSSG } from "vite-react-ssg";
 
 import { routes } from "./routes";

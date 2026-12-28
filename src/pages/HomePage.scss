@@ -7,13 +7,13 @@
     align-items: flex-start;
     display: flex;
     min-height: 0;
-    padding-block: clamp(4.25rem, 11vh, 7rem);
+    padding-block: clamp(4.25rem, 11svh, 7rem);
     scroll-margin-top: var(--chrome-height);
 
     &--hook {
       align-items: flex-end;
       min-height: var(--view-min-height);
-      padding-block: calc(var(--chrome-height) + var(--space-lg)) clamp(2.5rem, 7vh, 4rem);
+      padding-block: calc(var(--chrome-height) + var(--space-lg)) clamp(2.5rem, 7svh, 4rem);
     }
 
     &--about,
@@ -23,7 +23,7 @@
     }
 
     &--contact {
-      padding-bottom: clamp(4.5rem, 12vh, 7rem);
+      padding-bottom: clamp(4.5rem, 12svh, 7rem);
     }
   }
 
@@ -296,7 +296,7 @@
   }
 }
 
-@media (max-height: 700px) {
+@media (max-height: 500px) and (orientation: landscape) {
   .page__view--hook {
     align-items: center;
     padding-bottom: var(--space-xl);

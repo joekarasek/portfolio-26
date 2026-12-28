@@ -1,6 +1,5 @@
 import "./CapabilityPillarsSection.scss";
 
-import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { chromeHeightPx } from "../layout/chromeHeight";
@@ -58,7 +57,6 @@ export function CapabilityPillarsSection() {
   const chromeRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const lenis = useLenis();
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
 
   useEffect(() => {
@@ -93,14 +91,19 @@ export function CapabilityPillarsSection() {
         return;
       }
       if (hashIndex > 0) {
-        scrollSectionToPanelProgress(section, hashIndex, PILLARS.length, lenis);
+        scrollSectionToPanelProgress(section, hashIndex, PILLARS.length);
       }
     };
 
     seekHash();
     const hashTimer = window.setTimeout(seekHash, 80);
 
-    const onResize = () => ScrollTrigger.refresh();
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      ScrollTrigger.refresh();
+    };
     const onHashChange = () => seekHash();
     window.addEventListener("resize", onResize);
     window.addEventListener("hashchange", onHashChange);
@@ -120,7 +123,7 @@ export function CapabilityPillarsSection() {
       cleanupFrame?.();
       cleanupScrub?.();
     };
-  }, [lenis, reducedMotion]);
+  }, [reducedMotion]);
 
   const activeName = PILLARS[activeIndex]?.name ?? "";
 
@@ -213,12 +216,7 @@ function PillarCopy({ pillar }: { pillar: CapabilityPillar }) {
 }
 
 /** Align page scroll with stickyPanels scrub so a fragment shows the hashed panel. */
-function scrollSectionToPanelProgress(
-  section: HTMLElement,
-  index: number,
-  count: number,
-  lenis: ReturnType<typeof useLenis>,
-) {
+function scrollSectionToPanelProgress(section: HTMLElement, index: number, count: number) {
   if (count <= 1 || index <= 0) return;
 
   const chromePx = chromeHeightPx();
@@ -228,11 +226,7 @@ function scrollSectionToPanelProgress(
   const progress = stickyPanelProgressForIndex(index, count);
   const targetY = startY + progress * Math.max(0, endY - startY);
 
-  if (lenis) {
-    lenis.scrollTo(targetY, { immediate: true });
-  } else {
-    window.scrollTo({ behavior: "instant", top: targetY });
-  }
+  window.scrollTo({ behavior: "instant", top: targetY });
   ScrollTrigger.refresh();
   ScrollTrigger.update();
 }

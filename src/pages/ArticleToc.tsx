@@ -1,4 +1,3 @@
-import { useLenis } from "lenis/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 import type { ArticleHeading } from "../content/articleHeadings";
@@ -12,7 +11,6 @@ type ArticleTocProps = {
 };
 
 export function ArticleToc({ headings }: ArticleTocProps) {
-  const lenis = useLenis();
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
   const [activeId, setActiveId] = useState(headings[0]?.id ?? "");
 
@@ -25,22 +23,13 @@ export function ArticleToc({ headings }: ArticleTocProps) {
 
     updateActive();
 
-    if (lenis) {
-      lenis.on("scroll", updateActive);
-      window.addEventListener("resize", updateActive);
-      return () => {
-        lenis.off("scroll", updateActive);
-        window.removeEventListener("resize", updateActive);
-      };
-    }
-
     window.addEventListener("scroll", updateActive, { passive: true });
     window.addEventListener("resize", updateActive);
     return () => {
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
     };
-  }, [headingKey, headings, lenis]);
+  }, [headingKey, headings]);
 
   if (headings.length === 0) {
     return null;
@@ -72,7 +61,7 @@ export function ArticleToc({ headings }: ArticleTocProps) {
 
                   event.preventDefault();
                   setActiveId(heading.id);
-                  scrollToHeading(heading.id, lenis, reducedMotion);
+                  scrollToHeading(heading.id, reducedMotion);
                 }}
               >
                 {heading.text}
@@ -115,25 +104,16 @@ function currentHeadingId(headings: ArticleHeading[]) {
   return currentId;
 }
 
-function scrollToHeading(id: string, lenis: ReturnType<typeof useLenis>, reducedMotion: boolean) {
+function scrollToHeading(id: string, reducedMotion: boolean) {
   const target = document.getElementById(id);
   if (!target) return;
 
   const desiredTop = headingScrollOffsetPx();
-
-  if (lenis) {
-    const scrollMargin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-    lenis.scrollTo(target, {
-      immediate: reducedMotion,
-      offset: scrollMargin - desiredTop,
-    });
-  } else {
-    const top = window.scrollY + target.getBoundingClientRect().top - desiredTop;
-    window.scrollTo({
-      behavior: reducedMotion ? "instant" : "smooth",
-      top,
-    });
-  }
+  const top = window.scrollY + target.getBoundingClientRect().top - desiredTop;
+  window.scrollTo({
+    behavior: reducedMotion ? "instant" : "smooth",
+    top,
+  });
 
   window.history.replaceState(
     null,
