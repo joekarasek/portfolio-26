@@ -70,13 +70,14 @@ export function ContactSection() {
       id="contact"
     >
       <div className="page__contact">
-        <p className="page__contact-kicker">Correspondence</p>
+        <p className="page__contact-kicker">Get in touch</p>
         <h2 ref={headingRef} className="page__contact-heading" id="contact-heading">
           Let&apos;s talk
         </h2>
         <p ref={copyRef} className="page__contact-copy">
-          If the practice or the essays are useful, write. I read notes about design service
-          systems, and how teams actually keep that work coherent.
+          I&apos;m happy to talk with anyone about my work. If you want to compare notes on design
+          engineering, design systems, or how teams work together, send a message. I read what comes
+          in.
         </p>
         <ul ref={linksRef} className="page__contact-links">
           <li>

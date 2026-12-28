@@ -353,9 +353,14 @@
   line-height: var(--line-height-essay);
   padding-top: clamp(2.5rem, 7vw, 4rem);
 
-  > :first-child {
+  > p:first-child {
     font-size: 1.25rem;
     line-height: 1.55;
+    margin-top: 0;
+  }
+
+  > h2:first-child,
+  > h3:first-child {
     margin-top: 0;
   }
 
@@ -367,6 +372,10 @@
     letter-spacing: -0.02em;
     line-height: 1.2;
     scroll-margin-top: calc(var(--chrome-height) + var(--space-lg));
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
 
   h2 {
@@ -408,6 +417,7 @@
   }
 
   strong {
+    color: var(--color-accent);
     font-weight: 500;
   }
 
@@ -472,6 +482,7 @@
     h2 {
       font-size: var(--font-size-title-role);
       margin-top: 0;
+      text-decoration: none;
     }
 
     .sr-only {

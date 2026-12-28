@@ -72,21 +72,30 @@
   }
 
   &__theme {
-    min-width: 3.25rem;
-    text-align: left;
+    align-items: center;
+    display: inline-flex;
+    height: 2.25rem;
+    justify-content: center;
+    width: 2.25rem;
   }
 
-  &__theme-light {
+  &__theme-icon {
+    display: block;
+    height: 1.125rem;
+    width: 1.125rem;
+  }
+
+  &__theme-moon {
     display: none;
   }
 }
 
-[data-theme="light"] .chrome__theme-dark {
+[data-theme="light"] .chrome__theme-sun {
   display: none;
 }
 
-[data-theme="light"] .chrome__theme-light {
-  display: inline;
+[data-theme="light"] .chrome__theme-moon {
+  display: block;
 }
 
 .scroll-progress {
@@ -126,6 +135,7 @@
     }
 
     &--contact {
+      padding-top: clamp(8.25rem, 21vh, 13.5rem);
       padding-bottom: clamp(3.5rem, 10vh, 5.5rem);
     }
   }
@@ -155,16 +165,8 @@
     font-weight: 400;
     letter-spacing: 0.01em;
     line-height: var(--line-height-display);
-    margin: 0 0 var(--space-lg);
-    text-transform: uppercase;
-  }
-
-  &__title {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-title-role);
-    letter-spacing: 0.02em;
-    line-height: var(--line-height-tight);
     margin: 0 0 var(--space-xl);
+    text-transform: uppercase;
   }
 
   &__claims {
@@ -256,11 +258,6 @@
     &:hover {
       color: var(--color-accent);
     }
-  }
-
-  &__writing {
-    border-top: 1px solid var(--color-line);
-    padding-top: clamp(1.5rem, 4vw, 2.5rem);
   }
 
   &__writing-series + &__writing-series {
@@ -403,7 +400,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html.has-js:not(.hook-ready) .page__name,
-  html.has-js:not(.hook-ready) .page__title,
   html.has-js:not(.hook-ready) .page__claim {
     opacity: 0;
   }
@@ -449,7 +445,8 @@
   }
 
   .chrome__theme {
-    min-width: 2.5rem;
+    height: 2rem;
+    width: 2rem;
   }
 
   .page__claims {

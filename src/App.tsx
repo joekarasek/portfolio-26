@@ -9,15 +9,14 @@ import { SiteMeta } from "./SiteMeta";
 import { getPublishedArticles, groupArticlesBySeries } from "./content/articles";
 import { gsap, prefersReducedMotion } from "./motion/gsap";
 import { RevealIn } from "./motion/RevealIn";
-import { RevealLines } from "./motion/RevealLines";
 
-const CLAIMS = ["Libraries.", "Services.", "Judgment."] as const;
+const CLAIMS = ["Technology.", "People.", "Organization."] as const;
 
 const ABOUT_FACTS = [
-  { label: "Practice", value: "Design engineering, systems, leadership" },
-  { label: "Focus", value: "Platforms teams can adopt" },
+  { label: "Practice", value: "Design engineering, design systems, AI workflows" },
+  { label: "Focus", value: "Helping organizations build design engineering practices" },
+  { label: "Ethos", value: "Empowering people creates excellence" },
   { label: "Based in", value: "Portland, Oregon" },
-  { label: "Background", value: "Environmental science and management" },
 ] as const;
 
 export function App() {
@@ -35,11 +34,10 @@ export function App() {
     if (!hook) return;
 
     const name = hook.querySelector(".page__name");
-    const role = hook.querySelector(".page__title");
     const claims = hook.querySelectorAll(".page__claim");
-    if (!name || !role || !claims.length) return;
+    if (!name || !claims.length) return;
 
-    const targets = [name, role, ...claims];
+    const targets = [name, ...claims];
 
     if (prefersReducedMotion()) {
       root.classList.add("hook-ready");
@@ -52,7 +50,6 @@ export function App() {
 
     const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
     timeline.to(name, { autoAlpha: 1, duration: 0.5, y: 0 });
-    timeline.to(role, { autoAlpha: 1, duration: 0.38, y: 0 }, "-=0.26");
     timeline.to(claims, { autoAlpha: 1, duration: 0.38, stagger: 0.07, y: 0 }, "-=0.18");
 
     const fadeOut =
@@ -96,7 +93,6 @@ export function App() {
             <h1 className="page__name" id="name-heading">
               Joseph Karasek
             </h1>
-            <p className="page__title">Design engineering, systems, leadership</p>
             <ul className="page__claims">
               {CLAIMS.map((claim) => (
                 <li className="page__claim" key={claim}>
@@ -122,22 +118,27 @@ export function App() {
             </h2>
             <div className="page__about-grid">
               <div className="page__about-copy">
-                <RevealLines as="p" className="page__about-text" scrollTriggerRef={aboutRef}>
-                  I work on what an organization can reliably get from design. Shared libraries
-                  matter, and they are only the visible part. Platforms, contributor habits, and AI
-                  workflows hold when teams can adopt them, keep decisions coherent, and keep
-                  shipping with judgment.
-                </RevealLines>
+                <RevealIn as="p" className="page__about-text" scrollTriggerRef={aboutRef}>
+                  I build systems that bring technology and people together, so designers and
+                  engineers can do their best work with each other. Great products require elegant
+                  technical solutions (design systems, design tooling, AI workflows), people who
+                  know how to use them (enablement, education, mentoring), and an organization set
+                  up to support both (leadership, structure, governance). I&apos;m interested in how
+                  organizations grow their design engineering and design technology capabilities
+                  across all three.
+                </RevealIn>
                 <RevealIn
                   as="p"
                   className="page__about-bio"
                   delay={0.05}
                   scrollTriggerRef={aboutRef}
                 >
-                  I have more than a decade in design and engineering. I work where those practices
-                  meet AI: building platforms teams can adopt, helping people across an organization
-                  use them, and making the complicated parts easier to share. Consulting work has
-                  included Pega Systems, Memorial Sloan Kettering, and the City of Portland.
+                  I&apos;m a software engineer and design technologist with more than a decade of
+                  experience working across both disciplines. I&apos;m currently a Lead Design
+                  Engineer at Nike, where I provide technical leadership for design systems and
+                  design technology enablement across digital product design. Before that, I led
+                  design system work as a consultant for clients including the City of Portland,
+                  Memorial Sloan Kettering, and Science Magazine.
                 </RevealIn>
                 <RevealIn
                   as="p"
@@ -145,10 +146,11 @@ export function App() {
                   delay={0.1}
                   scrollTriggerRef={aboutRef}
                 >
-                  I live in Portland, Oregon. I have a background in environmental science and a
-                  master&apos;s from Portland State University in Environmental Science and
-                  Management, a background I carry into design systems and how digital design
-                  organizations work.
+                  I live in Portland, Oregon, and hold a Master&apos;s in Environmental Science and
+                  Management from Portland State University. Studying environmental systems taught
+                  me that managing complex systems takes a socio-technical lens, and that the best
+                  solutions come from people with different expertise working together. I bring that
+                  perspective to both the technical work I do and the organizational change I lead.
                 </RevealIn>
               </div>
               <RevealIn className="page__about-aside" delay={0.08} scrollTriggerRef={aboutRef}>
