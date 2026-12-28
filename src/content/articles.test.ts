@@ -10,7 +10,7 @@ import {
 } from "./articles";
 
 const SERIES_SLUGS = [
-  "what-is-a-design-service-system",
+  "what-are-design-service-systems",
   "a-design-service-system-framework",
   "strategy-leadership-and-investment",
   "ai-and-design-service-system-resilience",

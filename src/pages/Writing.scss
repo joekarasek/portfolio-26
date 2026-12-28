@@ -135,7 +135,11 @@
 
     a {
       color: inherit;
-      text-decoration: none;
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      transition: color 0.2s ease;
 
       &:hover {
         color: var(--color-accent);
@@ -298,6 +302,7 @@
     font-size: 1.25rem;
     line-height: 1.25;
     text-decoration: none;
+    transition: color 0.2s ease;
 
     span {
       color: var(--color-text-muted);
@@ -307,6 +312,20 @@
       letter-spacing: 0.14em;
       margin-bottom: var(--space-sm);
       text-transform: uppercase;
+    }
+
+    .article__navigation-title {
+      color: inherit;
+      display: inline;
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: inherit;
+      margin-bottom: 0;
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent);
+      text-decoration-thickness: 1px;
+      text-transform: none;
+      text-underline-offset: 0.18em;
     }
 
     &:hover {
@@ -350,24 +369,20 @@
   h2,
   h3 {
     color: var(--color-text);
-    font-family: var(--font-family-base);
-    font-weight: 500;
+    font-family: var(--font-family-essay);
+    font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.2;
     scroll-margin-top: calc(var(--chrome-height) + var(--space-lg));
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
   }
 
   h2 {
-    font-size: clamp(1.5rem, 3vw, 1.85rem);
+    font-size: clamp(1.65rem, 3.2vw, 2.05rem);
     margin: 2.6em 0 0.8em;
   }
 
   h3 {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     margin: 2.2em 0 0.6em;
   }
 
@@ -408,6 +423,7 @@
     color: var(--color-text);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.16em;
+    transition: color 0.2s ease;
 
     &:hover {
       color: var(--color-accent);
@@ -472,9 +488,10 @@
     padding-top: var(--space-lg);
 
     h2 {
+      font-family: var(--font-family-base);
       font-size: var(--font-size-title-role);
+      font-weight: 500;
       margin-top: 0;
-      text-decoration: none;
     }
 
     .sr-only {
@@ -586,7 +603,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .article-toc__list a {
+  .article-toc__list a,
+  .article__navigation-link,
+  .prose a,
+  .writing-entry h2 a,
+  .writing-entry h3 a {
     transition: none;
   }
 }

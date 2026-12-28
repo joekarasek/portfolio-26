@@ -7,33 +7,3 @@
     visibility: visible;
   }
 }
-
-.page__contact-links a {
-  display: inline-block;
-  position: relative;
-  text-decoration: none;
-  transition:
-    color 0.2s ease,
-    transform 0.25s ease;
-
-  &::after {
-    background: currentColor;
-    bottom: 6px;
-    content: "";
-    height: 1px;
-    left: 0;
-    position: absolute;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.25s ease;
-    width: 100%;
-  }
-
-  &:hover {
-    color: var(--color-accent);
-
-    &::after {
-      transform: scaleX(1);
-    }
-  }
-}

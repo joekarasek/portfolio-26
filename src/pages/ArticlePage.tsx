@@ -159,7 +159,7 @@ export function ArticlePage() {
           {previous ? (
             <Link className="article__navigation-link" to={`/writing/${previous.slug}/`}>
               <span>Previous</span>
-              {previous.title}
+              <span className="article__navigation-title">{previous.title}</span>
             </Link>
           ) : (
             <span />
@@ -170,7 +170,7 @@ export function ArticlePage() {
               to={`/writing/${next.slug}/`}
             >
               <span>Next</span>
-              {next.title}
+              <span className="article__navigation-title">{next.title}</span>
             </Link>
           ) : null}
         </nav>
