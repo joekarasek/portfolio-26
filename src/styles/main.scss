@@ -18,18 +18,38 @@
 }
 
 html {
-  background-color: var(--color-bg);
+  background-color: #0b0c10;
   scroll-behavior: auto;
 }
 
+html[data-theme="light"] {
+  background-color: #f2f0ea;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) {
+    background-color: #f2f0ea;
+  }
+}
+
 body {
-  background-color: var(--color-bg);
+  background-color: #0b0c10;
   color: var(--color-text);
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   margin: 0;
   padding-bottom: var(--safe-area-bottom);
+}
+
+html[data-theme="light"] body {
+  background-color: #f2f0ea;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) body {
+    background-color: #f2f0ea;
+  }
 }
 
 :focus-visible {

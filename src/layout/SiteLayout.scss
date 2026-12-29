@@ -13,8 +13,28 @@
   }
 }
 
+.safari-status-sample {
+  background-color: #0b0c10;
+  height: max(24px, env(safe-area-inset-top, 0px));
+  left: 0;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 1001;
+
+  span {
+    display: block;
+    height: 100%;
+  }
+}
+
+[data-theme="light"] .safari-status-sample {
+  background-color: #f2f0ea;
+}
+
 .chrome {
-  background-color: var(--color-bg);
+  background-color: #0b0c10;
   border-bottom: 1px solid var(--color-line);
   left: 0;
   min-height: var(--chrome-height);
@@ -101,6 +121,10 @@
   &__theme-moon {
     display: none;
   }
+}
+
+[data-theme="light"] .chrome {
+  background-color: #f2f0ea;
 }
 
 [data-theme="light"] .chrome__theme-sun {
