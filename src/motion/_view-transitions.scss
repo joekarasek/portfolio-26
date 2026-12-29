@@ -6,6 +6,7 @@
   --vt-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --vt-page-duration: 820ms;
   --vt-page-out-duration: 340ms;
+  --vt-share-duration: 900ms;
 }
 
 .chrome {
@@ -63,6 +64,33 @@ html[data-theme="light"]::view-transition-new(site-chrome) {
 
 ::view-transition-new(page-body) {
   animation: vt-page-in var(--vt-page-duration) var(--vt-ease) both;
+}
+
+::view-transition-group(.essay-title),
+::view-transition-group(.essay-subtitle) {
+  animation-duration: var(--vt-share-duration);
+  animation-timing-function: var(--vt-ease);
+  z-index: 20;
+}
+
+::view-transition-group(.essay-title) {
+  z-index: 30;
+}
+
+::view-transition-image-pair(.essay-title),
+::view-transition-image-pair(.essay-subtitle) {
+  isolation: isolate;
+}
+
+::view-transition-old(.essay-title),
+::view-transition-new(.essay-title),
+::view-transition-old(.essay-subtitle),
+::view-transition-new(.essay-subtitle) {
+  height: 100%;
+  overflow: clip;
+  mix-blend-mode: normal;
+  object-fit: none;
+  object-position: left top;
 }
 
 @keyframes vt-page-out {

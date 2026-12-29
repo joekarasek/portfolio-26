@@ -9,6 +9,12 @@ import { gsap, prefersReducedMotion } from "../motion/gsap";
 import { RevealIn } from "../motion/RevealIn";
 import { MOTION } from "../motion/tokens";
 import { visit } from "../motion/visit";
+import {
+  essaySubtitleName,
+  essayTitleName,
+  useEssayShare,
+  vtStyle,
+} from "../motion/viewTransition";
 import { CapabilityPillarsSection } from "../sections/CapabilityPillarsSection";
 import { ContactSection } from "../sections/ContactSection";
 
@@ -214,12 +220,26 @@ export function HomePage() {
 }
 
 function HomeEssayLink({ article }: { article: ReturnType<typeof getPublishedArticles>[number] }) {
+  const shareEssay = useEssayShare(article.slug);
+
   return (
     <SiteLink to={`/writing/${article.slug}/`}>
       <span>{String(article.order).padStart(2, "0")}</span>
       <span className="page__writing-part-copy">
-        <span className="page__writing-part-title">{article.title}</span>
-        <span className="page__writing-part-subtitle">{article.subtitle}</span>
+        <span
+          className="page__writing-part-title"
+          style={shareEssay ? vtStyle(essayTitleName(article.slug), "essay-title") : undefined}
+        >
+          {article.title}
+        </span>
+        <span
+          className="page__writing-part-subtitle"
+          style={
+            shareEssay ? vtStyle(essaySubtitleName(article.slug), "essay-subtitle") : undefined
+          }
+        >
+          {article.subtitle}
+        </span>
       </span>
     </SiteLink>
   );

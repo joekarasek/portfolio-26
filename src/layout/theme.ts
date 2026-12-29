@@ -23,8 +23,25 @@ export function resolveTheme(): Theme {
   return getStoredTheme() ?? getSystemTheme();
 }
 
+const THEME_COLOR: Record<Theme, string> = {
+  dark: "#0b0c10",
+  light: "#f2f0ea",
+};
+
+function syncThemeColor(theme: Theme) {
+  const color = THEME_COLOR[theme];
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!(meta instanceof HTMLMetaElement)) {
+    meta = document.createElement("meta");
+    meta.name = "theme-color";
+    document.head.appendChild(meta);
+  }
+  meta.content = color;
+}
+
 export function applyTheme(theme: Theme) {
   document.documentElement.setAttribute("data-theme", theme);
+  syncThemeColor(theme);
 }
 
 export function persistTheme(theme: Theme) {
