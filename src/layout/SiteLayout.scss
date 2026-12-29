@@ -13,49 +13,25 @@
   }
 }
 
-.safari-status-sample {
-  background-color: #0b0c10;
-  height: max(24px, env(safe-area-inset-top, 0px));
-  left: 0;
-  pointer-events: none;
-  position: fixed;
-  right: 0;
-  top: 0;
-  z-index: 1001;
-
-  span {
-    display: block;
-    height: 100%;
-  }
-}
-
-[data-theme="light"] .safari-status-sample {
-  background-color: #f2f0ea;
-}
-
 .chrome {
-  background-color: #0b0c10;
+  background: var(--color-bg);
   border-bottom: 1px solid var(--color-line);
+  height: var(--chrome-height);
   left: 0;
-  min-height: var(--chrome-height);
-  padding-top: env(safe-area-inset-top, 0px);
+  padding-top: var(--safe-area-top);
   position: fixed;
   right: 0;
   top: 0;
-  z-index: 1000;
+  z-index: 100;
 
   &__inner {
     align-items: center;
     display: flex;
+    height: 100%;
     justify-content: space-between;
     margin: 0 auto;
     max-width: var(--page-canvas-width);
-    min-height: var(--chrome-bar-height);
-    padding-inline: max(
-      var(--gutter),
-      env(safe-area-inset-left, 0px),
-      env(safe-area-inset-right, 0px)
-    );
+    padding-inline: var(--gutter);
   }
 
   &__name,
@@ -121,10 +97,6 @@
   &__theme-moon {
     display: none;
   }
-}
-
-[data-theme="light"] .chrome {
-  background-color: #f2f0ea;
 }
 
 [data-theme="light"] .chrome__theme-sun {

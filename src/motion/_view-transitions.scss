@@ -5,12 +5,8 @@
 :root {
   --vt-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --vt-page-duration: 640ms;
+  --vt-page-out-duration: 250ms;
   --vt-share-duration: 740ms;
-  view-transition-name: none;
-}
-
-.safari-status-sample {
-  view-transition-name: site-status;
 }
 
 .chrome {
@@ -25,21 +21,12 @@
   view-transition-name: page-body;
 }
 
-@supports (-webkit-touch-callout: none) {
-  #main-content {
-    view-transition-name: none;
-  }
-}
-
-::view-transition-group(site-status),
 ::view-transition-group(site-chrome),
 ::view-transition-group(site-progress) {
   animation: none;
   z-index: 100;
 }
 
-::view-transition-old(site-status),
-::view-transition-new(site-status),
 ::view-transition-old(site-chrome),
 ::view-transition-new(site-chrome),
 ::view-transition-old(site-progress),
@@ -49,23 +36,16 @@
 }
 
 ::view-transition-old(site-chrome),
-::view-transition-old(site-status),
 ::view-transition-old(site-progress) {
   display: none;
 }
 
-::view-transition-group(site-status),
-::view-transition-image-pair(site-status),
-::view-transition-new(site-status),
 ::view-transition-group(site-chrome),
 ::view-transition-image-pair(site-chrome),
 ::view-transition-new(site-chrome) {
   background-color: #0b0c10;
 }
 
-html[data-theme="light"]::view-transition-group(site-status),
-html[data-theme="light"]::view-transition-image-pair(site-status),
-html[data-theme="light"]::view-transition-new(site-status),
 html[data-theme="light"]::view-transition-group(site-chrome),
 html[data-theme="light"]::view-transition-image-pair(site-chrome),
 html[data-theme="light"]::view-transition-new(site-chrome) {
@@ -79,7 +59,7 @@ html[data-theme="light"]::view-transition-new(site-chrome) {
 }
 
 ::view-transition-old(page-body) {
-  animation: vt-page-out var(--vt-page-duration) var(--vt-ease) both;
+  animation: vt-page-out var(--vt-page-out-duration) var(--vt-ease) both;
 }
 
 ::view-transition-new(page-body) {
@@ -87,7 +67,7 @@ html[data-theme="light"]::view-transition-new(site-chrome) {
 }
 
 html.vt-fade::view-transition-old(page-body) {
-  animation: vt-fade-out var(--vt-page-duration) var(--vt-ease) both;
+  animation: vt-fade-out var(--vt-page-out-duration) var(--vt-ease) both;
 }
 
 html.vt-fade::view-transition-new(page-body) {
