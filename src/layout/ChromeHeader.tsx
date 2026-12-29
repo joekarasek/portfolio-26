@@ -3,24 +3,21 @@ import { ThemeControl } from "./ThemeControl";
 
 export function ChromeHeader() {
   return (
-    <>
-      <div aria-hidden="true" className="status-bar-fill" />
-      <header className="chrome">
-        <div className="chrome__inner">
-          <SiteLink className="chrome__name" to="/">
-            Joe Karasek
+    <header className="chrome">
+      <div className="chrome__inner">
+        <SiteLink className="chrome__name" to="/">
+          Joe Karasek
+        </SiteLink>
+        <nav aria-label="Primary" className="chrome__nav">
+          <SiteLink className="chrome__link" to="/writing/">
+            Musings
           </SiteLink>
-          <nav aria-label="Primary" className="chrome__nav">
-            <SiteLink className="chrome__link" to="/writing/">
-              Musings
-            </SiteLink>
-            <SiteLink className="chrome__link" to="/about/">
-              About
-            </SiteLink>
-            <ThemeControl />
-          </nav>
-        </div>
-      </header>
-    </>
+          <SiteLink className="chrome__link" to="/about/">
+            About
+          </SiteLink>
+          <ThemeControl />
+        </nav>
+      </div>
+    </header>
   );
 }

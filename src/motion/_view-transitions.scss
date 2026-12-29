@@ -4,47 +4,13 @@
 
 :root {
   --vt-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --vt-page-duration: 420ms;
-  --vt-share-duration: 520ms;
-}
-
-.status-bar-fill {
-  view-transition-name: site-status;
-}
-
-.chrome {
-  view-transition-name: site-chrome;
-}
-
-.scroll-progress {
-  view-transition-name: site-progress;
+  --vt-page-duration: 640ms;
+  --vt-share-duration: 740ms;
+  view-transition-name: none;
 }
 
 #main-content {
   view-transition-name: page-body;
-}
-
-::view-transition-group(site-status),
-::view-transition-group(site-chrome),
-::view-transition-group(site-progress) {
-  animation: none;
-  z-index: 100;
-}
-
-::view-transition-old(site-status),
-::view-transition-new(site-status),
-::view-transition-old(site-chrome),
-::view-transition-new(site-chrome),
-::view-transition-old(site-progress),
-::view-transition-new(site-progress) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(site-chrome),
-::view-transition-old(site-status),
-::view-transition-old(site-progress) {
-  display: none;
 }
 
 ::view-transition-group(page-body) {
