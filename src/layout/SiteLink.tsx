@@ -1,5 +1,7 @@
 import { Link, useLocation, type LinkProps } from "react-router-dom";
 
+import { warmRouteAssets } from "../motion/preload";
+
 function resolveTo(to: LinkProps["to"], pathname: string) {
   if (typeof to === "string") {
     const url = new URL(to, `https://local.test${pathname}`);
@@ -18,12 +20,26 @@ function prefersReducedMotion() {
   );
 }
 
-export function SiteLink({ to, viewTransition, ...props }: LinkProps) {
+export function SiteLink({ to, viewTransition, onFocus, onPointerEnter, ...props }: LinkProps) {
   const location = useLocation();
   const next = resolveTo(to, location.pathname);
   const sameDocument =
     next.pathname === location.pathname && next.hash === location.hash && !props.reloadDocument;
   const enableTransition = viewTransition ?? (!sameDocument && !prefersReducedMotion());
 
-  return <Link to={to} viewTransition={enableTransition} {...props} />;
+  return (
+    <Link
+      to={to}
+      viewTransition={enableTransition}
+      {...props}
+      onFocus={(event) => {
+        warmRouteAssets(next.pathname);
+        onFocus?.(event);
+      }}
+      onPointerEnter={(event) => {
+        warmRouteAssets(next.pathname);
+        onPointerEnter?.(event);
+      }}
+    />
+  );
 }

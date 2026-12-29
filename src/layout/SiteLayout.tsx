@@ -3,7 +3,7 @@ import "./SiteLayout.scss";
 import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 
-import { useHomeWritingFade } from "../motion/viewTransition";
+import { warmAppAssets } from "../motion/preload";
 import { visit } from "../motion/visit";
 import { ChromeHeader } from "./ChromeHeader";
 import { RouteScroll } from "./RouteScroll";
@@ -13,7 +13,6 @@ import { ScrollTriggerSync } from "./ScrollTriggerSync";
 export function SiteLayout() {
   const location = useLocation();
   const initialKey = useRef(location.key);
-  const fadeHomeWriting = useHomeWritingFade();
 
   useEffect(() => {
     if (location.key !== initialKey.current) {
@@ -22,9 +21,16 @@ export function SiteLayout() {
   }, [location.key]);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("vt-fade", fadeHomeWriting);
-    return () => document.documentElement.classList.remove("vt-fade");
-  }, [fadeHomeWriting]);
+    const warm = () => warmAppAssets();
+
+    const idleId = window.requestIdleCallback?.(warm, { timeout: 1200 });
+    if (idleId != null) {
+      return () => window.cancelIdleCallback(idleId);
+    }
+
+    const timer = window.setTimeout(warm, 300);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <>

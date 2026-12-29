@@ -1,25 +1,17 @@
 import "./About.scss";
 import { resumeEducation, resumeExperience } from "../content/resume";
 import { SiteMeta } from "../layout/SiteMeta";
-import { useRouteShare, vtStyle } from "../motion/viewTransition";
 
 const DESCRIPTION =
   "Joe Karasek is a lead design engineer in Portland, Oregon. Bio and resume covering design systems, platform work, and environmental science.";
 
 export function AboutPage() {
-  const shareAbout = useRouteShare("/about/");
-
   return (
     <>
       <SiteMeta description={DESCRIPTION} path="/about/" title="About" />
       <main className="site-main about">
         <header className="about__header page-intro">
-          <p
-            className="kicker"
-            style={shareAbout ? vtStyle("about-kicker", "page-kicker") : undefined}
-          >
-            About
-          </p>
+          <p className="kicker">About</p>
           <div className="about__title-row">
             <h1 className="page-intro__title">Hello</h1>
             <img
