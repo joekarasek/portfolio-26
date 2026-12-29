@@ -17,11 +17,12 @@
 }
 
 html {
+  background-color: var(--color-bg);
   scroll-behavior: auto;
 }
 
 body {
-  background: var(--color-bg);
+  background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);

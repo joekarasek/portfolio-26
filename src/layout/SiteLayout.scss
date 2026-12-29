@@ -13,8 +13,18 @@
   }
 }
 
+.status-bar-fill {
+  background-color: var(--color-bg);
+  height: max(12px, var(--safe-area-top));
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 102;
+}
+
 .chrome {
-  background: var(--color-bg);
+  background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-line);
   height: var(--chrome-height);
   left: 0;
