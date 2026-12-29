@@ -1,13 +1,23 @@
 import "./HomePage.scss";
 
 import { useLayoutEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 
 import { getPublishedArticles, groupArticlesBySeries } from "../content/articles";
+import { SiteLink } from "../layout/SiteLink";
 import { SiteMeta } from "../layout/SiteMeta";
 import { gsap, prefersReducedMotion } from "../motion/gsap";
 import { RevealIn } from "../motion/RevealIn";
 import { MOTION } from "../motion/tokens";
+import { visit } from "../motion/visit";
+import {
+  essaySubtitleName,
+  essayTitleName,
+  seriesTitleName,
+  useEssayShare,
+  useHomeWritingFade,
+  useRouteShare,
+  vtStyle,
+} from "../motion/viewTransition";
 import { CapabilityPillarsSection } from "../sections/CapabilityPillarsSection";
 import { ContactSection } from "../sections/ContactSection";
 
@@ -25,6 +35,10 @@ export function HomePage() {
   const hookRef = useRef<HTMLDivElement>(null);
   const writingRef = useRef<HTMLElement>(null);
   const publishedGroups = groupArticlesBySeries(getPublishedArticles());
+  const shareAbout = useRouteShare("/about/");
+  const writingRouteShare = useRouteShare("/writing/");
+  const fadeHomeWriting = useHomeWritingFade();
+  const shareWriting = writingRouteShare && !fadeHomeWriting;
 
   useLayoutEffect(() => {
     const hook = hookRef.current;
@@ -38,8 +52,9 @@ export function HomePage() {
     if (!name || !role || !claims.length) return;
 
     const targets = [name, role, ...claims];
+    const skipSequence = prefersReducedMotion() || visit.clientNavigated;
 
-    if (prefersReducedMotion()) {
+    if (skipSequence) {
       root.classList.add("hook-ready");
       gsap.set(targets, { clearProps: "opacity,visibility,transform" });
       return;
@@ -95,7 +110,12 @@ export function HomePage() {
           id="about"
         >
           <div className="page__view-inner page__about">
-            <RevealIn as="p" className="page__kicker" scrollTriggerRef={aboutRef}>
+            <RevealIn
+              as="p"
+              className="page__kicker"
+              scrollTriggerRef={aboutRef}
+              style={shareAbout ? vtStyle("about-kicker", "page-kicker") : undefined}
+            >
               About
             </RevealIn>
             <h2 className="visually-hidden" id="about-heading">
@@ -147,9 +167,9 @@ export function HomePage() {
                     </div>
                   ))}
                 </dl>
-                <Link className="page__about-more" to="/about/">
+                <SiteLink className="page__about-more" to="/about/">
                   Full bio and resume
-                </Link>
+                </SiteLink>
               </RevealIn>
             </div>
           </div>
@@ -164,7 +184,12 @@ export function HomePage() {
             className="page__view page__view--writing"
           >
             <div className="page__view-inner page__writing">
-              <RevealIn as="p" className="page__kicker" scrollTriggerRef={writingRef}>
+              <RevealIn
+                as="p"
+                className="page__kicker"
+                scrollTriggerRef={writingRef}
+                style={shareWriting ? vtStyle("musings-kicker", "page-kicker") : undefined}
+              >
                 Musings
               </RevealIn>
               {publishedGroups.map((group, groupIndex) => (
@@ -173,11 +198,17 @@ export function HomePage() {
                   delay={0.05 * groupIndex}
                   key={group.series}
                   scrollTriggerRef={writingRef}
+                  skip={shareWriting}
                 >
                   <div className="page__writing-intro">
                     <h2
                       className="page__writing-heading"
                       id={groupIndex === 0 ? "writing-heading" : undefined}
+                      style={
+                        shareWriting
+                          ? vtStyle(seriesTitleName(group.series), "series-title")
+                          : undefined
+                      }
                     >
                       {group.series}
                     </h2>
@@ -189,17 +220,14 @@ export function HomePage() {
                     <ol className="page__writing-parts">
                       {group.articles.map((article) => (
                         <li key={article.slug}>
-                          <Link to={`/writing/${article.slug}/`}>
-                            <span>{String(article.order).padStart(2, "0")}</span>
-                            {article.title}
-                          </Link>
+                          <HomeEssayLink article={article} />
                         </li>
                       ))}
                     </ol>
                     <div className="page__writing-actions">
-                      <Link className="page__writing-all" to="/writing/">
+                      <SiteLink className="page__writing-all" to="/writing/">
                         All musings
-                      </Link>
+                      </SiteLink>
                     </div>
                   </div>
                 </RevealIn>
@@ -211,5 +239,31 @@ export function HomePage() {
         <ContactSection />
       </main>
     </>
+  );
+}
+
+function HomeEssayLink({ article }: { article: ReturnType<typeof getPublishedArticles>[number] }) {
+  const shareEssay = useEssayShare(article.slug);
+
+  return (
+    <SiteLink to={`/writing/${article.slug}/`}>
+      <span>{String(article.order).padStart(2, "0")}</span>
+      <span className="page__writing-part-copy">
+        <span
+          className="page__writing-part-title"
+          style={shareEssay ? vtStyle(essayTitleName(article.slug), "essay-title") : undefined}
+        >
+          {article.title}
+        </span>
+        <span
+          className="page__writing-part-subtitle"
+          style={
+            shareEssay ? vtStyle(essaySubtitleName(article.slug), "essay-subtitle") : undefined
+          }
+        >
+          {article.subtitle}
+        </span>
+      </span>
+    </SiteLink>
   );
 }

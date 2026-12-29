@@ -3,17 +3,8 @@
 }
 
 .about__header {
-  max-width: 46rem;
-  padding-bottom: clamp(4.25rem, 11svh, 7rem);
-
   h1 {
-    font-family: var(--font-family-display);
-    font-size: clamp(4.5rem, 10vw, 7rem);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    line-height: var(--line-height-display);
-    margin: 0;
-    text-transform: uppercase;
+    margin-bottom: 0;
   }
 }
 

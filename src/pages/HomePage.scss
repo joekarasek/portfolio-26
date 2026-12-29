@@ -190,7 +190,7 @@
   &__writing-parts {
     list-style: none;
     margin: 0 0 var(--space-xl);
-    max-width: 42rem;
+    max-width: 46rem;
     padding: 0;
 
     li {
@@ -202,26 +202,52 @@
     }
 
     a {
-      align-items: baseline;
+      align-items: start;
       color: var(--color-text);
       display: flex;
       gap: var(--space-md);
       min-height: 44px;
-      padding-block: var(--space-sm);
+      padding-block: var(--space-md);
       text-decoration: none;
 
       &:hover {
         color: var(--color-accent);
       }
+
+      &:hover .page__writing-part-subtitle {
+        color: var(--color-text-muted);
+      }
     }
 
-    span {
+    span:first-child {
       color: var(--color-text-muted);
       flex: 0 0 auto;
       font-size: var(--font-size-section-label);
       font-weight: 500;
       letter-spacing: 0.14em;
+      padding-top: 0.35em;
     }
+  }
+
+  &__writing-part-copy {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  &__writing-part-title {
+    font-family: var(--font-family-essay);
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  &__writing-part-subtitle {
+    color: var(--color-text-muted);
+    font-family: var(--font-family-essay);
+    font-size: 1.05rem;
+    line-height: 1.4;
   }
 
   &__writing-actions {

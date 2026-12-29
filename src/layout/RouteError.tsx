@@ -1,7 +1,8 @@
-import { isRouteErrorResponse, Link, useRouteError } from "react-router-dom";
+import { isRouteErrorResponse, useRouteError } from "react-router-dom";
 
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { ChromeHeader } from "./ChromeHeader";
+import { SiteLink } from "./SiteLink";
 import { SiteMeta } from "./SiteMeta";
 
 const FALLBACK_TITLE = "PAGE UNAVAILABLE";
@@ -35,12 +36,12 @@ function RouteErrorFallback() {
         title={FALLBACK_TITLE}
       />
       <main className="site-main not-found">
-        <header className="not-found__header">
+        <header className="not-found__header page-intro">
           <p className="kicker">Error</p>
-          <h1>{FALLBACK_TITLE}</h1>
+          <h1 className="page-intro__title">{FALLBACK_TITLE}</h1>
           <p className="not-found__body">{FALLBACK_BODY}</p>
           <nav aria-label="Recovery" className="not-found__links">
-            <Link to="/">Back home</Link>
+            <SiteLink to="/">Back home</SiteLink>
           </nav>
         </header>
       </main>

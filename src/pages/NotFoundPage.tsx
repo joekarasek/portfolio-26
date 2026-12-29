@@ -1,7 +1,8 @@
 import "./NotFound.scss";
 
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
+import { SiteLink } from "../layout/SiteLink";
 import { SiteMeta } from "../layout/SiteMeta";
 
 const TITLE = "NOT IN THE CATALOG";
@@ -21,13 +22,13 @@ export function NotFoundPage() {
         title={TITLE}
       />
       <main className="site-main not-found">
-        <header className="not-found__header">
+        <header className="not-found__header page-intro">
           <p className="kicker">404</p>
-          <h1>{TITLE}</h1>
+          <h1 className="page-intro__title">{TITLE}</h1>
           <p className="not-found__body">{BODY}</p>
           <nav aria-label="Recovery" className="not-found__links">
-            <Link to="/">Back home</Link>
-            <Link to="/writing/">Read the musings</Link>
+            <SiteLink to="/">Back home</SiteLink>
+            <SiteLink to="/writing/">Read the musings</SiteLink>
           </nav>
         </header>
       </main>

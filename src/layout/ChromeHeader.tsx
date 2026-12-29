@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-
+import { SiteLink } from "./SiteLink";
 import { ThemeControl } from "./ThemeControl";
 
 export function ChromeHeader() {
@@ -8,16 +7,16 @@ export function ChromeHeader() {
       <div aria-hidden="true" className="status-bar-fill" />
       <header className="chrome">
         <div className="chrome__inner">
-          <Link className="chrome__name" to="/">
+          <SiteLink className="chrome__name" to="/">
             Joe Karasek
-          </Link>
+          </SiteLink>
           <nav aria-label="Primary" className="chrome__nav">
-            <Link className="chrome__link" to="/writing/">
+            <SiteLink className="chrome__link" to="/writing/">
               Musings
-            </Link>
-            <Link className="chrome__link" to="/about/">
+            </SiteLink>
+            <SiteLink className="chrome__link" to="/about/">
               About
-            </Link>
+            </SiteLink>
             <ThemeControl />
           </nav>
         </div>

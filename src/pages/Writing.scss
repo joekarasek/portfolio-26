@@ -1,18 +1,5 @@
 .writing-index {
   &__header {
-    max-width: 46rem;
-    padding-bottom: clamp(4.25rem, 11svh, 7rem);
-
-    h1 {
-      font-family: var(--font-family-display);
-      font-size: clamp(4.5rem, 10vw, 7rem);
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      line-height: var(--line-height-display);
-      margin: 0 0 var(--space-xl);
-      text-transform: uppercase;
-    }
-
     > p:last-child {
       color: var(--color-text-muted);
       font-size: var(--font-size-body-lg);
@@ -191,7 +178,6 @@
       line-height: 1.15;
       margin: 0 0 var(--space-lg);
       text-wrap: balance;
-      animation: article-title-in 0.45s ease both;
     }
   }
 
@@ -609,23 +595,5 @@
   .writing-entry h2 a,
   .writing-entry h3 a {
     transition: none;
-  }
-}
-
-@keyframes article-title-in {
-  from {
-    opacity: 0.2;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .article__header h1 {
-    animation: none;
   }
 }

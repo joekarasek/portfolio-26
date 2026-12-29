@@ -4,16 +4,6 @@
 
 .not-found__header {
   max-width: 46rem;
-
-  h1 {
-    font-family: var(--font-family-display);
-    font-size: clamp(4.5rem, 10vw, 7rem);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    line-height: var(--line-height-display);
-    margin: 0 0 var(--space-xl);
-    text-transform: uppercase;
-  }
 }
 
 .not-found__body {
