@@ -1,9 +1,9 @@
 ---
 title: How Design Service Systems Manage AI Change
 subtitle: As AI changes the way we work, a healthy design service system is the resilience organizations need to meet the moment
-summary: AI makes design libraries and high-fidelity screens easier to produce. Alignment, refined UX, and human design judgment become more valuable, especially when competitors can generate the same average experience.
+summary: Provisioning of design libraries and product screens is becoming cheaper; fidelity can hide unrefined experience, and local generation increases the speed and scale of divergence. Resilience depends on the other services of a design service system, not on treating this as a provisioning upgrade.
 slug: ai-and-design-service-system-resilience
-series: The Design Service System
+series: Design Service Systems
 order: 4
 status: published
 date: 2026-12-23

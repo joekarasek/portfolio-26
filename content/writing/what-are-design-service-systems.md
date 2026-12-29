@@ -1,9 +1,9 @@
 ---
 title: What are Design Service Systems
 subtitle: Approaching the practice of design systems through a services framework
-summary: The term design system is used interchangeably to define both design libraries and the service systems that produce them. By introducing the more accurate term "design service system" into the discussion, we can reframe how design system teams drive value in organizations.
+summary: A design service system is people, technology, organizations, and shared information arranged so the rest of the business can depend on design. Design libraries sit inside that system; the useful question is what services the design system needs to provide.
 slug: what-are-design-service-systems
-series: The Design Service System
+series: Design Service Systems
 order: 1
 status: published
 date: 2026-12-23

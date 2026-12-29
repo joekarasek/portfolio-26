@@ -1,9 +1,9 @@
 ---
 title: Design Service System Strategy, Leadership, and Investment
 subtitle: Shift the question from which libraries to build to which design services the organization needs
-summary: Leaders get a different strategy conversation when they manage design systems as a set of services the business depends on, including the people and decisions that make libraries useful.
+summary: A design service system strategy starts from the business need. The same symptom can have different service constraints, and funding follows the object leaders think they are buying, so investment has to cover regulation, support, and stewardship, not only the design libraries.
 slug: strategy-leadership-and-investment
-series: The Design Service System
+series: Design Service Systems
 order: 3
 status: published
 date: 2026-12-23

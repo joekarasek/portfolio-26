@@ -41,7 +41,7 @@ title: Published essay
 subtitle: Subtitle
 summary: Summary
 slug: published-essay
-series: The Design Service System
+series: Design Service Systems
 order: 1
 status: published
 draftNotes:
@@ -56,7 +56,7 @@ title: Draft essay
 subtitle: Subtitle
 summary: Summary
 slug: draft-essay
-series: The Design Service System
+series: Design Service Systems
 order: 1
 status: draft
 draftNotes:
@@ -73,10 +73,10 @@ Body`,
     const groups = groupArticlesBySeries(getPublishedArticles());
 
     expect(groups).toHaveLength(1);
-    expect(groups[0]?.series).toBe("The Design Service System");
+    expect(groups[0]?.series).toBe("Design Service Systems");
     expect(groups[0]?.articles).toHaveLength(4);
     expect(groups[0]?.overview).toBe(
-      "A four-part series on design libraries and the design service systems that produce them. It defines the terms, maps four kinds of service, and follows that map into leadership and AI.",
+      "The term design system names both the libraries and the structures that keep them useful. This series defines a design service system framework. Organizations can use it to make better long-term decisions, and to adapt as AI changes the work.",
     );
   });
 

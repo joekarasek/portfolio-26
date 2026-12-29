@@ -114,8 +114,8 @@ export function getArticleBySlug(slug: string) {
 }
 
 export const SERIES_OVERVIEWS: Record<string, string> = {
-  "The Design Service System":
-    "A four-part series on design libraries and the design service systems that produce them. It defines the terms, maps four kinds of service, and follows that map into leadership and AI.",
+  "Design Service Systems":
+    "The term design system names both the libraries and the structures that keep them useful. This series defines a design service system framework. Organizations can use it to make better long-term decisions, and to adapt as AI changes the work.",
 };
 
 export type ArticleSeriesGroup = {

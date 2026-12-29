@@ -152,7 +152,7 @@
 }
 
 @media (min-width: 64rem) {
-  .about__header {
+  .about__header.page-intro {
     column-gap: clamp(2rem, 3.5vw, 3rem);
     display: grid;
     grid-template-columns: minmax(0, 46rem) minmax(0, 1fr);

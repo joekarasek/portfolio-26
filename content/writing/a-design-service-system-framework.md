@@ -1,9 +1,9 @@
 ---
 title: A Design Service System Framework
 subtitle: Provisioning, regulating, supporting, and cultural services, and why they have to be managed together
-summary: A four-part framework names the services a design service system provides, including the work an inventory of libraries cannot show.
+summary: The four categories come from ecosystem services and are interconnected diagnostic lenses that show what each service does, how it fails, and how they depend on one another. A design library can be specified as an artifact; a design service system cannot.
 slug: a-design-service-system-framework
-series: The Design Service System
+series: Design Service Systems
 order: 2
 status: published
 date: 2026-12-23
