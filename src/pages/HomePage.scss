@@ -219,7 +219,7 @@
       }
     }
 
-    span:first-child {
+    a > span:first-child {
       color: var(--color-text-muted);
       flex: 0 0 auto;
       font-size: var(--font-size-section-label);
