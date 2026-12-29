@@ -8,25 +8,73 @@
 
   h1 {
     font-family: var(--font-family-display);
-    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-size: clamp(4.5rem, 10vw, 7rem);
     font-weight: 400;
     letter-spacing: 0.01em;
     line-height: var(--line-height-display);
-    margin: 0 0 var(--space-xl);
+    margin: 0;
     text-transform: uppercase;
   }
+}
+
+.about__title-row {
+  margin-bottom: var(--space-xl);
+  padding-right: calc(8.5rem + var(--space-md));
+  position: relative;
+}
+
+.about__portrait {
+  --about-portrait-max-height: max(
+    4.5rem,
+    calc(
+      clamp(4.25rem, 11svh, 7rem) + 1.25rem + var(--space-md) + (clamp(4.5rem, 10vw, 7rem) * 0.9) -
+        1.25rem
+    )
+  );
+  aspect-ratio: 2316 / 3088;
+  border: 1px solid var(--color-line);
+  bottom: 0;
+  display: block;
+  height: auto;
+  max-width: 8.5rem;
+  object-fit: cover;
+  position: absolute;
+  right: 0;
+  width: min(8.5rem, calc(var(--about-portrait-max-height) * 2316 / 3088));
 }
 
 .about__bio {
   display: grid;
   gap: var(--space-lg);
-  max-width: 42rem;
+  max-width: 46rem;
 
   p {
     color: var(--color-text-muted);
     font-size: var(--font-size-body-lg);
     line-height: 1.55;
     margin: 0;
+  }
+}
+
+.about__resume-download {
+  margin: 0;
+
+  a {
+    color: var(--color-text-muted);
+    display: inline-block;
+    min-height: 44px;
+    padding-block: var(--space-sm);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: color 0.2s ease;
+    width: fit-content;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-accent);
+    }
   }
 }
 
@@ -110,4 +158,85 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-proof);
   margin: 0 0 var(--space-md);
+}
+
+@media (min-width: 64rem) {
+  .about__header {
+    column-gap: clamp(2rem, 3.5vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) minmax(0, 1fr);
+    max-width: none;
+  }
+
+  .about__header > .kicker {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .about__title-row {
+    display: contents;
+    padding-right: 0;
+  }
+
+  .about__header h1 {
+    grid-column: 1;
+    grid-row: 2;
+    margin-bottom: var(--space-xl);
+  }
+
+  .about__bio {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .about__portrait {
+    align-self: start;
+    bottom: auto;
+    grid-column: 2;
+    grid-row: 3;
+    height: auto;
+    justify-self: stretch;
+    max-width: none;
+    position: static;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__resume-download a {
+    transition: none;
+  }
+}
+
+@media print {
+  .about__header,
+  .about__section {
+    padding-block: 1.25rem;
+  }
+
+  .about__header {
+    display: block;
+    max-width: 46rem;
+  }
+
+  .about__title-row {
+    display: block;
+  }
+
+  .about__portrait {
+    max-height: none;
+    max-width: 6rem;
+    position: static;
+    width: 6rem;
+  }
+
+  .about__role,
+  .about__education > li,
+  .about__title-row {
+    break-inside: avoid;
+  }
+
+  .about__resume-download a {
+    color: inherit;
+  }
 }

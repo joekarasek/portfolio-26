@@ -51,6 +51,7 @@ export function ThemeControl() {
     >
       <SunIcon className="chrome__theme-icon chrome__theme-sun" />
       <MoonIcon className="chrome__theme-icon chrome__theme-moon" />
+      <span className="chrome__theme-label">{nextTheme === "light" ? "Light" : "Dark"}</span>
     </button>
   );
 }

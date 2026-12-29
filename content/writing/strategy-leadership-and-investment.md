@@ -7,12 +7,6 @@ series: The Design Service System
 order: 3
 status: published
 date: 2026-12-23
-draftNotes:
-  - Round 4. Humanizer pass on the round-3 series drafts.
-  - Leadership, strategy, and investment.
-  - Carry over the disappearance thought experiments from the first-round vocabulary draft.
-  - Tease article 4 on AI.
-  - Verify Trist citation before publication.
 ---
 
 ## Reframe the conversation around services
@@ -152,4 +146,4 @@ The framework in this article still holds, and it gives leaders a way to manage 
 
 The next article looks at AI directly: how it is changing design system and design engineering work, and why a healthy design service system is the resilience organizations need for that shift.
 
-[^1]: Eric Trist, “The Evolution of Socio-Technical Systems: A Conceptual Framework and an Action Research Program” (1981). Trist describes social and technical systems as distinct but interdependent and argues that optimizing either alone suboptimizes the whole. [PDF](https://ia801606.us.archive.org/8/items/39120320010110/39120320010110.pdf)
+[^1]: Eric Trist, “The Evolution of Socio-Technical Systems: A Conceptual Framework and an Action Research Program” (1981), p. 24. Trist describes social and technical systems as distinct but interdependent and argues that optimizing either alone suboptimizes the whole. [PDF](https://ia801606.us.archive.org/8/items/39120320010110/39120320010110.pdf)

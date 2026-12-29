@@ -12,10 +12,19 @@ export function AboutPage() {
       <main className="site-main about">
         <header className="about__header">
           <p className="kicker">About</p>
-          <h1>About</h1>
+          <div className="about__title-row">
+            <h1>Hello</h1>
+            <img
+              alt="Joe Karasek smiling outdoors, wearing sunglasses and a denim shirt"
+              className="about__portrait"
+              height={480}
+              src="/portrait-about.jpg"
+              width={480}
+            />
+          </div>
           <div className="about__bio">
             <p>
-              Hi, I&apos;m a lead design engineer at Nike with more than a decade of experience in
+              I&apos;m a lead design engineer at Nike with more than a decade of experience in
               design and engineering. I work where design, engineering, and AI meet: building
               platforms teams can adopt, helping people across the organization use them, and making
               the complicated parts easier to share. I&apos;ve worked for clients like Pega Systems,
@@ -27,6 +36,11 @@ export function AboutPage() {
               hold a master&apos;s from Portland State University in Environmental Science and
               Management, a background I carry forward into my work on design systems and shaping
               digital design organizations.
+            </p>
+            <p className="about__resume-download">
+              <a download="joe-karasek-resume.pdf" href="/joe-karasek-resume.pdf">
+                Download resume (PDF)
+              </a>
             </p>
           </div>
         </header>

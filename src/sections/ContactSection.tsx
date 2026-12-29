@@ -32,7 +32,7 @@ export function ContactSection() {
         </RevealIn>
         <ul className="page__contact-links">
           <RevealIn as="li" delay={0.12} scrollTriggerRef={sectionRef}>
-            <a href="mailto:joseph.karasek@gmail.com">joseph.karasek@gmail.com</a>
+            <a href="mailto:jozin.joe@gmail.com">jozin.joe@gmail.com</a>
           </RevealIn>
           <RevealIn as="li" delay={0.16} scrollTriggerRef={sectionRef}>
             <a href="https://linkedin.com/in/joe-karasek" rel="noopener noreferrer" target="_blank">

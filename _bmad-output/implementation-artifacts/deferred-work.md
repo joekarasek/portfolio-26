@@ -27,3 +27,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-article-floating-toc.md`
   summary: Make `chromeHeightPx()` honor the actual root font size instead of assuming 16px.
   evidence: The helper multiplies rem chrome height by 16, while sticky ToC CSS uses real rem. Jump and reading-line math drift if the root font size is not 16px. This helper predates the article ToC.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-mobile-title-scale.md`
+  summary: Update Night Civic DESIGN.md typography clamps to the raised mobile floors.
+  evidence: DESIGN.md still lists name `clamp(3.5rem, 12vw, 8.5rem)`, chapter `clamp(2.25rem, 7vw, 4.5rem)`, and essay title `clamp(2rem, 5vw, 3.25rem)` after the mobile title-scale pass.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-mobile-title-scale.md`
+  summary: Tokenize the repeated page-title clamp used by About, Writing, 404, and the About portrait calc.
+  evidence: Those surfaces still copy `clamp(4.5rem, 10vw, 7rem)` instead of sharing one custom property, so a later floor change can miss a copy.

@@ -7,12 +7,6 @@ series: The Design Service System
 order: 2
 status: published
 date: 2026-12-23
-draftNotes:
-  - Round 4. Humanizer pass on the round-3 series drafts.
-  - Framework article. Ecology origin stays in this piece; there is no later addendum.
-  - Tease article 3 for the leadership and investment discussion.
-  - Verify Millennium Ecosystem Assessment wording and page references before publication.
-  - Cultural services are treated as both internal shared meaning and customer-facing coherence.
 ---
 
 ## The design service system framework
@@ -159,10 +153,10 @@ The framework makes the design service system discussable as a set of services t
 
 The next article takes this map into the leadership conversation: from which design libraries the organization needs to which design services it needs.
 
-[^1]: Millennium Ecosystem Assessment, _Ecosystems and Human Well-being: A Framework for Assessment_ (2003). Source for the provisioning, regulating, cultural, and supporting categories. [PDF](https://www.millenniumassessment.org/documents/document.300.aspx.pdf)
+[^1]: Millennium Ecosystem Assessment, _Ecosystems and Human Well-being: A Framework for Assessment_ (2003), pp. 56–60. Source for the provisioning, regulating, cultural, and supporting categories. [PDF](https://www.millenniumassessment.org/documents/document.300.aspx.pdf)
 
-[^2]: Carola Seyffarth et al., “Improving Design System Adoption with Inner Source,” _CHI EA ’25_ (2025). The case study reports knowledge, evolution, flexibility, and documentation barriers and proposes shared ownership mechanisms. [ACM Digital Library](https://dl.acm.org/doi/10.1145/3706599.3706705)
+[^2]: Kai Stephan Richter, Jan Rüssel, and Ksawery Karczewski, “Improving Design System Adoption with Inner Source,” _CHI EA ’25_ (2025). The case study reports knowledge, evolution, flexibility, and documentation barriers and proposes shared ownership mechanisms. [ACM Digital Library](https://dl.acm.org/doi/10.1145/3706599.3706705)
 
-[^3]: Jim Spohrer, Stephen L. Vargo, Nathan Caswell, and Paul P. Maglio, “The Service System Is the Basic Abstraction of Service Science” (2008). The paper defines service systems as configurations of people, technology, organizations, and shared information that interact to co-create value. [PDF](https://sdlogic.net/pdf/The_Service_System_Is_the_Basic_Abstraction_of_Ser.pdf)
+[^3]: Jim Spohrer, Stephen L. Vargo, Nathan Caswell, and Paul P. Maglio, “The Service System Is the Basic Abstraction of Service Science,” HICSS 2008, p. 5. The paper defines service systems as configurations of people, technology, organizations, and shared information that interact to co-create value. [PDF](https://sdlogic.net/pdf/The_Service_System_Is_the_Basic_Abstraction_of_Ser.pdf)
 
-[^4]: Eric Trist, “The Evolution of Socio-Technical Systems: A Conceptual Framework and an Action Research Program” (1981). Trist describes social and technical systems as distinct but interdependent and argues that optimizing either alone suboptimizes the whole. [PDF](https://ia801606.us.archive.org/8/items/39120320010110/39120320010110.pdf)
+[^4]: Eric Trist, “The Evolution of Socio-Technical Systems: A Conceptual Framework and an Action Research Program” (1981), p. 24. Trist describes social and technical systems as distinct but interdependent and argues that optimizing either alone suboptimizes the whole. [PDF](https://ia801606.us.archive.org/8/items/39120320010110/39120320010110.pdf)

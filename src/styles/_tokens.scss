@@ -6,6 +6,7 @@
   --color-text-muted: #9a9ba3;
   --color-line: #2a2d36;
   --color-accent: #ff5a1f;
+  --color-accent-text: #ff5a1f;
   --color-on-accent: #0b0c10;
   --color-inverse: #f3f1ea;
   color-scheme: dark;
@@ -19,6 +20,7 @@
     --color-text-muted: #5c616c;
     --color-line: #d2cec4;
     --color-accent: #e23e12;
+    --color-accent-text: #c63610;
     --color-on-accent: #f2f0ea;
     --color-inverse: #0e0f12;
     color-scheme: light only;
@@ -32,6 +34,7 @@
   --color-text-muted: #5c616c;
   --color-line: #d2cec4;
   --color-accent: #e23e12;
+  --color-accent-text: #c63610;
   --color-on-accent: #f2f0ea;
   --color-inverse: #0e0f12;
   color-scheme: light only;
@@ -50,12 +53,12 @@
   --font-size-body-lg: 1.125rem;
   --font-size-title-role: 0.9375rem;
   --font-size-promise: 1.125rem;
-  --font-size-name: clamp(3.5rem, 12vw, 8.5rem);
-  --font-size-chapter: clamp(2.25rem, 7vw, 4.5rem);
+  --font-size-name: clamp(7.7rem, 12vw, 9.8rem);
+  --font-size-chapter: clamp(3.25rem, 7vw, 4.5rem);
   --font-size-pillar-headline: var(--font-size-chapter);
   --font-size-section-label: 0.75rem;
   --font-size-proof: 0.9375rem;
-  --font-size-essay-title: clamp(2rem, 5vw, 3.25rem);
+  --font-size-essay-title: clamp(2.25rem, 5vw, 3.25rem);
   --font-size-essay-body: 1.125rem;
   --font-size-essay-quote: 1.35rem;
   --font-size-essay-meta: 0.875rem;
@@ -87,4 +90,10 @@
   --page-canvas-width: min(100%, 72rem);
   --chrome-bar-height: 3.5rem;
   --chrome-height: calc(var(--chrome-bar-height) + var(--safe-area-top));
+}
+
+@media (max-width: 399px) {
+  :root {
+    --font-size-name: min(7.7rem, calc((100vw - (2 * var(--gutter))) / 2.835));
+  }
 }

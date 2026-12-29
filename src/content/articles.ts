@@ -68,7 +68,12 @@ export function parseArticle(source: string, raw: string): Article {
   return {
     body: parsed.body.trim(),
     date,
-    draftNotes: Array.isArray(attributes.draftNotes) ? attributes.draftNotes : [],
+    draftNotes:
+      status === "published"
+        ? []
+        : Array.isArray(attributes.draftNotes)
+          ? attributes.draftNotes
+          : [],
     order: attributes.order as number,
     readingMinutes: Math.max(1, Math.ceil(wordCount / 220)),
     series: assertString(attributes, "series", source),

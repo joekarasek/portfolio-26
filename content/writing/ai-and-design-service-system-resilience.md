@@ -7,13 +7,6 @@ series: The Design Service System
 order: 4
 status: published
 date: 2026-12-23
-draftNotes:
-  - Round 4. Humanizer pass on the round-3 series drafts.
-  - Closing article of the four-part series.
-  - Follow the author's AI outline: cheaper provisioning, harder alignment, design-engineering pace, later consumer disruption.
-  - Weave in skipped design input, hi-fi visuals hiding mediocre UX, and excellence as a market differentiator.
-  - Avoid the first-round two-hour library vignette.
-  - iBeer is named as a real early iPhone app; confirm the author wants that specificity.
 ---
 
 ## The AI elephant in the room

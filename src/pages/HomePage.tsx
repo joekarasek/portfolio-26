@@ -67,7 +67,7 @@ export function HomePage() {
   return (
     <>
       <SiteMeta
-        description="Joe Karasek practices design engineering, systems, and leadership. Libraries, services, and judgment for organizational design work, with essays on design service systems."
+        description="Joe Karasek practices design engineering and design systems across technology, people, and organization. Essays on design service systems."
         path="/"
         title="Joe Karasek"
       />
@@ -77,7 +77,7 @@ export function HomePage() {
             <h1 className="page__name" id="name-heading">
               Joe Karasek
             </h1>
-            <p className="page__title">Design Engineering and Design Systems.</p>
+            <p className="page__title">Design Engineering and Design&nbsp;Systems.</p>
             <ul className="page__claims">
               {CLAIMS.map((claim) => (
                 <li className="page__claim" key={claim}>

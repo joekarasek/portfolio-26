@@ -29,7 +29,44 @@ describe("article content", () => {
   it("publishes all four series essays", () => {
     expect(getPublishedArticles().map((article) => article.slug)).toEqual([...SERIES_SLUGS]);
     expect(getPublishedArticles().every((article) => article.status === "published")).toBe(true);
+    expect(getPublishedArticles().every((article) => article.draftNotes.length === 0)).toBe(true);
     expect(getArticleStaticPaths()).toEqual(SERIES_SLUGS.map((slug) => `writing/${slug}/`));
+  });
+
+  it("drops draftNotes from published articles even if frontmatter still has them", () => {
+    const published = parseArticle(
+      "published.md",
+      `---
+title: Published essay
+subtitle: Subtitle
+summary: Summary
+slug: published-essay
+series: The Design Service System
+order: 1
+status: published
+draftNotes:
+  - Verify citation before publication.
+---
+Body`,
+    );
+    const draft = parseArticle(
+      "draft.md",
+      `---
+title: Draft essay
+subtitle: Subtitle
+summary: Summary
+slug: draft-essay
+series: The Design Service System
+order: 1
+status: draft
+draftNotes:
+  - Keep this note while drafting.
+---
+Body`,
+    );
+
+    expect(published.draftNotes).toEqual([]);
+    expect(draft.draftNotes).toEqual(["Keep this note while drafting."]);
   });
 
   it("groups the published series under one overview", () => {
