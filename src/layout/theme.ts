@@ -30,8 +30,8 @@ const THEME_COLOR: Record<Theme, string> = {
 
 function syncThemeColor(theme: Theme) {
   const color = THEME_COLOR[theme];
-  let meta = document.querySelector('meta[name="theme-color"]');
-  if (!(meta instanceof HTMLMetaElement)) {
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (!meta) {
     meta = document.createElement("meta");
     meta.name = "theme-color";
     document.head.appendChild(meta);

@@ -10,6 +10,8 @@ import {
   type Theme,
 } from "./theme";
 
+const PRERENDERED_THEME: Theme = "dark";
+
 export function ThemeControl() {
   const [theme, setTheme] = useState<Theme | null>(null);
 
@@ -34,7 +36,11 @@ export function ThemeControl() {
     return () => media.removeEventListener("change", onChange);
   }, []);
 
-  const current = theme ?? readAppliedThemeSafe();
+  // The first client render must match the prerendered HTML, which is always dark.
+  // Reading the real theme here causes a hydration mismatch in light mode, and React
+  // recovers by replacing the whole page, including the header iOS Safari samples
+  // to fill the status bar. The effect above sets the real theme after hydration.
+  const current = theme ?? PRERENDERED_THEME;
   const nextTheme: Theme = current === "dark" ? "light" : "dark";
 
   return (
@@ -43,7 +49,7 @@ export function ThemeControl() {
       className="chrome__link chrome__theme"
       type="button"
       onClick={() => {
-        const applied = theme ?? readAppliedThemeSafe();
+        const applied = theme ?? readAppliedTheme();
         const next: Theme = applied === "dark" ? "light" : "dark";
         persistTheme(next);
         setTheme(next);
@@ -94,9 +100,4 @@ function MoonIcon({ className }: { className: string }) {
       />
     </svg>
   );
-}
-
-function readAppliedThemeSafe(): Theme {
-  if (typeof document === "undefined") return "dark";
-  return readAppliedTheme();
 }

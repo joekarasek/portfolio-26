@@ -24,6 +24,19 @@
   top: 0;
   z-index: 100;
 
+  // iOS Safari draws scrolled content behind the status bar, above the viewport's
+  // top edge. Bleed the header up past that edge so it covers the text there.
+  &::before {
+    background-color: inherit;
+    bottom: 100%;
+    content: "";
+    height: 8rem;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+  }
+
   &__inner {
     align-items: center;
     display: flex;
