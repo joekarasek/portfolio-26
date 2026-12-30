@@ -6,10 +6,6 @@ export function isTheme(value: string | null): value is Theme {
   return value === "dark" || value === "light";
 }
 
-export function getSystemTheme(): Theme {
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-}
-
 export function getStoredTheme(): Theme | null {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -19,8 +15,9 @@ export function getStoredTheme(): Theme | null {
   }
 }
 
+/** Dark is the default until the visitor saves an explicit Light or Dark choice. */
 export function resolveTheme(): Theme {
-  return getStoredTheme() ?? getSystemTheme();
+  return getStoredTheme() ?? "dark";
 }
 
 const THEME_COLOR: Record<Theme, string> = {
@@ -28,20 +25,27 @@ const THEME_COLOR: Record<Theme, string> = {
   light: "#f2f0ea",
 };
 
-function syncThemeColor(theme: Theme) {
-  const color = THEME_COLOR[theme];
-  let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (!meta) {
-    meta = document.createElement("meta");
-    meta.name = "theme-color";
-    document.head.appendChild(meta);
-  }
-  meta.content = color;
+/** Matches the CSS `color-scheme` values in _tokens.scss. */
+const COLOR_SCHEME: Record<Theme, string> = {
+  dark: "dark",
+  light: "light only",
+};
+
+function setMeta(name: string, content: string) {
+  document.querySelectorAll<HTMLMetaElement>(`meta[name="${name}"]`).forEach((meta) => {
+    meta.content = content;
+  });
 }
 
+/**
+ * The saved theme can differ from the phone's, and `prefers-color-scheme` always reports
+ * the phone's. Every theme-color tag gets the site's color so the tag Safari picks by
+ * media query is right either way. index.html does the same before first paint.
+ */
 export function applyTheme(theme: Theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  syncThemeColor(theme);
+  setMeta("theme-color", THEME_COLOR[theme]);
+  setMeta("color-scheme", COLOR_SCHEME[theme]);
 }
 
 export function persistTheme(theme: Theme) {

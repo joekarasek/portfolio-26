@@ -1,14 +1,6 @@
 import { useEffect, useState } from "react";
 
-import {
-  applyTheme,
-  isTheme,
-  persistTheme,
-  readAppliedTheme,
-  resolveTheme,
-  THEME_STORAGE_KEY,
-  type Theme,
-} from "./theme";
+import { applyTheme, persistTheme, readAppliedTheme, resolveTheme, type Theme } from "./theme";
 
 const PRERENDERED_THEME: Theme = "dark";
 
@@ -19,21 +11,6 @@ export function ThemeControl() {
     const next = resolveTheme();
     applyTheme(next);
     setTheme(next);
-
-    const media = window.matchMedia("(prefers-color-scheme: light)");
-    const onChange = () => {
-      try {
-        if (isTheme(window.localStorage.getItem(THEME_STORAGE_KEY))) return;
-      } catch {
-        // Keep following the system if storage is unavailable.
-      }
-      const systemTheme = resolveTheme();
-      applyTheme(systemTheme);
-      setTheme(systemTheme);
-    };
-
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
   }, []);
 
   // The first client render must match the prerendered HTML, which is always dark.

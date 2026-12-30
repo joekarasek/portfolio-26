@@ -27,8 +27,8 @@ export function WritingIndexPage() {
       <SiteMeta description={DESCRIPTION} path="/writing/" title="Musings" />
       <main className="site-main writing-index">
         <header className="writing-index__header page-intro">
-          <p className="kicker">Musings</p>
-          <h1 className="page-intro__title">Contents</h1>
+          <p className="kicker">Contents</p>
+          <h1 className="page-intro__title">Musings</h1>
           <p>
             Essays on the assets, relationships, and operating choices that make design work at
             organizational scale.
